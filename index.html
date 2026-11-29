@@ -1,0 +1,3794 @@
+<!--
+  DISCLAIMER: Fan-made unofficial arcade prototype ("Hog the Million").
+  Not an official PostHog product, service, or endorsement.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hog the Million (Beta) — PostHog Arcade</title>
+  <!-- Tailwind CSS compiled statically (replaces the Play CDN). Regenerate if you add new utility classes. -->
+  <style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-950: oklch(25.8% 0.092 26.042);
+    --color-orange-400: oklch(75% 0.183 55.934);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-950: oklch(26.2% 0.051 172.552);
+    --color-sky-300: oklch(82.8% 0.111 230.318);
+    --color-sky-400: oklch(74.6% 0.16 232.661);
+    --color-sky-500: oklch(68.5% 0.169 237.323);
+    --color-purple-300: oklch(82.7% 0.119 306.383);
+    --color-pink-300: oklch(82.3% 0.12 346.018);
+    --color-pink-400: oklch(71.8% 0.202 349.761);
+    --color-pink-500: oklch(65.6% 0.241 354.308);
+    --color-gray-100: oklch(96.7% 0.003 264.542);
+    --color-gray-200: oklch(92.8% 0.006 264.531);
+    --color-gray-300: oklch(87.2% 0.01 258.338);
+    --color-gray-400: oklch(70.7% 0.022 261.325);
+    --color-gray-500: oklch(55.1% 0.027 264.364);
+    --color-neutral-700: oklch(37.1% 0 none);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-md: 28rem;
+    --container-lg: 32rem;
+    --container-xl: 36rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-normal: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --font-weight-black: 900;
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --blur-sm: 8px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji');
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type='button'], [type='reset'], [type='submit']), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden='until-found'])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .inset-y-0 {
+    inset-block: 0px;
+  }
+  .top-1\/2 {
+    top: calc(1 / 2 * 100%);
+  }
+  .top-3 {
+    top: calc(var(--spacing) * 3);
+  }
+  .top-4 {
+    top: calc(var(--spacing) * 4);
+  }
+  .right-0 {
+    right: 0px;
+  }
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+  .bottom-4 {
+    bottom: calc(var(--spacing) * 4);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .z-20 {
+    z-index: 20;
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
+  .mt-3 {
+    margin-top: calc(var(--spacing) * 3);
+  }
+  .mt-3\.5 {
+    margin-top: calc(var(--spacing) * 3.5);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-5 {
+    margin-top: calc(var(--spacing) * 5);
+  }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .h-screen {
+    height: 100vh;
+  }
+  .w-72 {
+    width: calc(var(--spacing) * 72);
+  }
+  .w-80 {
+    width: calc(var(--spacing) * 80);
+  }
+  .w-\[92\%\] {
+    width: 92%;
+  }
+  .w-full {
+    width: 100%;
+  }
+  .w-screen {
+    width: 100vw;
+  }
+  .max-w-\[90vw\] {
+    max-width: 90vw;
+  }
+  .max-w-lg {
+    max-width: var(--container-lg);
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-1 {
+    flex: 1;
+  }
+  .shrink-0 {
+    flex-shrink: 0;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .translate-x-full {
+    --tw-translate-x: 100%;
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .resize {
+    resize: both;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-baseline {
+    align-items: baseline;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-l {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 1px;
+  }
+  .border-\[\#2A2E3B\] {
+    border-color: #2A2E3B;
+  }
+  .border-\[\#2B2F3C\] {
+    border-color: #2B2F3C;
+  }
+  .border-\[\#2C2F3A\] {
+    border-color: #2C2F3A;
+  }
+  .border-\[\#2E3342\] {
+    border-color: #2E3342;
+  }
+  .border-\[\#3A3F52\] {
+    border-color: #3A3F52;
+  }
+  .border-\[\#383C4A\] {
+    border-color: #383C4A;
+  }
+  .border-\[\#383D4F\] {
+    border-color: #383D4F;
+  }
+  .border-\[\#323746\] {
+    border-color: #323746;
+  }
+  .border-\[\#343846\] {
+    border-color: #343846;
+  }
+  .border-\[\#F9BD2B\] {
+    border-color: #F9BD2B;
+  }
+  .border-\[\#F9BD2B\]\/40 {
+    border-color: color-mix(in oklab, #F9BD2B 40%, transparent);
+  }
+  .border-\[\#F9BD2B\]\/80 {
+    border-color: color-mix(in oklab, #F9BD2B 80%, transparent);
+  }
+  .border-\[\#F54E00\]\/40 {
+    border-color: color-mix(in oklab, #F54E00 40%, transparent);
+  }
+  .border-\[\#F54E00\]\/85 {
+    border-color: color-mix(in oklab, #F54E00 85%, transparent);
+  }
+  .border-emerald-400 {
+    border-color: var(--color-emerald-400);
+  }
+  .border-emerald-500\/40 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 40%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
+    }
+  }
+  .border-emerald-500\/50 {
+    border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-500) 50%, transparent);
+    }
+  }
+  .border-pink-400\/30 {
+    border-color: color-mix(in srgb, oklch(71.8% 0.202 349.761) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-pink-400) 30%, transparent);
+    }
+  }
+  .border-red-500\/30 {
+    border-color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-red-500) 30%, transparent);
+    }
+  }
+  .border-sky-400 {
+    border-color: var(--color-sky-400);
+  }
+  .border-sky-400\/50 {
+    border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-sky-400) 50%, transparent);
+    }
+  }
+  .bg-\[\#1B1D26\] {
+    background-color: #1B1D26;
+  }
+  .bg-\[\#1B1E28\] {
+    background-color: #1B1E28;
+  }
+  .bg-\[\#1D1F27\] {
+    background-color: #1D1F27;
+  }
+  .bg-\[\#1D202B\] {
+    background-color: #1D202B;
+  }
+  .bg-\[\#1E2029\] {
+    background-color: #1E2029;
+  }
+  .bg-\[\#2B3040\] {
+    background-color: #2B3040;
+  }
+  .bg-\[\#191C26\]\/95 {
+    background-color: color-mix(in oklab, #191C26 95%, transparent);
+  }
+  .bg-\[\#262B3A\] {
+    background-color: #262B3A;
+  }
+  .bg-\[\#272A36\] {
+    background-color: #272A36;
+  }
+  .bg-\[\#282C38\] {
+    background-color: #282C38;
+  }
+  .bg-\[\#13151C\] {
+    background-color: #13151C;
+  }
+  .bg-\[\#14161C\] {
+    background-color: #14161C;
+  }
+  .bg-\[\#15171E\] {
+    background-color: #15171E;
+  }
+  .bg-\[\#15171F\] {
+    background-color: #15171F;
+  }
+  .bg-\[\#121318\] {
+    background-color: #121318;
+  }
+  .bg-\[\#151515\]\/85 {
+    background-color: color-mix(in oklab, #151515 85%, transparent);
+  }
+  .bg-\[\#151515\]\/95 {
+    background-color: color-mix(in oklab, #151515 95%, transparent);
+  }
+  .bg-\[\#171920\] {
+    background-color: #171920;
+  }
+  .bg-\[\#212532\] {
+    background-color: #212532;
+  }
+  .bg-\[\#232734\]\/95 {
+    background-color: color-mix(in oklab, #232734 95%, transparent);
+  }
+  .bg-\[\#252936\] {
+    background-color: #252936;
+  }
+  .bg-\[\#262934\] {
+    background-color: #262934;
+  }
+  .bg-\[\#F9BD2B\] {
+    background-color: #F9BD2B;
+  }
+  .bg-\[\#F54E00\] {
+    background-color: #F54E00;
+  }
+  .bg-\[\#F54E00\]\/20 {
+    background-color: color-mix(in oklab, #F54E00 20%, transparent);
+  }
+  .bg-black\/30 {
+    background-color: color-mix(in srgb, #000 30%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+  }
+  .bg-emerald-500\/20 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 20%, transparent);
+    }
+  }
+  .bg-emerald-500\/25 {
+    background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-500) 25%, transparent);
+    }
+  }
+  .bg-emerald-950\/25 {
+    background-color: color-mix(in srgb, oklch(26.2% 0.051 172.552) 25%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-emerald-950) 25%, transparent);
+    }
+  }
+  .bg-neutral-700 {
+    background-color: var(--color-neutral-700);
+  }
+  .bg-pink-500\/20 {
+    background-color: color-mix(in srgb, oklch(65.6% 0.241 354.308) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-pink-500) 20%, transparent);
+    }
+  }
+  .bg-sky-500 {
+    background-color: var(--color-sky-500);
+  }
+  .bg-sky-500\/20 {
+    background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-sky-500) 20%, transparent);
+    }
+  }
+  .bg-gradient-to-r {
+    --tw-gradient-position: to right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-\[\#F54E00\] {
+    --tw-gradient-from: #F54E00;
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-\[\#F9BD2B\] {
+    --tw-gradient-via: #F9BD2B;
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-emerald-400 {
+    --tw-gradient-to: var(--color-emerald-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .px-1 {
+    padding-inline: var(--spacing);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-4xl {
+    font-size: var(--text-4xl);
+    line-height: var(--tw-leading, var(--text-4xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-black {
+    --tw-font-weight: var(--font-weight-black);
+    font-weight: var(--font-weight-black);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .whitespace-pre-line {
+    white-space: pre-line;
+  }
+  .text-\[\#111318\] {
+    color: #111318;
+  }
+  .text-\[\#151515\] {
+    color: #151515;
+  }
+  .text-\[\#F3F4EF\] {
+    color: #F3F4EF;
+  }
+  .text-\[\#F9BD2B\] {
+    color: #F9BD2B;
+  }
+  .text-amber-100\/90 {
+    color: color-mix(in srgb, oklch(96.2% 0.059 95.617) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-amber-100) 90%, transparent);
+    }
+  }
+  .text-emerald-200 {
+    color: var(--color-emerald-200);
+  }
+  .text-emerald-300 {
+    color: var(--color-emerald-300);
+  }
+  .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+  .text-gray-100 {
+    color: var(--color-gray-100);
+  }
+  .text-gray-200 {
+    color: var(--color-gray-200);
+  }
+  .text-gray-300 {
+    color: var(--color-gray-300);
+  }
+  .text-gray-400 {
+    color: var(--color-gray-400);
+  }
+  .text-gray-500 {
+    color: var(--color-gray-500);
+  }
+  .text-orange-400 {
+    color: var(--color-orange-400);
+  }
+  .text-pink-300 {
+    color: var(--color-pink-300);
+  }
+  .text-pink-400 {
+    color: var(--color-pink-400);
+  }
+  .text-purple-300 {
+    color: var(--color-purple-300);
+  }
+  .text-red-400 {
+    color: var(--color-red-400);
+  }
+  .text-sky-300 {
+    color: var(--color-sky-300);
+  }
+  .text-sky-400 {
+    color: var(--color-sky-400);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .text-white\/95 {
+    color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .italic {
+    font-style: italic;
+  }
+  .opacity-65 {
+    opacity: 65%;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-emerald-500\/20 {
+    --tw-shadow-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 20%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500) 20%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+  .backdrop-blur-sm {
+    --tw-backdrop-blur: blur(var(--blur-sm));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-transform {
+    transition-property: transform, translate, scale, rotate;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-150 {
+    --tw-duration: 150ms;
+    transition-duration: 150ms;
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  @media (hover: hover) {
+    .group-hover\:bg-\[\#ff5d14\]:is(:where(.group):hover *) {
+      background-color: #ff5d14;
+    }
+    .group-hover\:text-\[\#F9BD2B\]:is(:where(.group):hover *) {
+      color: #F9BD2B;
+    }
+    .hover\:border-\[\#F9BD2B\]:hover {
+      border-color: #F9BD2B;
+    }
+    .hover\:bg-\[\#363C50\]:hover {
+      background-color: #363C50;
+    }
+    .hover\:bg-\[\#31384B\]:hover {
+      background-color: #31384B;
+    }
+    .hover\:bg-\[\#323644\]:hover {
+      background-color: #323644;
+    }
+    .hover\:bg-\[\#ff5c12\]:hover {
+      background-color: #ff5c12;
+    }
+    .hover\:bg-\[\#ff5d14\]:hover {
+      background-color: #ff5d14;
+    }
+    .hover\:bg-\[\#ff5e14\]:hover {
+      background-color: #ff5e14;
+    }
+    .hover\:bg-red-950\/50:hover {
+      background-color: color-mix(in srgb, oklch(25.8% 0.092 26.042) 50%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-red-950\/50:hover {
+        background-color: color-mix(in oklab, var(--color-red-950) 50%, transparent);
+      }
+    }
+    .hover\:bg-sky-400:hover {
+      background-color: var(--color-sky-400);
+    }
+    .hover\:bg-sky-500\/30:hover {
+      background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 30%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-sky-500\/30:hover {
+        background-color: color-mix(in oklab, var(--color-sky-500) 30%, transparent);
+      }
+    }
+    .hover\:text-white:hover {
+      color: var(--color-white);
+    }
+    .hover\:brightness-105:hover {
+      --tw-brightness: brightness(105%);
+      filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+    }
+  }
+  .focus\:border-sky-400:focus {
+    border-color: var(--color-sky-400);
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .active\:scale-95:active {
+    --tw-scale-x: 95%;
+    --tw-scale-y: 95%;
+    --tw-scale-z: 95%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .active\:scale-\[0\.99\]:active {
+    scale: 0.99;
+  }
+  @media (width >= 40rem) {
+    .sm\:flex {
+      display: flex;
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:static {
+      position: static;
+    }
+    .md\:hidden {
+      display: none;
+    }
+    .md\:inline-block {
+      display: inline-block;
+    }
+    .md\:w-80 {
+      width: calc(var(--spacing) * 80);
+    }
+    .md\:translate-x-0 {
+      --tw-translate-x: 0px;
+      translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+    .md\:flex-row {
+      flex-direction: row;
+    }
+    .md\:gap-7 {
+      gap: calc(var(--spacing) * 7);
+    }
+    .md\:p-7 {
+      padding: calc(var(--spacing) * 7);
+    }
+    .md\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+    .md\:text-3xl {
+      font-size: var(--text-3xl);
+      line-height: var(--tw-leading, var(--text-3xl--line-height));
+    }
+    .md\:text-4xl {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+    .md\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+    .md\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+    .md\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+    .md\:text-xl {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
+    }
+    .md\:text-xs {
+      font-size: var(--text-xs);
+      line-height: var(--tw-leading, var(--text-xs--line-height));
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:inline {
+      display: inline;
+    }
+    .lg\:w-96 {
+      width: calc(var(--spacing) * 96);
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-drop-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+      --tw-blur: initial;
+      --tw-brightness: initial;
+      --tw-contrast: initial;
+      --tw-grayscale: initial;
+      --tw-hue-rotate: initial;
+      --tw-invert: initial;
+      --tw-opacity: initial;
+      --tw-saturate: initial;
+      --tw-sepia: initial;
+      --tw-drop-shadow: initial;
+      --tw-drop-shadow-color: initial;
+      --tw-drop-shadow-alpha: 100%;
+      --tw-drop-shadow-size: initial;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+    }
+  }
+}
+
+  </style>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #151515;
+      color: #F3F4EF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    textarea, input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    #game-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1D1F27;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3A3E4D;
+      border-radius: 4px;
+    }
+    @keyframes popIn {
+      0% { transform: translate(-50%, -44%) scale(0.9); opacity: 0; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    .modal-pop {
+      animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideInRight {
+      0% { transform: translateX(16px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+    .popup-slide {
+      animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen w-screen overflow-hidden">
+
+  <!-- MAIN ARENA CONTAINER -->
+  <div class="relative flex-1 h-full flex flex-col overflow-hidden bg-[#1D1F27]">
+    
+    <!-- TOP HUD BAR -->
+    <header class="z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#151515]/95 border-b border-[#2C2F3A] shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">🦔</span>
+        <span class="font-black tracking-tight text-base md:text-xl text-[#F3F4EF]">HOG THE MILLION</span>
+        <span class="px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider rounded bg-[#F54E00] text-white">BETA</span>
+      </div>
+
+      <!-- METRICS -->
+      <div class="flex items-center gap-4 md:gap-7 text-sm md:text-base">
+        <div class="flex flex-col">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Customers</span>
+          <div class="flex items-baseline gap-1 font-mono font-bold text-[#F9BD2B] text-base md:text-xl">
+            <span id="hud-customers">0</span>
+            <span class="text-gray-500 text-xs md:text-sm">/ 1,000,000</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Funding</span>
+          <span id="hud-funding" class="font-mono font-bold text-emerald-400 text-base md:text-xl">$0</span>
+        </div>
+
+        <div class="flex flex-col">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Multiplier</span>
+          <span id="hud-mult" class="font-mono font-bold text-sky-400 text-base md:text-xl">1.00x</span>
+        </div>
+
+        <div class="hidden sm:flex flex-col">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Stack</span>
+          <span id="hud-stack" class="font-mono font-bold text-purple-300 text-base md:text-xl">0 / 17</span>
+        </div>
+      </div>
+
+      <!-- CONTROLS: READ-ONLY POSTHOG FLAG BADGE, PAUSE, SOUND, MOBILE DRAWER -->
+      <div class="flex items-center gap-2">
+        <!-- NON-SELECTABLE REMOTE POSTHOG FEATURE FLAG INDICATOR -->
+        <div id="flag-auto-badge" title="Controlled remotely by PostHog Feature Flag: auto_upgrade_rollout" class="select-none pointer-events-none px-2.5 py-1.5 rounded-lg bg-[#1D202B] text-xs md:text-sm font-bold text-gray-400 border border-[#2E3342] flex items-center gap-1.5">
+          <span>🚩</span>
+          <span class="hidden lg:inline">Flag: Auto-Buy</span>
+          <span id="auto-flag-status" class="font-mono text-gray-500">OFF</span>
+        </div>
+
+        <button id="btn-pause" title="Pause Game (Esc)" class="px-3 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-bold text-gray-200 border border-[#383C4A] cursor-pointer">
+          ⏸ Pause
+        </button>
+
+        <button id="btn-sound" title="Toggle Audio" class="px-2.5 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-semibold text-gray-200 border border-[#383C4A] cursor-pointer">
+          🔊
+        </button>
+
+        <button id="btn-drawer-toggle" class="md:hidden px-2.5 py-1.5 rounded-lg bg-[#F54E00] text-white text-xs font-bold shadow">
+          Stack (<span id="mobile-stack-count">0</span>/17)
+        </button>
+      </div>
+    </header>
+
+    <!-- PROGRESS BAR TO 1,000,000 -->
+    <div class="w-full h-2 bg-[#121318] shrink-0">
+      <div id="progress-bar" class="h-full bg-gradient-to-r from-[#F54E00] via-[#F9BD2B] to-emerald-400 transition-all duration-150" style="width: 0%"></div>
+    </div>
+
+    <!-- GAME CANVAS WRAPPER -->
+    <div id="canvas-wrapper" class="relative flex-1 w-full h-full overflow-hidden">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- MAX AI TIP BANNER (FLOATING OVERLAY — DISPLAYS FOR 7s EVEN IN AUTOBUY MODE) -->
+      <div id="max-tip-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-3 max-w-xl w-[92%] rounded-xl bg-[#232734]/95 border-2 border-[#F9BD2B]/80 shadow-2xl flex items-start justify-between gap-3 backdrop-blur-sm pointer-events-auto">
+        <div class="flex items-start gap-2.5">
+          <span class="text-2xl leading-none mt-0.5">🤖</span>
+          <div class="text-xs md:text-sm leading-snug">
+            <div id="max-tip-title" class="font-extrabold text-[#F9BD2B] text-sm md:text-base">Max AI Unlocked</div>
+            <div id="max-tip-body" class="text-gray-100 mt-0.5"></div>
+          </div>
+        </div>
+        <button id="btn-close-tip" class="text-gray-400 hover:text-white text-base font-bold px-1 cursor-pointer">✕</button>
+      </div>
+
+      <!-- CLICKABLE "NEXT UPGRADE" POPUP AT RIGHT EDGE OF PLAYING AREA -->
+      <div id="next-upgrade-popup" class="hidden absolute top-4 right-4 z-20 w-72 md:w-80 rounded-xl bg-[#191C26]/95 border-2 border-[#F9BD2B] shadow-2xl p-4 backdrop-blur-sm popup-slide">
+        <div class="flex items-center justify-between text-xs md:text-sm font-black uppercase tracking-wider text-[#F9BD2B] mb-1.5">
+          <span>⚡ Next Upgrade Ready</span>
+          <span id="popup-next-cost" class="font-mono text-emerald-400 text-sm md:text-base font-extrabold">$25</span>
+        </div>
+        <button id="btn-popup-buy" type="button" class="w-full text-left group cursor-pointer">
+          <div id="popup-next-title" class="text-base md:text-lg font-extrabold text-white group-hover:text-[#F9BD2B] transition">
+            🌐 Web Analytics
+          </div>
+          <div id="popup-next-desc" class="text-xs md:text-sm text-gray-200 mt-1 line-clamp-3 leading-snug">
+            Spawns +45% more organic traffic and boosts Max movement speed by +18%.
+          </div>
+          <div class="mt-3 w-full py-2 rounded-lg bg-[#F54E00] group-hover:bg-[#ff5d14] text-white text-center font-black text-xs md:text-sm tracking-wide shadow">
+            CLICK TO UNLOCK
+          </div>
+        </button>
+      </div>
+
+      <!-- "WHY NOT NOW?" ACTION BUTTON (AVAILABLE FROM START — 10s COOLDOWN UNTIL FEATURE FLAGS) -->
+      <div id="ship-action-container" class="hidden absolute bottom-4 right-4 z-20 flex flex-col items-end">
+        <button id="btn-ship-action" class="px-4 py-2.5 rounded-xl bg-[#F54E00] hover:bg-[#ff5d14] active:scale-95 text-white shadow-xl border-2 border-[#F9BD2B] flex flex-col items-end transition cursor-pointer">
+          <div class="flex items-center gap-2 font-black text-xs md:text-sm tracking-wide">
+            <span>🚀 WHY NOT NOW?</span>
+            <span class="hidden md:inline-block px-1.5 py-0.5 rounded bg-black/30 text-[11px] font-mono text-[#F9BD2B]">SPACE</span>
+            <span id="ship-cd-label" class="font-mono text-xs text-white/95">READY</span>
+          </div>
+          <span id="ship-sub-label" class="text-[11px] font-semibold text-amber-100/90 mt-0.5">Dash forward & slam bugs (13s CD)</span>
+        </button>
+      </div>
+
+      <!-- START OVERLAY -->
+      <div id="start-overlay" class="absolute inset-0 z-30 flex items-center justify-center bg-[#151515]/85 backdrop-blur-sm p-4">
+        <div class="max-w-lg w-full bg-[#1E2029] border border-[#343846] rounded-2xl p-6 md:p-7 text-center shadow-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F54E00]/20 border border-[#F54E00]/40 text-[#F9BD2B] text-xs font-bold mb-3">
+            <span>🦔 POSTHOG ARCADE</span>
+            <span>•</span>
+            <span>BETA</span>
+          </div>
+          <h1 class="text-2xl md:text-4xl font-black text-white tracking-tight">Hog the Million</h1>
+          <p class="text-gray-300 text-xs md:text-base mt-2.5 leading-relaxed">
+            Guide Max across the arena to collect <span class="text-[#F9BD2B] font-semibold">1,000,000 customers</span>.
+            Spend Funding to unlock all <span class="text-emerald-400 font-semibold">17 PostHog products</span>,
+            trigger <span class="text-orange-400 font-semibold">Why Not Now?</span> from the start to slam Bugs, and ride <span class="text-pink-400 font-semibold">Do More Weird</span> viral surges!
+          </p>
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs md:text-sm text-gray-300 bg-[#15171E] p-3.5 rounded-xl border border-[#2A2E3B]">
+            <div><span class="text-[#F9BD2B] font-bold">Move:</span> WASD / Arrows / Touch</div>
+            <div><span class="text-[#F9BD2B] font-bold">Why Not Now?:</span> Space / Button (13s CD)</div>
+            <div><span class="text-emerald-400 font-bold">Error Tracking:</span> Bugs bounce off + AoE blast</div>
+            <div><span class="text-sky-400 font-bold">Product-Market Fit:</span> 20+ streak combo</div>
+          </div>
+          <button id="btn-start" class="mt-5 w-full py-3.5 rounded-xl bg-[#F54E00] hover:bg-[#ff5c12] active:scale-[0.99] text-white font-black text-base md:text-lg tracking-wide shadow-lg transition cursor-pointer">
+            START COLLECTING 🚀
+          </button>
+          <p class="mt-3 text-[11px] text-gray-400 leading-snug">
+            Disclaimer: Unofficial fan-made prototype. Not an official PostHog product or affiliated with PostHog Inc.
+          </p>
+        </div>
+      </div>
+
+      <!-- PAUSE MODAL (RESUME, RESPOND TO SURVEY, QUIT) -->
+      <div id="pause-modal" class="hidden fixed left-1/2 top-1/2 z-40 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#3A3F52] rounded-2xl p-6 text-center shadow-2xl modal-pop">
+        <div class="text-3xl mb-1">⏸️🦔</div>
+        <h2 class="text-xl md:text-2xl font-black text-white">Game Paused</h2>
+        <p class="text-xs md:text-sm text-gray-300 mt-1">Take a breather or share quick playtest feedback with PostHog.</p>
+
+        <div class="mt-4 space-y-2.5">
+          <button id="btn-resume" class="w-full py-3 rounded-xl bg-[#F54E00] hover:bg-[#ff5d14] text-white font-black text-sm md:text-base cursor-pointer">
+            ▶ Resume Collecting
+          </button>
+          <button id="btn-open-survey-pause" class="w-full py-2.5 rounded-xl bg-[#262B3A] hover:bg-[#31384B] text-[#F9BD2B] border border-[#F9BD2B]/40 font-bold text-xs md:text-sm cursor-pointer">
+            📋 Respond to Playtest Survey
+          </button>
+          <button id="btn-quit-game" class="w-full py-2.5 rounded-xl bg-[#15171F] hover:bg-red-950/50 text-red-400 border border-red-500/30 font-bold text-xs md:text-sm cursor-pointer">
+            🚪 Quit Run
+          </button>
+        </div>
+      </div>
+
+      <!-- SURVEY MODAL (ACCESSIBLE FROM PAUSE OR END GAME) -->
+      <div id="survey-modal" class="hidden fixed left-1/2 top-1/2 z-50 w-[92%] max-w-md bg-[#1B1E28] border-2 border-sky-400 rounded-2xl p-6 shadow-2xl modal-pop">
+        <div class="flex items-center justify-between mb-2">
+          <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">📋 PostHog Playtest Survey</span>
+          <button id="btn-close-survey" class="text-gray-400 hover:text-white font-bold text-sm cursor-pointer">✕</button>
+        </div>
+        <h3 class="text-lg md:text-xl font-black text-white">How fun was Hog the Million?</h3>
+        <p class="text-xs text-gray-300 mt-1">Your response is captured as a PostHog <code class="text-sky-300">playtest_survey_submitted</code> event.</p>
+
+        <!-- 1-5 RATING BUTTONS -->
+        <div class="mt-4">
+          <label class="block text-xs font-bold text-gray-300 mb-1.5">Pacing & Fun Rating (1 = Slow, 5 = Addictive)</label>
+          <div id="survey-rating-group" class="grid grid-cols-5 gap-2">
+            <button type="button" data-rating="1" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">1</button>
+            <button type="button" data-rating="2" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">2</button>
+            <button type="button" data-rating="3" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">3</button>
+            <button type="button" data-rating="4" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">4</button>
+            <button type="button" data-rating="5" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">5</button>
+          </div>
+        </div>
+
+        <div class="mt-3">
+          <label for="survey-comment" class="block text-xs font-bold text-gray-300 mb-1">Any thoughts on upgrades, bugs, or balance?</label>
+          <textarea id="survey-comment" rows="3" placeholder="e.g., Why Not Now? slamming bugs feels great..." class="w-full rounded-xl bg-[#13151C] border border-[#323746] p-2.5 text-xs md:text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
+        </div>
+
+        <button id="btn-submit-survey" class="mt-4 w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#111318] font-black text-xs md:text-sm cursor-pointer">
+          SUBMIT SURVEY RESPONSE
+        </button>
+      </div>
+
+      <!-- CEO CAMEO POPUP (LINKED TO "DO MORE WEIRD" COMPANY VALUE) -->
+      <div id="ceo-modal" class="hidden fixed left-1/2 top-1/2 z-30 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#F9BD2B] rounded-2xl p-5 shadow-2xl modal-pop">
+        <div class="flex items-start justify-between gap-3 mb-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="text-2xl shrink-0">🦔✨</span>
+            <div class="min-w-0">
+              <div class="text-sm md:text-base font-black text-white truncate">James Hawkins <span class="text-gray-400 font-normal text-xs">@jameshawkins</span></div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-400/30">🌀 Value: Do More Weird</span>
+                <span id="ceo-platform-badge" class="hidden"></span>
+              </div>
+            </div>
+          </div>
+          <div class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 shadow-lg shadow-emerald-500/20 text-right">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-200 leading-none mb-0.5">Weird Surge</div>
+            <div id="ceo-bonus-pill" class="font-mono font-black text-base md:text-lg text-emerald-300 whitespace-nowrap leading-none">+$500</div>
+          </div>
+        </div>
+        <p id="ceo-post-text" class="text-xs md:text-sm text-gray-100 italic leading-relaxed whitespace-pre-line bg-[#13151C] p-3 rounded-xl border border-[#2B2F3C]"></p>
+        <button id="btn-close-ceo" class="mt-3.5 w-full py-2.5 rounded-xl bg-[#F9BD2B] text-[#151515] font-black text-xs md:text-sm hover:brightness-105 cursor-pointer shadow">
+          EMBRACE THE WEIRD & CASH IN
+        </button>
+      </div>
+
+      <!-- VICTORY / END GAME MODAL (INCLUDES SURVEY OPTION) -->
+      <div id="victory-modal" class="hidden fixed left-1/2 top-1/2 z-40 w-[92%] max-w-md bg-[#1B1E28] border-2 border-emerald-400 rounded-2xl p-6 text-center shadow-2xl modal-pop">
+        <div class="text-4xl mb-2">🎉🦔🏆</div>
+        <h2 id="end-modal-title" class="text-2xl md:text-3xl font-black text-white">1,000,000 CUSTOMERS!</h2>
+        <p id="end-modal-subtitle" class="text-xs md:text-sm text-gray-300 mt-1">You scaled the entire PostHog stack to unicorn status.</p>
+        <div class="mt-4 bg-[#13151C] rounded-xl p-3.5 border border-[#2B2F3C] grid grid-cols-2 gap-2 text-xs md:text-sm">
+          <div>
+            <div class="text-gray-400">Time Elapsed</div>
+            <div id="win-time" class="font-mono font-bold text-[#F9BD2B] text-base md:text-lg">00:00</div>
+          </div>
+          <div>
+            <div class="text-gray-400">Stack Unlocked</div>
+            <div id="win-stack" class="font-mono font-bold text-emerald-400 text-base md:text-lg">17 / 17</div>
+          </div>
+        </div>
+        <div class="mt-4 space-y-2">
+          <button id="btn-open-survey-end" class="w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/50 font-bold text-xs md:text-sm cursor-pointer">
+            📋 Respond to Playtest Survey
+          </button>
+          <div class="flex gap-2">
+            <button id="btn-keep-playing" class="flex-1 py-2.5 rounded-xl bg-[#2B3040] hover:bg-[#363C50] text-white font-bold text-xs md:text-sm cursor-pointer">
+              Endless Mode
+            </button>
+            <button id="btn-restart" class="flex-1 py-2.5 rounded-xl bg-[#F54E00] hover:bg-[#ff5d14] text-white font-bold text-xs md:text-sm cursor-pointer">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR: POSTHOG PRODUCT STACK -->
+  <aside id="stack-sidebar" class="fixed md:static inset-y-0 right-0 z-30 w-80 md:w-80 lg:w-96 max-w-[90vw] bg-[#171920] border-l border-[#2C2F3A] flex flex-col transform translate-x-full md:translate-x-0 transition-transform duration-200">
+    <div class="p-3.5 border-b border-[#2C2F3A] flex items-center justify-between bg-[#14161C]">
+      <div>
+        <h2 class="text-xs md:text-sm font-black uppercase tracking-wider text-[#F9BD2B]">PostHog Product Suite</h2>
+        <p class="text-[11px] text-gray-400">Each unlock adds +9% global multiplier</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="sidebar-mult-badge" class="text-xs font-mono font-bold text-sky-400">1.00x</span>
+        <button id="btn-drawer-close" class="md:hidden px-2 py-1 rounded bg-[#272A36] text-xs font-bold text-gray-300">✕</button>
+      </div>
+    </div>
+
+    <!-- FULL 17-PRODUCT SINGLE-LEVEL CATALOG -->
+    <div id="product-list" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+
+    <!-- UNOFFICIAL DISCLAIMER FOOTER -->
+    <div class="px-3 py-2 border-t border-[#2C2F3A] bg-[#14161C] text-[10px] text-gray-400 text-center leading-tight">
+      Fan-made project • Not an official PostHog product
+    </div>
+  </aside>
+
+  <script>
+    // =========================================================================
+    // POSTHOG SDK INITIALIZATION (DROP-IN CONFIG BLOCK)
+    // Replace POSTHOG_API_KEY with your project token when ready to send live data.
+    // =========================================================================
+    const POSTHOG_CONFIG = {
+      apiKey: '', // e.g. 'phc_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+      apiHost: 'https://us.i.posthog.com', // or 'https://eu.i.posthog.com'
+      enableSessionReplay: false // keep OFF: no replay billing, and a canvas game has little to replay
+    };
+
+    (function initPostHogSnippet() {
+      if (!POSTHOG_CONFIG.apiKey) return;
+      !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      window.posthog.init(POSTHOG_CONFIG.apiKey, {
+        api_host: POSTHOG_CONFIG.apiHost,
+        person_profiles: 'identified_only',
+        capture_pageview: true,
+        capture_pageleave: false,   // halves page events
+        autocapture: false,         // we send our own named events
+        disable_surveys: true,      // survey is custom, not PostHog Surveys
+        disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay
+      });
+    })();
+
+    // =========================================================================
+    // POSTHOG TELEMETRY & REMOTE FEATURE FLAG ENGINE
+    // =========================================================================
+    function generateRunId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return 'run_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function getDeviceContext() {
+      const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+      const isMobileViewport = window.innerWidth < 768;
+      return {
+        is_mobile_viewport: isMobileViewport,
+        has_touch: isTouch,
+        viewport_width: window.innerWidth,
+        viewport_height: window.innerHeight,
+        active_input_mode: state ? state.lastInputMode : (isTouch ? 'touch' : 'keyboard')
+      };
+    }
+
+    window.hogTelemetryQueue = [];
+    window.inspectHogTelemetry = function() {
+      const counts = {};
+      window.hogTelemetryQueue.forEach(item => {
+        counts[item.event] = (counts[item.event] || 0) + 1;
+      });
+      console.table(counts);
+      return window.hogTelemetryQueue;
+    };
+
+    window.trackHogEvent = function(eventName, props = {}) {
+      const payload = {
+        event: eventName,
+        properties: {
+          game_version: 'beta-v12',
+          run_id: state ? state.runId : null,
+          elapsed_sec: Math.round(state ? state.elapsed : 0),
+          customers: Math.floor(state ? state.customersCount : 0),
+          funding: Math.floor(state ? state.funding : 0),
+          total_upgrades: state ? state.totalUpgrades : 0,
+          auto_upgrade_flag: state ? state.autoUpgradeEnabled : false,
+          ...getDeviceContext(),
+          ...props
+        },
+        timestamp: new Date().toISOString()
+      };
+      window.hogTelemetryQueue.push(payload);
+      if (window.hogTelemetryQueue.length > 200) window.hogTelemetryQueue.shift();
+
+      if (window.posthog && typeof window.posthog.capture === 'function') {
+        window.posthog.capture(eventName, payload.properties);
+      }
+    };
+
+    // Evaluates PostHog Feature Flags:
+    // 1. 'auto_upgrade_rollout' (default: false)
+    // 2. 'use_fake_ceo_quotes' (default: false -> actual CEO quotes; true -> random fake quotes)
+    function syncRemoteFeatureFlags() {
+      let autoUpgradeActive = false;
+      let fakeQuotesActive = false;
+
+      if (window.posthog && typeof window.posthog.isFeatureEnabled === 'function') {
+        const remoteAutoVal = window.posthog.isFeatureEnabled('auto_upgrade_rollout');
+        if (typeof remoteAutoVal === 'boolean') {
+          autoUpgradeActive = remoteAutoVal;
+        }
+        const remoteFakeQuotesVal = window.posthog.isFeatureEnabled('use_fake_ceo_quotes');
+        if (typeof remoteFakeQuotesVal === 'boolean') {
+          fakeQuotesActive = remoteFakeQuotesVal;
+        }
+      }
+
+      applyAutoUpgradeFlagState(autoUpgradeActive, 'posthog_feature_flag');
+      applyFakeQuotesFlagState(fakeQuotesActive, 'posthog_feature_flag');
+    }
+
+    function applyFakeQuotesFlagState(enabled, source = 'posthog_feature_flag') {
+      // No manual $feature_flag_called here: posthog-js sends it itself when isFeatureEnabled() runs after flags load.
+      state.useFakeCeoQuotes = Boolean(enabled);
+    }
+
+    function applyAutoUpgradeFlagState(enabled, source = 'posthog_feature_flag') {
+      state.autoUpgradeEnabled = Boolean(enabled);
+      const badge = document.getElementById('flag-auto-badge');
+      const status = document.getElementById('auto-flag-status');
+      status.textContent = state.autoUpgradeEnabled ? 'ON' : 'OFF';
+      if (state.autoUpgradeEnabled) {
+        status.className = 'font-mono text-emerald-400 font-black';
+        badge.classList.add('border-emerald-500/50', 'bg-emerald-950/25', 'text-gray-200');
+      } else {
+        status.className = 'font-mono text-gray-500';
+        badge.classList.remove('border-emerald-500/50', 'bg-emerald-950/25', 'text-gray-200');
+      }
+    }
+
+    // =========================================================================
+    // 17 POSTHOG PRODUCTS — ALL SINGLE-LEVEL SO PLAYERS CAN READ & ENJOY EACH UNLOCK
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 'web_analytics',
+        eventKey: 'upgrade_web_analytics',
+        name: 'Web Analytics',
+        icon: '🌐',
+        cost: 25,
+        desc: 'Spawns +45% more organic traffic, boosts Max speed by +18%, and adds golden VIP visitors worth 3x.'
+      },
+      {
+        id: 'product_analytics',
+        eventKey: 'upgrade_product_analytics',
+        name: 'Product Analytics',
+        icon: '📊',
+        cost: 75,
+        desc: 'Boosts customer value by +55% and significantly widens Max’s collection radius.'
+      },
+      {
+        id: 'session_replay',
+        eventKey: 'upgrade_session_replay',
+        name: 'Session Replay',
+        icon: '🎬',
+        cost: 165,
+        desc: 'Deploys 2 autonomous Replay Ghost hogs that roam the arena collecting customers continuously.'
+      },
+      {
+        id: 'feature_flags',
+        eventKey: 'upgrade_feature_flags',
+        name: 'Feature Flags',
+        icon: '🚩',
+        cost: 340,
+        desc: 'Slashes 🚀 Why Not Now? cooldown from 13s down to 2s and adds Rollout Frenzy (1.75x) bursts!'
+      },
+      {
+        id: 'ab_testing',
+        eventKey: 'upgrade_experiments',
+        name: 'Experiments (A/B)',
+        icon: '🧪',
+        cost: 650,
+        desc: '20% chance on any pickup to trigger a 3x Statistically Significant funding payout.'
+      },
+      {
+        id: 'heatmaps',
+        eventKey: 'upgrade_heatmaps',
+        name: 'Heatmaps',
+        icon: '🔥',
+        cost: 1200,
+        desc: 'Drops 9-second thermal zones across the arena that auto-capture customers inside them.'
+      },
+      {
+        id: 'surveys',
+        eventKey: 'upgrade_surveys',
+        name: 'Surveys',
+        icon: '📋',
+        cost: 2100,
+        desc: 'Every 10th customer submits NPS feedback for an instant +7x funding tip.'
+      },
+      {
+        id: 'error_tracking',
+        eventKey: 'upgrade_error_tracking',
+        name: 'Error Tracking',
+        icon: '🐛',
+        cost: 3600,
+        desc: 'Bugs bounce off Max instead of draining your funding, plus a massive AoE shockwave blast whenever Why Not Now? slams a Bug!'
+      },
+      {
+        id: 'data_warehouse',
+        eventKey: 'upgrade_data_warehouse',
+        name: 'Data Warehouse',
+        icon: '🏢',
+        cost: 6200,
+        desc: 'Syncs passive ETL batch funding every 4 seconds scaling with your unlocked PostHog stack.'
+      },
+      {
+        id: 'cdp',
+        eventKey: 'upgrade_cdp_pipelines',
+        name: 'CDP Pipelines',
+        icon: '🔄',
+        cost: 10500,
+        desc: 'Broadcasts real-time webhook arcs every 5s linking Max directly to the 6 highest-value customers on screen.'
+      },
+      {
+        id: 'logs',
+        eventKey: 'upgrade_logs',
+        name: 'Logs',
+        icon: '📜',
+        cost: 17500,
+        desc: 'Emits a structured log sonar pulse every 4s sweeping nearby customers.'
+      },
+      {
+        id: 'workflows',
+        eventKey: 'upgrade_workflows',
+        name: 'Workflows',
+        icon: '⚡',
+        cost: 29000,
+        desc: 'Triggers automated lightning chains every 6s linking and harvesting up to 8 customers.'
+      },
+      {
+        id: 'llm_analytics',
+        eventKey: 'upgrade_llm_analytics',
+        name: 'LLM Analytics',
+        icon: '🧠',
+        cost: 48000,
+        desc: 'Every 7th customer triggers an LLM Token Burst spawning 4 bonus micro-customers.'
+      },
+      {
+        id: 'revenue_analytics',
+        eventKey: 'upgrade_revenue_analytics',
+        name: 'Revenue Analytics',
+        icon: '💰',
+        cost: 80000,
+        desc: 'Doubles all Funding earned (+100%) and unlocks high-value Enterprise Whale customers.'
+      },
+      {
+        id: 'mobile_replay',
+        eventKey: 'upgrade_mobile_replay',
+        name: 'Mobile Replay',
+        icon: '📱',
+        cost: 135000,
+        desc: 'Deploys 2 Turbo Mobile Ghost hogs that dash rapidly across dense customer clusters.'
+      },
+      {
+        id: 'web_vitals',
+        eventKey: 'upgrade_web_vitals',
+        name: 'Web Vitals',
+        icon: '🚀',
+        cost: 220000,
+        desc: '99 Lighthouse Score: +55% Max movement speed and +60% arena customer spawn cap.'
+      },
+      {
+        id: 'posthog_ai',
+        eventKey: 'upgrade_posthog_ai',
+        name: 'PostHog AI (Max)',
+        icon: '✨',
+        cost: 340000,
+        desc: 'Autonomous AI orbital beams continuously harvest customer clusters every 3s.'
+      }
+    ];
+
+    const TOTAL_PRODUCTS = PRODUCTS.length; // 17 single-level products
+
+    // =========================================================================
+    // CEO QUOTES REGISTRY — LINKED TO COMPANY VALUE: "DO MORE WEIRD"
+    // Default (use_fake_ceo_quotes = false): ACTUAL_CEO_QUOTES (drawn randomly without replacement; stops once all 14 are used)
+    // Feature Flag ON (use_fake_ceo_quotes = true): FAKE_CEO_QUOTES (random repeating fake quotes)
+    // =========================================================================
+    const ACTUAL_CEO_QUOTES = [
+      {
+        id: 1,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: 'this ai thing is getting pretty good so I made the posthog origin story.'
+      },
+      {
+        id: 2,
+        platform: 'LinkedIn',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        quote: '"How to run a transparent startup" blog released, tons of visibility!'
+      },
+      {
+        id: 3,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: '"The Product-Market Fit Game" released - it went viral!'
+      },
+      {
+        id: 4,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `small-town farmer: "yeah, Opus 5.5 is cool, but i've gotten a lot of utility from GPT-6.2 Astra personally"\nme: "and Grok Bot?"\nfarmer: "it's fine i guess, i prefer my home OpenClaw setup with my Mac Mini"`
+      },
+      {
+        id: 5,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `so apparently, news to me, there are no "black friday deals" on Fable 5.2 tokens, and that guy standing outside YC headquarters wasn't the "Head of Tokenmaxxing at Claude" that was a made-up title\n\ni should have been suspicious when he said it wasn't a problem that i didn't have any cash and PostHog merch would work fine as currency`
+      },
+      {
+        id: 6,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: 'Max the Hedgehog has emerged as a dark horse candidate to be the next James Bond, according to Variety.'
+      },
+      {
+        id: 7,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `the elites don't want you to know this, but you can just manually add 90,000 steps in your Health app\ni'm at almost 100k steps today and i haven't even left my desk`
+      },
+      {
+        id: 8,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: 'i just did 7 rounds of interviews in GTA VI only to be told they were hiring an internal candidate'
+      },
+      {
+        id: 9,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: 'how it feels to spawn an army of superintelligent agents to build a generational startup (Uber for dogs where the dogs are the drivers)'
+      },
+      {
+        id: 10,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: '"claude task never started permissions needed" i cry everytim'
+      },
+      {
+        id: 11,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `BREAKING: the Microsoft Teams executive team visited an orphanage in Redmond today.\n'It's heartbreaking to see their sad little faces with no hope,' said Jose, age 6`
+      },
+      {
+        id: 12,
+        platform: 'LinkedIn',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        quote: "build things the way that works best for your customers, and that's not just your product - it's your gtm, everything really."
+      },
+      {
+        id: 13,
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: "geez, remember to check your kid's halloween candy. i just found a prompt injection in this Snicker's bar"
+      },
+      {
+        id: 14,
+        platform: 'LinkedIn',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        quote: "i'm excited to share that i've decided to post this image of New York City"
+      }
+    ];
+
+    const FAKE_CEO_QUOTES = [
+      {
+        id: 'fake_1',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `we just hit a major milestone: our roadmap now has a roadmap. the roadmap's roadmap lives in a doc nobody has opened since tuesday`
+      },
+      {
+        id: 'fake_2',
+        platform: 'LinkedIn',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        quote: `i'm thrilled to announce i've been promoted to Chief Vibes Officer, a role i created, approved, and will be reporting on to myself`
+      },
+      {
+        id: 'fake_3',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `if your dashboard has 47 charts and you look at 2 of them, you don't have analytics. you have a gallery`
+      },
+      {
+        id: 'fake_4',
+        platform: 'LinkedIn',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        quote: `i got rejected by 12 investors, so i built a product, shipped it to 3 users, and one of them was my mom. here's what that taught me about enterprise sales`
+      },
+      {
+        id: 'fake_5',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `found a bug in production. turns out it was a feature. i've filed it as a feature request against myself`
+      },
+      {
+        id: 'fake_6',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `sprint planning but every ticket is just a hedgehog emoji. velocity has never been higher`
+      },
+      {
+        id: 'fake_7',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `someone asked "what's the ARR of this meeting" and honestly nobody could say it was zero with confidence`
+      },
+      {
+        id: 'fake_8',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `my AI agent opened a PR to fix a bug, a second PR to fix the first PR, and a third PR to apologize. we ship 3x faster now. not better. faster`
+      },
+      {
+        id: 'fake_9',
+        platform: 'LinkedIn',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        quote: `i'm humbled to share that i read every message in #random today. best user research we've ever done`
+      },
+      {
+        id: 'fake_10',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `unpopular opinion: a changelog is just a love letter you send to people who didn't ask. send more love letters`
+      },
+      {
+        id: 'fake_11',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `we don't have a "move fast and break things" culture. we have a "move at a reasonable pace and then do something weird on a friday" culture`
+      },
+      {
+        id: 'fake_12',
+        platform: 'X',
+        badgeClass: 'bg-neutral-700 text-white',
+        quote: `Max has been in the same meeting for 4 hours. nobody knows why he's there. he's now VP of Vibes. we're not going to ask`
+      }
+    ];
+
+    // =========================================================================
+    // AUDIO ENGINE
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+    let lastPickupSoundTime = 0;
+
+    function playTone(freq, type = 'sine', duration = 0.08, vol = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, freq * 1.35), now + duration);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {}
+    }
+
+    function playPickupSound() {
+      const now = performance.now();
+      if (now - lastPickupSoundTime < 55) return;
+      lastPickupSoundTime = now;
+      playTone(440 + Math.random() * 180, 'triangle', 0.06, 0.06);
+    }
+
+    // =========================================================================
+    // GAME STATE
+    // =========================================================================
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+
+    let width = 800;
+    let height = 600;
+    let dpr = 1;
+
+    const state = {
+      runId: generateRunId(),
+      lastInputMode: (('ontouchstart' in window) || navigator.maxTouchPoints > 0) ? 'touch' : 'keyboard',
+      running: false,
+      paused: false,
+      won: false,
+      endless: false,
+      autoUpgradeEnabled: false,
+      useFakeCeoQuotes: false,
+      unusedActualQuoteIndices: [],
+      startTime: 0,
+      elapsed: 0,
+      customersCount: 0,
+      funding: 0,
+      unlocked: {},
+      totalUpgrades: 0,
+      bugsSlammedCount: 0,
+      whyNotNowCount: 0,
+      pmfCount: 0,
+      bugsDamagedCount: 0,
+      isSweeping: false,
+      pickupCounter: 0,
+      growthStreak: 0,
+      growthStreakTimer: 0,
+      frenzyTimer: 0,
+      ceoTimer: 30,
+      pmfCooldown: 0,
+      tipTimeout: null,
+      cdpTimer: 0,
+      logsTimer: 0,
+      workflowsTimer: 0,
+      warehouseTimer: 0,
+      aiLaserTimer: 0,
+      heatmapDropTimer: 0,
+      autoBuyTimer: 0,
+      nextAffordableId: null,
+      hudCache: { cust: -1, fund: -1, mult: '', stack: -1, shipState: '', shipSub: '', popupSig: '' }
+    };
+
+    PRODUCTS.forEach(p => { state.unlocked[p.id] = false; });
+
+    const player = {
+      x: 400,
+      y: 300,
+      vx: 0,
+      vy: 0,
+      radius: 23,
+      pounceTimer: 0,
+      pounceCooldown: 0,
+      pounceDirX: 1,
+      pounceDirY: 0,
+      facing: 1
+    };
+
+    const customers = [];
+    const bugs = [];
+    const ghosts = [];
+    const heatmaps = [];
+    const particles = [];
+    const floatingTexts = [];
+    const shockwaves = [];
+    const beams = [];
+
+    const MAX_PARTICLES = 42;
+    const MAX_TEXTS = 14;
+    const MAX_SHOCKWAVES = 6;
+
+    const keys = {};
+    let pointerActive = false;
+    let pointerX = 0;
+    let pointerY = 0;
+    let lastTapTime = 0;
+
+    // =========================================================================
+    // RESIZE & DPR CLAMPING
+    // =========================================================================
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      width = Math.max(300, rect.width);
+      height = Math.max(300, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      player.x = Math.min(Math.max(player.x, 30), width - 30);
+      player.y = Math.min(Math.max(player.y, 30), height - 30);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // =========================================================================
+    // HELPERS & UPGRADE CALCULATIONS
+    // =========================================================================
+    function isUnlocked(id) {
+      return Boolean(state.unlocked[id]);
+    }
+
+    const SKILL_CD_SCALE = 1; // global multiplier for skill cooldowns (base values below are already in whole seconds)
+
+    function getGlobalMultiplier() {
+      let mult = 1 + state.totalUpgrades * 0.09;
+      if (isUnlocked('revenue_analytics')) mult *= 2.0;
+      if (state.frenzyTimer > 0) mult *= 1.75;
+      return mult;
+    }
+
+    function getPlayerSpeed() {
+      let spd = 250;
+      if (isUnlocked('web_analytics')) spd *= 1.18;
+      if (isUnlocked('web_vitals')) spd *= 1.55;
+      return spd;
+    }
+
+    function getPickupRadius() {
+      let r = player.radius + 14;
+      if (isUnlocked('product_analytics')) r += 22;
+      return r;
+    }
+
+    function getMaxCustomers() {
+      let cap = 22;
+      if (isUnlocked('web_analytics')) cap += 11;
+      if (isUnlocked('web_vitals')) cap += 16;
+      return cap;
+    }
+
+    function formatNum(n) {
+      if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + 'M';
+      if (n >= 10_000) return (n / 1_000).toFixed(1) + 'K';
+      return Math.floor(n).toLocaleString();
+    }
+
+    function swapPop(arr, index) {
+      const last = arr.length - 1;
+      if (index < last) arr[index] = arr[last];
+      arr.pop();
+    }
+
+    // =========================================================================
+    // VISUAL FX HELPERS
+    // =========================================================================
+    function addParticles(x, y, color, count = 6) {
+      for (let i = 0; i < count; i++) {
+        if (particles.length >= MAX_PARTICLES) swapPop(particles, 0);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 40 + Math.random() * 120;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 0.35 + Math.random() * 0.25,
+          maxLife: 0.6,
+          size: 2.5 + Math.random() * 2.5,
+          color
+        });
+      }
+    }
+
+    function addFloatingText(x, y, text, color = '#F9BD2B', scale = 1) {
+      if (floatingTexts.length >= MAX_TEXTS) swapPop(floatingTexts, 0);
+      floatingTexts.push({
+        x, y,
+        text,
+        color,
+        scale,
+        life: 0.95
+      });
+    }
+
+    function addShockwave(x, y, maxR, color = '#F54E00') {
+      if (shockwaves.length >= MAX_SHOCKWAVES) swapPop(shockwaves, 0);
+      shockwaves.push({ x, y, r: 12, maxR, color, life: 0.38, maxLife: 0.38 });
+    }
+
+    // =========================================================================
+    // MAX AI TIP BANNER (7 SECONDS ON EVERY UNLOCK — EVEN IN AUTOBUY MODE)
+    // =========================================================================
+    const tipBanner = document.getElementById('max-tip-banner');
+    const tipTitle = document.getElementById('max-tip-title');
+    const tipBody = document.getElementById('max-tip-body');
+
+    function showMaxTip(title, body) {
+      if (state.tipTimeout) clearTimeout(state.tipTimeout);
+      tipTitle.textContent = title;
+      tipBody.textContent = body;
+      tipBanner.classList.remove('hidden');
+      state.tipTimeout = setTimeout(() => {
+        tipBanner.classList.add('hidden');
+      }, 7000);
+    }
+
+    function hideMaxTip() {
+      if (state.tipTimeout) clearTimeout(state.tipTimeout);
+      tipBanner.classList.add('hidden');
+    }
+
+    document.getElementById('btn-close-tip').addEventListener('click', hideMaxTip);
+
+    // =========================================================================
+    // SPAWNING ENTITIES
+    // =========================================================================
+    function spawnCustomer(customX, customY, forceTier = null) {
+      if (customers.length >= getMaxCustomers() + 10) return;
+      const margin = 28;
+      const x = customX !== undefined ? customX : margin + Math.random() * (width - margin * 2);
+      const y = customY !== undefined ? customY : margin + Math.random() * (height - margin * 2);
+
+      let tier = 'normal';
+      let baseVal = 4;
+      let custGain = 115;
+      let color = '#F9BD2B';
+      let radius = 7;
+
+      const hasWeb = isUnlocked('web_analytics');
+      const hasRev = isUnlocked('revenue_analytics');
+
+      if (forceTier) {
+        tier = forceTier;
+      } else {
+        const roll = Math.random();
+        if (hasRev && roll < 0.16) {
+          tier = 'whale';
+        } else if (hasWeb && roll < 0.28) {
+          tier = 'vip';
+        }
+      }
+
+      if (tier === 'vip') {
+        baseVal = 13;
+        custGain = 295;
+        color = '#38BDF8';
+        radius = 8.5;
+      } else if (tier === 'whale') {
+        baseVal = 40;
+        custGain = 820;
+        color = '#34D399';
+        radius = 11;
+      } else if (tier === 'token') {
+        baseVal = 8;
+        custGain = 185;
+        color = '#C084FC';
+        radius = 6;
+      }
+
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 16 + Math.random() * 24;
+      customers.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        tier,
+        baseVal,
+        custGain,
+        color,
+        radius,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    function spawnBug() {
+      if (bugs.length >= 5) return;
+      const edge = Math.floor(Math.random() * 4);
+      let x = 20, y = 20;
+      if (edge === 0) { x = Math.random() * width; y = 16; }
+      else if (edge === 1) { x = width - 16; y = Math.random() * height; }
+      else if (edge === 2) { x = Math.random() * width; y = height - 16; }
+      else { x = 16; y = Math.random() * height; }
+
+      const angle = Math.atan2(height * 0.5 - y, width * 0.5 - x) + (Math.random() - 0.5) * 0.9;
+      const speed = 42 + Math.random() * 28;
+      bugs.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        radius: 12,
+        wobble: Math.random() * 6,
+        speed,
+        hitCd: 0
+      });
+    }
+
+    function syncGhosts() {
+      const replayCount = isUnlocked('session_replay') ? 2 : 0;
+      const mobileCount = isUnlocked('mobile_replay') ? 2 : 0;
+      const desired = replayCount + mobileCount;
+      while (ghosts.length < desired) {
+        const isTurbo = ghosts.length >= replayCount;
+        ghosts.push({
+          x: width * (0.25 + Math.random() * 0.5),
+          y: height * (0.25 + Math.random() * 0.5),
+          vx: (Math.random() - 0.5) * 140,
+          vy: (Math.random() - 0.5) * 140,
+          wanderTimer: 0.5 + Math.random() * 1.5,
+          turbo: isTurbo
+        });
+      }
+    }
+
+    // =========================================================================
+    // COLLECTION & REWORKED PRODUCT-MARKET FIT (STREAK-BASED, SCREEN-SIZE INDEPENDENT)
+    // =========================================================================
+    function awardCustomer(c, sourceMult = 1) {
+      const prodBonus = isUnlocked('product_analytics') ? 1.55 : 1.0;
+
+      let critMult = 1;
+      if (isUnlocked('ab_testing') && Math.random() < 0.20) {
+        critMult = 3.0;
+      }
+
+      const mult = getGlobalMultiplier() * prodBonus * critMult * sourceMult;
+      const earned = Math.max(1, Math.round(c.baseVal * mult));
+      const custEarned = Math.max(1, Math.round(c.custGain * (1 + state.totalUpgrades * 0.14)));
+
+      state.funding += earned;
+      state.customersCount += custEarned;
+      state.pickupCounter++;
+
+      // Growth streak for Product-Market Fit (works identically on large desktop & mobile screens)
+      state.growthStreak++;
+      state.growthStreakTimer = 2.6;
+
+      // Surveys NPS bonus
+      if (isUnlocked('surveys') && state.pickupCounter % 10 === 0) {
+        const tip = earned * 7;
+        state.funding += tip;
+        addFloatingText(c.x, c.y - 18, `📋 NPS +$${formatNum(tip)}`, '#38BDF8', 1.05);
+      }
+
+      // LLM Token Burst
+      if (isUnlocked('llm_analytics') && state.pickupCounter % 7 === 0) {
+        for (let b = 0; b < 4; b++) {
+          spawnCustomer(
+            Math.min(width - 24, Math.max(24, c.x + (Math.random() - 0.5) * 70)),
+            Math.min(height - 24, Math.max(24, c.y + (Math.random() - 0.5) * 70)),
+            'token'
+          );
+        }
+        addFloatingText(c.x, c.y - 26, '🧠 Token Burst!', '#C084FC', 1.0);
+      }
+
+      if (critMult > 1) {
+        addFloatingText(c.x, c.y - 10, `🧪 +$${formatNum(earned)}`, '#F472B6', 1.05);
+      } else {
+        addFloatingText(c.x, c.y - 8, `+$${formatNum(earned)}`, c.color, 0.95);
+      }
+
+      addParticles(c.x, c.y, c.color, 4);
+      playPickupSound();
+    }
+
+    function collectInRadius(cx, cy, radius, sourceMult = 1) {
+      if (state.isSweeping) return 0;
+      state.isSweeping = true;
+      let count = 0;
+      try {
+        const rSq = radius * radius;
+        for (let i = customers.length - 1; i >= 0; i--) {
+          const c = customers[i];
+          if (!c) continue;
+          const dx = c.x - cx;
+          const dy = c.y - cy;
+          if (dx * dx + dy * dy <= rSq) {
+            swapPop(customers, i);
+            awardCustomer(c, sourceMult);
+            count++;
+          }
+        }
+      } finally {
+        state.isSweeping = false;
+      }
+      checkPMFAndVictory();
+      return count;
+    }
+
+    function showEndGameModal(title, subtitle) {
+      state.running = false;
+      const mins = Math.floor(state.elapsed / 60).toString().padStart(2, '0');
+      const secs = Math.floor(state.elapsed % 60).toString().padStart(2, '0');
+      document.getElementById('end-modal-title').textContent = title;
+      document.getElementById('end-modal-subtitle').textContent = subtitle;
+      document.getElementById('win-time').textContent = `${mins}:${secs}`;
+      document.getElementById('win-stack').textContent = `${state.totalUpgrades} / ${TOTAL_PRODUCTS}`;
+      document.getElementById('victory-modal').classList.remove('hidden');
+    }
+
+    function checkPMFAndVictory() {
+      // Reworked Product-Market Fit: triggers reliably on desktop & mobile when sustaining a 22-customer growth streak
+      if (state.growthStreak >= 22 && state.pmfCooldown <= 0) {
+        state.growthStreak = 0;
+        state.pmfCooldown = 16 * SKILL_CD_SCALE;
+        const bonus = Math.max(120, Math.round(state.funding * 0.25));
+        state.funding += bonus;
+        state.frenzyTimer = Math.max(state.frenzyTimer, 4.5);
+        addShockwave(player.x, player.y, 260, '#34D399');
+        addFloatingText(player.x, player.y - 30, `📈 PRODUCT-MARKET FIT! +$${formatNum(bonus)}`, '#34D399', 1.25);
+        playTone(660, 'triangle', 0.22, 0.12);
+        state.pmfCount++;
+        if (state.pmfCount <= 3) window.trackHogEvent('product_market_fit_achieved', { bonus, pmf_count: state.pmfCount }); // capped at 3 per run
+        // Spawn a tight celebration cluster right near Max
+        for (let i = 0; i < 10; i++) {
+          spawnCustomer(
+            Math.min(width - 28, Math.max(28, player.x + (Math.random() - 0.5) * 220)),
+            Math.min(height - 28, Math.max(28, player.y + (Math.random() - 0.5) * 220))
+          );
+        }
+      }
+
+      if (!state.won && state.customersCount >= 1_000_000) {
+        state.won = true;
+        playTone(880, 'sine', 0.35, 0.14);
+        window.trackHogEvent('million_customers_reached', {
+          elapsed_sec: Math.round(state.elapsed),
+          upgrades: state.totalUpgrades,
+          bugs_slammed_total: state.bugsSlammedCount,
+          bugs_damaged_total: state.bugsDamagedCount,
+          why_not_now_total: state.whyNotNowCount,
+          pmf_total: state.pmfCount
+        });
+        showEndGameModal('1,000,000 CUSTOMERS!', 'You scaled the entire PostHog stack to unicorn status.');
+      }
+    }
+
+    // =========================================================================
+    // "WHY NOT NOW?" ACTION (AVAILABLE FROM START — 10s COOLDOWN UNTIL FEATURE FLAGS)
+    // =========================================================================
+    function getWhyNotNowCooldown() {
+      return (isUnlocked('feature_flags') ? 2 : 13) * SKILL_CD_SCALE;
+    }
+
+    function triggerWhyNotNow() {
+      if (!state.running || state.paused) return;
+      if (player.pounceCooldown > 0) return;
+
+      player.pounceTimer = 0.24;
+      player.pounceCooldown = getWhyNotNowCooldown();
+
+      let dx = player.vx;
+      let dy = player.vy;
+      const mag = Math.hypot(dx, dy);
+      if (mag > 10) {
+        player.pounceDirX = dx / mag;
+        player.pounceDirY = dy / mag;
+      } else {
+        player.pounceDirX = player.facing;
+        player.pounceDirY = 0;
+      }
+
+      addShockwave(player.x, player.y, 75, '#F9BD2B');
+      playTone(520, 'sawtooth', 0.12, 0.08);
+      state.whyNotNowCount++;
+      if (state.whyNotNowCount === 1) { // first use per run only; the total goes in the end-of-run events
+        window.trackHogEvent('why_not_now_used', {
+          has_feature_flags: isUnlocked('feature_flags'),
+          has_error_tracking: isUnlocked('error_tracking')
+        });
+      }
+
+      if (isUnlocked('feature_flags') && Math.random() < 0.35) {
+        state.frenzyTimer = 5.5;
+        addFloatingText(player.x, player.y - 26, '🚩 ROLLOUT FRENZY (1.75x)!', '#F54E00', 1.1);
+      }
+
+      collectInRadius(player.x, player.y, getPickupRadius() + 36, 1.25);
+      squashBugsAt(player.x, player.y, player.radius + 32, true);
+    }
+
+    function squashBugsAt(cx, cy, hitRadius, isDashSlam = false) {
+      const hasErrorTracking = isUnlocked('error_tracking');
+      const rSq = hitRadius * hitRadius;
+
+      for (let i = bugs.length - 1; i >= 0; i--) {
+        const b = bugs[i];
+        if (!b) continue;
+        const dx = b.x - cx;
+        const dy = b.y - cy;
+        if (dx * dx + dy * dy <= rSq) {
+          swapPop(bugs, i);
+          state.bugsSlammedCount++;
+
+          if (hasErrorTracking) {
+            // Error Tracking links massive AoE blast to Bug slams
+            const blastRadius = 155;
+            const bountyMult = 1.25 * (isDashSlam ? 1.35 : 1.0);
+            const bounty = Math.max(20, Math.round((45 + state.totalUpgrades * 24) * getGlobalMultiplier() * bountyMult));
+            state.funding += bounty;
+            addShockwave(b.x, b.y, blastRadius, '#EF4444');
+            addParticles(b.x, b.y, '#EF4444', 10);
+            const label = isDashSlam ? `🚀💥 WHY NOT NOW! +$${formatNum(bounty)}` : `💥 BUG PATCHED +$${formatNum(bounty)}`;
+            addFloatingText(b.x, b.y - 12, label, '#F87171', 1.12);
+            playTone(220, 'square', 0.16, 0.1);
+            collectInRadius(b.x, b.y, blastRadius, 1.25);
+          } else if (isDashSlam) {
+            // Without Error Tracking: single-bug slam bonus (no AoE shockwave)
+            const slamBonus = Math.max(15, Math.round((35 + state.totalUpgrades * 20) * getGlobalMultiplier() * 1.1));
+            state.funding += slamBonus;
+            addParticles(b.x, b.y, '#F9BD2B', 8);
+            addFloatingText(b.x, b.y - 14, `🚀 BUG SLAM! +$${formatNum(slamBonus)}`, '#F9BD2B', 1.12);
+            playTone(340, 'triangle', 0.14, 0.1);
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // CEO CAMEO POPUP — LINKED TO COMPANY VALUE: "DO MORE WEIRD"
+    // =========================================================================
+    const ceoModal = document.getElementById('ceo-modal');
+    function resetActualQuotePool() {
+      state.unusedActualQuoteIndices = ACTUAL_CEO_QUOTES.map((_, idx) => idx);
+    }
+    resetActualQuotePool();
+
+    function triggerCeoCameo() {
+      let entry = null;
+      if (state.useFakeCeoQuotes) {
+        entry = FAKE_CEO_QUOTES[Math.floor(Math.random() * FAKE_CEO_QUOTES.length)];
+      } else {
+        if (state.unusedActualQuoteIndices.length === 0) {
+          // All 14 actual quotes have already been shown; no more viral posts in this run
+          return;
+        }
+        const pickPos = Math.floor(Math.random() * state.unusedActualQuoteIndices.length);
+        const quoteIdx = state.unusedActualQuoteIndices.splice(pickPos, 1)[0];
+        entry = ACTUAL_CEO_QUOTES[quoteIdx];
+      }
+
+      const pct = 30 + Math.floor(Math.random() * 71);
+      const bonus = Math.max(75, Math.round(state.funding * (pct / 100)));
+
+      state.funding += bonus;
+      const badge = document.getElementById('ceo-platform-badge');
+      if (state.useFakeCeoQuotes) {
+        badge.textContent = 'PARODY';
+        badge.className = 'inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-neutral-700 text-white';
+      } else {
+        badge.textContent = '';
+        badge.className = 'hidden';
+      }
+      document.getElementById('ceo-bonus-pill').textContent = `+$${formatNum(bonus)}`;
+      document.getElementById('ceo-post-text').textContent = entry.quote;
+      ceoModal.classList.remove('hidden');
+
+      addFloatingText(width * 0.5, height * 0.35, `🌀 DO MORE WEIRD! +$${formatNum(bonus)}`, '#F472B6', 1.25);
+      playTone(580, 'triangle', 0.2, 0.1);
+      window.trackHogEvent('ceo_viral_post_triggered', {
+        company_value: 'Do More Weird',
+        quote_id: entry.id,
+        quote_mode: state.useFakeCeoQuotes ? 'fake_quotes' : 'actual_quotes',
+        remaining_actual_quotes: state.useFakeCeoQuotes ? null : state.unusedActualQuoteIndices.length,
+        platform: entry.platform,
+        bonus_amount: bonus
+      });
+    }
+
+    document.getElementById('btn-close-ceo').addEventListener('click', () => {
+      ceoModal.classList.add('hidden');
+    });
+
+    // =========================================================================
+    // UPGRADE PURCHASE (SINGLE LEVEL — SHOWS 7s ON-SCREEN BANNER EVEN ON AUTOBUY)
+    // =========================================================================
+    function purchaseUpgrade(prodId, triggerSource = 'manual_click') {
+      const prod = PRODUCTS.find(p => p.id === prodId);
+      if (!prod || isUnlocked(prodId)) return false;
+      if (state.funding < prod.cost) return false;
+
+      state.funding -= prod.cost;
+      state.unlocked[prodId] = true;
+      state.totalUpgrades++;
+
+      const prefix = triggerSource === 'auto_upgrade_flag' ? '🚩 Auto-Buy Unlocked: ' : '';
+      showMaxTip(`${prefix}${prod.icon} ${prod.name}`, prod.desc);
+
+      if (prodId === 'session_replay' || prodId === 'mobile_replay') {
+        syncGhosts();
+      }
+      if (prodId === 'feature_flags') {
+        player.pounceCooldown = Math.min(player.pounceCooldown, getWhyNotNowCooldown());
+      }
+
+      addShockwave(player.x, player.y, 95, '#38BDF8');
+      playTone(620, 'sine', 0.15, 0.1);
+
+      window.trackHogEvent('product_upgrade_purchased', {
+        product_id: prodId,
+        product_name: prod.name,
+        cost_paid: prod.cost,
+        trigger_source: triggerSource
+      });
+
+      syncHUD();
+      renderProductSidebar(true);
+      return true;
+    }
+
+    document.getElementById('btn-popup-buy').addEventListener('pointerdown', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (state.nextAffordableId) {
+        purchaseUpgrade(state.nextAffordableId, 'arena_popup');
+      }
+    });
+
+    // =========================================================================
+    // SIDEBAR RENDERING
+    // =========================================================================
+    let lastSidebarSignature = '';
+
+    function renderProductSidebar(force = false) {
+      const sig = PRODUCTS.map(p => {
+        const done = isUnlocked(p.id) ? 1 : 0;
+        const can = !done && state.funding >= p.cost ? 1 : 0;
+        return `${done}:${can}`;
+      }).join('|');
+
+      if (!force && sig === lastSidebarSignature) return;
+      lastSidebarSignature = sig;
+
+      const listContainer = document.getElementById('product-list');
+
+      listContainer.innerHTML = PRODUCTS.map(p => {
+        const done = isUnlocked(p.id);
+        const canAfford = !done && state.funding >= p.cost;
+
+        return `
+          <div class="p-3 rounded-xl border ${
+            done
+              ? 'bg-emerald-950/25 border-emerald-500/40'
+              : canAfford
+                ? 'bg-[#212532] border-[#F54E00]/85 shadow-md'
+                : 'bg-[#1B1D26] border-[#2A2E3B]'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-lg md:text-xl">${p.icon}</span>
+                <div>
+                  <div class="text-xs md:text-sm font-bold text-white leading-tight">${p.name}</div>
+                  <div class="text-[11px] font-mono ${done ? 'text-emerald-400' : 'text-gray-400'}">
+                    ${done ? 'UNLOCKED' : 'Locked'}
+                  </div>
+                </div>
+              </div>
+              ${
+                done
+                  ? `<span class="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-black">ACTIVE</span>`
+                  : `<button type="button" data-buy="${p.id}" class="px-3 py-1.5 rounded-lg font-mono text-xs md:text-sm font-black transition cursor-pointer ${
+                      canAfford
+                        ? 'bg-[#F54E00] hover:bg-[#ff5e14] text-white shadow'
+                        : 'bg-[#282C38] text-gray-400'
+                    }">$${formatNum(p.cost)}</button>`
+              }
+            </div>
+            <p class="text-[11px] md:text-xs text-gray-300 mt-1.5 leading-snug">
+              ${p.desc}
+            </p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('stack-sidebar').addEventListener('pointerdown', e => {
+      const btn = e.target.closest('[data-buy]');
+      if (btn) {
+        e.preventDefault();
+        purchaseUpgrade(btn.getAttribute('data-buy'), 'sidebar_catalog');
+      }
+    });
+
+    // =========================================================================
+    // PAUSE & SURVEY MODALS
+    // =========================================================================
+    const pauseModal = document.getElementById('pause-modal');
+    const surveyModal = document.getElementById('survey-modal');
+    let selectedSurveyRating = null;
+
+    function openPauseModal() {
+      if (!state.running && !state.paused) return;
+      state.paused = true;
+      pauseModal.classList.remove('hidden');
+      window.trackHogEvent('game_paused');
+    }
+
+    function resumeGame() {
+      state.paused = false;
+      pauseModal.classList.add('hidden');
+      surveyModal.classList.add('hidden');
+      lastFrameTime = performance.now();
+      window.trackHogEvent('game_resumed');
+    }
+
+    document.getElementById('btn-pause').addEventListener('click', () => {
+      if (state.paused) resumeGame();
+      else openPauseModal();
+    });
+    document.getElementById('btn-resume').addEventListener('click', resumeGame);
+
+    document.getElementById('btn-quit-game').addEventListener('click', () => {
+      pauseModal.classList.add('hidden');
+      state.paused = false;
+      window.trackHogEvent('game_quit_early', {
+        bugs_slammed_total: state.bugsSlammedCount,
+        bugs_damaged_total: state.bugsDamagedCount,
+        why_not_now_total: state.whyNotNowCount,
+        pmf_total: state.pmfCount
+      });
+      showEndGameModal('RUN ENDED', 'Thanks for playtesting Hog the Million!');
+    });
+
+    function openSurveyModal(source) {
+      selectedSurveyRating = null;
+      document.querySelectorAll('.survey-rate-btn').forEach(b => {
+        b.classList.remove('bg-[#F9BD2B]', 'text-[#151515]', 'border-[#F9BD2B]');
+        b.classList.add('bg-[#252936]', 'text-white');
+      });
+      document.getElementById('survey-comment').value = '';
+      surveyModal.classList.remove('hidden');
+      window.trackHogEvent('playtest_survey_opened', { survey_name: 'Hog the Million Beta Feedback', trigger_source: source });
+    }
+
+    document.getElementById('btn-open-survey-pause').addEventListener('click', () => openSurveyModal('pause_menu'));
+    document.getElementById('btn-open-survey-end').addEventListener('click', () => openSurveyModal('end_game_screen'));
+    document.getElementById('btn-close-survey').addEventListener('click', () => {
+      surveyModal.classList.add('hidden');
+      window.trackHogEvent('playtest_survey_dismissed', { survey_name: 'Hog the Million Beta Feedback' });
+    });
+
+    document.getElementById('survey-rating-group').addEventListener('click', e => {
+      const btn = e.target.closest('[data-rating]');
+      if (!btn) return;
+      selectedSurveyRating = Number(btn.getAttribute('data-rating'));
+      document.querySelectorAll('.survey-rate-btn').forEach(b => {
+        const isSel = Number(b.getAttribute('data-rating')) === selectedSurveyRating;
+        b.classList.toggle('bg-[#F9BD2B]', isSel);
+        b.classList.toggle('text-[#151515]', isSel);
+        b.classList.toggle('border-[#F9BD2B]', isSel);
+        b.classList.toggle('bg-[#252936]', !isSel);
+        b.classList.toggle('text-white', !isSel);
+      });
+    });
+
+    document.getElementById('btn-submit-survey').addEventListener('click', () => {
+      const comment = document.getElementById('survey-comment').value.trim();
+      window.trackHogEvent('playtest_survey_submitted', {
+        survey_name: 'Hog the Million Beta Feedback',
+        rating: selectedSurveyRating,
+        comment
+      });
+      surveyModal.classList.add('hidden');
+      showMaxTip('📋 Survey Submitted!', 'Thanks for sending telemetry to PostHog!');
+    });
+
+    // =========================================================================
+    // MAIN SIMULATION UPDATE
+    // =========================================================================
+    let spawnTimer = 0;
+    let bugSpawnTimer = 4;
+
+    function update(dt) {
+      if (!state.running || state.paused) return;
+      state.elapsed += dt;
+
+      if (state.frenzyTimer > 0) state.frenzyTimer = Math.max(0, state.frenzyTimer - dt);
+      if (state.pmfCooldown > 0) state.pmfCooldown = Math.max(0, state.pmfCooldown - dt);
+
+      if (state.growthStreakTimer > 0) {
+        state.growthStreakTimer -= dt;
+        if (state.growthStreakTimer <= 0) state.growthStreak = 0;
+      }
+
+      // Remote PostHog Flag Auto-Buy execution (still shows 7s Max AI upgrade banner on screen)
+      if (state.autoUpgradeEnabled) {
+        state.autoBuyTimer -= dt;
+        if (state.autoBuyTimer <= 0) {
+          state.autoBuyTimer = 0.35;
+          if (state.nextAffordableId) {
+            purchaseUpgrade(state.nextAffordableId, 'auto_upgrade_flag');
+          }
+        }
+      }
+
+      state.ceoTimer -= dt;
+      if (state.ceoTimer <= 0 && ceoModal.classList.contains('hidden')) {
+        state.ceoTimer = 45 + Math.random() * 20;
+        if (state.funding >= 250 && Math.random() < 0.8) triggerCeoCameo();
+      }
+
+      spawnTimer -= dt;
+      const targetCap = getMaxCustomers();
+      if (spawnTimer <= 0) {
+        spawnTimer = customers.length < targetCap * 0.5 ? 0.21 : 0.43;
+        if (customers.length < targetCap) spawnCustomer();
+      }
+
+      bugSpawnTimer -= dt;
+      if (bugSpawnTimer <= 0) {
+        bugSpawnTimer = isUnlocked('error_tracking') ? 4.2 : 6.5;
+        spawnBug();
+      }
+
+      let moveX = 0;
+      let moveY = 0;
+      if (keys['ArrowUp'] || keys['KeyW']) moveY -= 1;
+      if (keys['ArrowDown'] || keys['KeyS']) moveY += 1;
+      if (keys['ArrowLeft'] || keys['KeyA']) moveX -= 1;
+      if (keys['ArrowRight'] || keys['KeyD']) moveX += 1;
+
+      if (moveX !== 0 || moveY !== 0) {
+        const len = Math.hypot(moveX, moveY);
+        moveX /= len;
+        moveY /= len;
+      } else if (pointerActive) {
+        const dx = pointerX - player.x;
+        const dy = pointerY - player.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 8) {
+          moveX = dx / dist;
+          moveY = dy / dist;
+        }
+      }
+
+      const baseSpd = getPlayerSpeed();
+      if (player.pounceCooldown > 0) player.pounceCooldown = Math.max(0, player.pounceCooldown - dt);
+
+      if (player.pounceTimer > 0) {
+        player.pounceTimer -= dt;
+        player.vx = player.pounceDirX * baseSpd * 2.45;
+        player.vy = player.pounceDirY * baseSpd * 2.45;
+        squashBugsAt(player.x, player.y, player.radius + 16, true);
+      } else {
+        player.vx = moveX * baseSpd;
+        player.vy = moveY * baseSpd;
+      }
+
+      if (Math.abs(player.vx) > 5) player.facing = player.vx >= 0 ? 1 : -1;
+
+      player.x = Math.min(width - player.radius, Math.max(player.radius, player.x + player.vx * dt));
+      player.y = Math.min(height - player.radius, Math.max(player.radius, player.y + player.vy * dt));
+
+      collectInRadius(player.x, player.y, getPickupRadius(), 1);
+
+      // Update Customers
+      for (let i = 0; i < customers.length; i++) {
+        const c = customers[i];
+        c.pulse += dt * 4;
+        c.x += c.vx * dt;
+        c.y += c.vy * dt;
+
+        if (c.x < 14) { c.x = 14; c.vx = Math.abs(c.vx); }
+        if (c.x > width - 14) { c.x = width - 14; c.vx = -Math.abs(c.vx); }
+        if (c.y < 14) { c.y = 14; c.vy = Math.abs(c.vy); }
+        if (c.y > height - 14) { c.y = height - 14; c.vy = -Math.abs(c.vy); }
+      }
+
+      // Update Bugs (without Error Tracking a touch costs funding; with it the bug is knocked away; only a Why Not Now? dash slams it)
+      for (let i = bugs.length - 1; i >= 0; i--) {
+        const b = bugs[i];
+        if (!b) continue;
+        b.wobble += dt * 7;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        if (b.hitCd > 0) b.hitCd -= dt;
+
+        // knockback decays back to the bug's normal speed
+        const bSpd = Math.hypot(b.vx, b.vy);
+        if (bSpd > b.speed * 1.05) {
+          const ns = Math.max(b.speed, bSpd - 320 * dt);
+          b.vx *= ns / bSpd;
+          b.vy *= ns / bSpd;
+        }
+
+        if (b.x < 12) { b.x = 12; b.vx = Math.abs(b.vx); }
+        if (b.x > width - 12) { b.x = width - 12; b.vx = -Math.abs(b.vx); }
+        if (b.y < 12) { b.y = 12; b.vy = Math.abs(b.vy); }
+        if (b.y > height - 12) { b.y = height - 12; b.vy = -Math.abs(b.vy); }
+
+        const dist = Math.hypot(b.x - player.x, b.y - player.y);
+        if (dist <= player.radius + b.radius) {
+          if (player.pounceTimer > 0) {
+            squashBugsAt(player.x, player.y, player.radius + b.radius + 6, true);
+          } else if (isUnlocked('error_tracking')) {
+            // Error Tracking: the bug is knocked away from Max and cannot hurt him
+            let nx = b.x - player.x;
+            let ny = b.y - player.y;
+            const nl = Math.hypot(nx, ny);
+            if (nl < 0.001) { const a = Math.random() * Math.PI * 2; nx = Math.cos(a); ny = Math.sin(a); }
+            else { nx /= nl; ny /= nl; }
+            const sepDist = player.radius + b.radius + 4;
+            b.x = player.x + nx * sepDist;
+            b.y = player.y + ny * sepDist;
+            b.vx = nx * b.speed * 4;
+            b.vy = ny * b.speed * 4;
+          } else if (b.hitCd <= 0) {
+            // No Error Tracking: Max takes the penalty (max one hit per bug per second); the bug stays put
+            b.hitCd = 1;
+            state.bugsDamagedCount++;
+            const loss = Math.min(state.funding, Math.round(state.funding * 0.25));
+            state.funding -= loss;
+            addFloatingText(player.x, player.y - 16, loss > 0 ? `🐛 Bug! -$${formatNum(loss)}` : '🐛 Bugged!', '#EF4444', 1);
+            playTone(150, 'sawtooth', 0.16, 0.08);
+          }
+        }
+      }
+
+      // Update Ghosts
+      for (let i = 0; i < ghosts.length; i++) {
+        const g = ghosts[i];
+        g.wanderTimer -= dt;
+        if (g.wanderTimer <= 0) {
+          g.wanderTimer = 0.8 + Math.random() * 1.4;
+          const spd = g.turbo ? 235 : 175;
+          if (customers.length > 0 && Math.random() < 0.72) {
+            const target = customers[Math.floor(Math.random() * customers.length)];
+            const ang = Math.atan2(target.y - g.y, target.x - g.x);
+            g.vx = Math.cos(ang) * spd;
+            g.vy = Math.sin(ang) * spd;
+          } else {
+            const ang = Math.random() * Math.PI * 2;
+            g.vx = Math.cos(ang) * spd;
+            g.vy = Math.sin(ang) * spd;
+          }
+        }
+        g.x += g.vx * dt;
+        g.y += g.vy * dt;
+        if (g.x < 20) { g.x = 20; g.vx = Math.abs(g.vx); }
+        if (g.x > width - 20) { g.x = width - 20; g.vx = -Math.abs(g.vx); }
+        if (g.y < 20) { g.y = 20; g.vy = Math.abs(g.vy); }
+        if (g.y > height - 20) { g.y = height - 20; g.vy = -Math.abs(g.vy); }
+
+        collectInRadius(g.x, g.y, g.turbo ? 32 : 26, 0.9);
+      }
+
+      // Heatmaps (9-second lifetime + greyed-out 'heapmap' telemetry label on every occurrence)
+      if (isUnlocked('heatmaps')) {
+        state.heatmapDropTimer -= dt;
+        if (state.heatmapDropTimer <= 0) {
+          state.heatmapDropTimer = 5 * SKILL_CD_SCALE;
+          if (heatmaps.length >= 4) swapPop(heatmaps, 0);
+          heatmaps.push({
+            x: player.x,
+            y: player.y,
+            radius: 62,
+            life: 9.0,
+            maxLife: 9.0,
+            tick: 0
+          });
+        }
+      }
+      for (let i = heatmaps.length - 1; i >= 0; i--) {
+        const h = heatmaps[i];
+        h.life -= dt;
+        h.tick -= dt;
+        if (h.tick <= 0) {
+          h.tick = 0.45;
+          collectInRadius(h.x, h.y, h.radius, 1.3);
+        }
+        if (h.life <= 0) swapPop(heatmaps, i);
+      }
+
+      // Data Warehouse passive ETL batch
+      if (isUnlocked('data_warehouse')) {
+        state.warehouseTimer -= dt;
+        if (state.warehouseTimer <= 0) {
+          state.warehouseTimer = 4 * SKILL_CD_SCALE;
+          const etl = Math.max(20, Math.round((24 + state.totalUpgrades * 18) * getGlobalMultiplier() * 1.4));
+          state.funding += etl;
+          addFloatingText(width - 95, 55, `🏢 ETL +$${formatNum(etl)}`, '#60A5FA', 0.95);
+        }
+      }
+
+      // Reworked CDP Pipelines: Real-time Webhook Stream arcs linking Max directly to the 6 highest-value customers on screen
+      if (isUnlocked('cdp')) {
+        state.cdpTimer -= dt;
+        if (state.cdpTimer <= 0) {
+          state.cdpTimer = 5 * SKILL_CD_SCALE;
+          if (customers.length > 0 && !state.isSweeping) {
+            state.isSweeping = true;
+            try {
+              const ranked = customers
+                .map((c, idx) => ({ c, idx }))
+                .sort((a, b) => b.c.baseVal - a.c.baseVal)
+                .slice(0, 6);
+
+              const indicesToRemove = ranked.map(r => r.idx).sort((a, b) => b - a);
+              for (const item of ranked) {
+                beams.push({ x1: player.x, y1: player.y, x2: item.c.x, y2: item.c.y, color: '#38BDF8', life: 0.35 });
+              }
+              for (const idx of indicesToRemove) {
+                const target = customers[idx];
+                if (target) {
+                  swapPop(customers, idx);
+                  awardCustomer(target, 1.35);
+                }
+              }
+            } finally {
+              state.isSweeping = false;
+            }
+            checkPMFAndVictory();
+          }
+        }
+      }
+
+      // Logs sonar pulse
+      if (isUnlocked('logs')) {
+        state.logsTimer -= dt;
+        if (state.logsTimer <= 0) {
+          state.logsTimer = 4 * SKILL_CD_SCALE;
+          addShockwave(player.x, player.y, 145, '#A78BFA');
+          collectInRadius(player.x, player.y, 145, 1.15);
+        }
+      }
+
+      // Workflows lightning chain
+      if (isUnlocked('workflows')) {
+        state.workflowsTimer -= dt;
+        if (state.workflowsTimer <= 0) {
+          state.workflowsTimer = 6 * SKILL_CD_SCALE;
+          let prevX = player.x;
+          let prevY = player.y;
+          for (let k = 0; k < 8 && customers.length > 0; k++) {
+            const idx = Math.floor(Math.random() * customers.length);
+            const target = customers[idx];
+            if (!target) break;
+            beams.push({ x1: prevX, y1: prevY, x2: target.x, y2: target.y, color: '#FACC15', life: 0.25 });
+            prevX = target.x;
+            prevY = target.y;
+            swapPop(customers, idx);
+            awardCustomer(target, 1.2);
+          }
+          checkPMFAndVictory();
+        }
+      }
+
+      // PostHog AI orbital cluster laser
+      if (isUnlocked('posthog_ai')) {
+        state.aiLaserTimer -= dt;
+        if (state.aiLaserTimer <= 0) {
+          state.aiLaserTimer = 3 * SKILL_CD_SCALE;
+          if (customers.length > 0) {
+            const anchor = customers[Math.floor(Math.random() * customers.length)];
+            beams.push({ x1: player.x, y1: player.y, x2: anchor.x, y2: anchor.y, color: '#F54E00', life: 0.28 });
+            addShockwave(anchor.x, anchor.y, 115, '#F54E00');
+            collectInRadius(anchor.x, anchor.y, 115, 1.35);
+          }
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life -= dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.life <= 0) swapPop(particles, i);
+      }
+
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.life -= dt;
+        ft.y -= 28 * dt;
+        if (ft.life <= 0) swapPop(floatingTexts, i);
+      }
+
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        const sw = shockwaves[i];
+        sw.life -= dt;
+        const pct = 1 - Math.max(0, sw.life / sw.maxLife);
+        sw.r = 12 + (sw.maxR - 12) * pct;
+        if (sw.life <= 0) swapPop(shockwaves, i);
+      }
+
+      for (let i = beams.length - 1; i >= 0; i--) {
+        beams[i].life -= dt;
+        if (beams[i].life <= 0) swapPop(beams, i);
+      }
+
+      syncHUD();
+      renderProductSidebar(false);
+    }
+
+    function syncHUD() {
+      const custFloor = Math.floor(state.customersCount);
+      const fundFloor = Math.floor(state.funding);
+      const multStr = getGlobalMultiplier().toFixed(2) + 'x';
+
+      if (state.hudCache.cust !== custFloor) {
+        state.hudCache.cust = custFloor;
+        document.getElementById('hud-customers').textContent = custFloor.toLocaleString();
+        const pct = Math.min(100, (custFloor / 1_000_000) * 100);
+        document.getElementById('progress-bar').style.width = pct.toFixed(2) + '%';
+      }
+      if (state.hudCache.fund !== fundFloor) {
+        state.hudCache.fund = fundFloor;
+        document.getElementById('hud-funding').textContent = '$' + formatNum(fundFloor);
+      }
+      if (state.hudCache.mult !== multStr) {
+        state.hudCache.mult = multStr;
+        document.getElementById('hud-mult').textContent = multStr;
+        document.getElementById('sidebar-mult-badge').textContent = multStr;
+      }
+      if (state.hudCache.stack !== state.totalUpgrades) {
+        state.hudCache.stack = state.totalUpgrades;
+        document.getElementById('hud-stack').textContent = `${state.totalUpgrades} / ${TOTAL_PRODUCTS}`;
+        document.getElementById('mobile-stack-count').textContent = state.totalUpgrades;
+      }
+
+      // Clickable Next Upgrade Popup on right side of playing area
+      let cheapestAffordable = null;
+      for (let i = 0; i < PRODUCTS.length; i++) {
+        const p = PRODUCTS[i];
+        if (!isUnlocked(p.id) && state.funding >= p.cost) {
+          if (!cheapestAffordable || p.cost < cheapestAffordable.cost) {
+            cheapestAffordable = p;
+          }
+        }
+      }
+
+      const popupEl = document.getElementById('next-upgrade-popup');
+      if (cheapestAffordable && state.running && !state.autoUpgradeEnabled) {
+        state.nextAffordableId = cheapestAffordable.id;
+        if (state.hudCache.popupSig !== cheapestAffordable.id) {
+          state.hudCache.popupSig = cheapestAffordable.id;
+          document.getElementById('popup-next-title').textContent = `${cheapestAffordable.icon} ${cheapestAffordable.name}`;
+          document.getElementById('popup-next-cost').textContent = `$${formatNum(cheapestAffordable.cost)}`;
+          document.getElementById('popup-next-desc').textContent = cheapestAffordable.desc;
+        }
+        popupEl.classList.remove('hidden');
+      } else {
+        state.nextAffordableId = cheapestAffordable ? cheapestAffordable.id : null;
+        state.hudCache.popupSig = '';
+        popupEl.classList.add('hidden');
+      }
+
+      // "Why Not Now?" visibility & cooldown indicator (available from start; 10s CD until Feature Flags)
+      const shipContainer = document.getElementById('ship-action-container');
+      shipContainer.classList.toggle('hidden', !state.running);
+
+      if (state.running) {
+        const shipBtn = document.getElementById('btn-ship-action');
+        const shipState = player.pounceCooldown <= 0 ? 'READY' : player.pounceCooldown.toFixed(1) + 's';
+        const subText = isUnlocked('error_tracking')
+          ? 'Bug slam triggers massive AoE blast'
+          : isUnlocked('feature_flags')
+            ? 'Dash forward & slam bugs (2s CD)'
+            : 'Dash forward & slam bugs (13s CD)';
+
+        if (state.hudCache.shipState !== shipState) {
+          state.hudCache.shipState = shipState;
+          document.getElementById('ship-cd-label').textContent = shipState;
+          if (shipState === 'READY') {
+            shipBtn.classList.remove('opacity-65');
+            shipBtn.classList.add('border-[#F9BD2B]');
+          } else {
+            shipBtn.classList.add('opacity-65');
+            shipBtn.classList.remove('border-[#F9BD2B]');
+          }
+        }
+        if (state.hudCache.shipSub !== subText) {
+          state.hudCache.shipSub = subText;
+          document.getElementById('ship-sub-label').textContent = subText;
+        }
+      }
+    }
+
+    // =========================================================================
+    // RENDER LOOP
+    // =========================================================================
+    // Opaque halo colours (old translucent halos pre-blended against the arena background)
+    const HALO_BG = [0x1D, 0x1F, 0x27];
+    const haloCache = {};
+    function solidHalo(hex, a = 0.2) {
+      const key = hex + a;
+      if (haloCache[key]) return haloCache[key];
+      const n = parseInt(hex.slice(1), 16);
+      const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v, i) => Math.round(HALO_BG[i] + (v - HALO_BG[i]) * a));
+      return (haloCache[key] = `rgb(${ch[0]}, ${ch[1]}, ${ch[2]})`);
+    }
+
+    function draw() {
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#1D1F27';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = '#252833';
+      ctx.lineWidth = 1;
+      const step = 48;
+      ctx.beginPath();
+      for (let x = step; x < width; x += step) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+      }
+      for (let y = step; y < height; y += step) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+      }
+      ctx.stroke();
+
+      // Heatmaps with greyed-out telemetry label 'heapmap' on every occurrence
+      for (let i = 0; i < heatmaps.length; i++) {
+        const h = heatmaps[i];
+        const alpha = Math.min(0.28, (h.life / h.maxLife) * 0.32);
+        ctx.fillStyle = `rgba(245, 78, 0, ${alpha * 0.55})`;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(249, 189, 43, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+
+      }
+
+      for (let i = 0; i < shockwaves.length; i++) {
+        const sw = shockwaves[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < beams.length; i++) {
+        const b = beams[i];
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, b.life * 4);
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(b.x1, b.y1);
+        ctx.lineTo(b.x2, b.y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < customers.length; i++) {
+        const c = customers[i];
+        const r = c.radius; // fixed size (pulsing animation removed)
+        ctx.fillStyle = solidHalo(c.color, 0.2);
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, r + 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = c.color;
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < bugs.length; i++) {
+        const b = bugs[i];
+        const jx = Math.sin(b.wobble) * 1.5;
+        ctx.fillStyle = 'rgb(82, 40, 46)';
+        ctx.beginPath();
+        ctx.arc(b.x + jx, b.y, b.radius + 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = '18px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🐛', b.x + jx, b.y);
+      }
+
+      for (let i = 0; i < ghosts.length; i++) {
+        const g = ghosts[i];
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = g.turbo ? 'rgb(70, 56, 92)' : 'rgb(35, 66, 85)';
+        ctx.beginPath();
+        ctx.arc(g.x, g.y, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = '20px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🦔', g.x, g.y);
+        ctx.restore();
+      }
+
+      const pickR = getPickupRadius();
+      ctx.save();
+      ctx.strokeStyle = player.pounceTimer > 0 ? 'rgba(245, 78, 0, 0.75)' : 'rgba(249, 189, 43, 0.22)';
+      ctx.lineWidth = player.pounceTimer > 0 ? 3 : 1.5;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, pickR, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = 1.0;
+      ctx.translate(player.x, player.y);
+      ctx.scale(player.facing, 1);
+      ctx.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🦔', 0, 0);
+      ctx.restore();
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < floatingTexts.length; i++) {
+        const ft = floatingTexts[i];
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, ft.life * 1.3);
+        ctx.font = `bold ${Math.round(13 * ft.scale)}px -apple-system, sans-serif`;
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    // =========================================================================
+    // GAME LOOP & CONTROLS
+    // =========================================================================
+    let lastFrameTime = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    function startGame() {
+      document.getElementById('start-overlay').classList.add('hidden');
+      document.getElementById('victory-modal').classList.add('hidden');
+      document.getElementById('pause-modal').classList.add('hidden');
+      document.getElementById('survey-modal').classList.add('hidden');
+      document.getElementById('ship-action-container').classList.remove('hidden');
+      state.runId = generateRunId();
+      state.running = true;
+      state.paused = false;
+      state.won = false;
+      state.endless = false;
+      state.startTime = performance.now();
+      state.elapsed = 0;
+      state.customersCount = 0;
+      state.funding = 0;
+      state.totalUpgrades = 0;
+      state.bugsSlammedCount = 0;
+      state.whyNotNowCount = 0;
+      state.pmfCount = 0;
+      state.bugsDamagedCount = 0;
+      state.pickupCounter = 0;
+      state.growthStreak = 0;
+      state.growthStreakTimer = 0;
+      state.frenzyTimer = 0;
+      state.ceoTimer = 30;
+      state.pmfCooldown = 0;
+      resetActualQuotePool();
+      state.hudCache.shipState = '';
+      state.hudCache.shipSub = '';
+      PRODUCTS.forEach(p => { state.unlocked[p.id] = false; });
+
+      customers.length = 0;
+      bugs.length = 0;
+      ghosts.length = 0;
+      heatmaps.length = 0;
+      particles.length = 0;
+      floatingTexts.length = 0;
+      shockwaves.length = 0;
+      beams.length = 0;
+
+      player.x = width * 0.5;
+      player.y = height * 0.5;
+      player.pounceCooldown = 0;
+      player.pounceTimer = 0;
+
+      syncRemoteFeatureFlags();
+      for (let i = 0; i < 14; i++) spawnCustomer();
+      renderProductSidebar(true);
+      syncHUD();
+      window.trackHogEvent('game_started');
+    }
+
+    // Re-sync PostHog feature flags automatically when SDK finishes loading flags
+    if (window.posthog && typeof window.posthog.onFeatureFlags === 'function') {
+      window.posthog.onFeatureFlags(() => {
+        syncRemoteFeatureFlags();
+      });
+    }
+
+    document.getElementById('btn-start').addEventListener('click', startGame);
+    document.getElementById('btn-restart').addEventListener('click', startGame);
+    document.getElementById('btn-keep-playing').addEventListener('click', () => {
+      document.getElementById('victory-modal').classList.add('hidden');
+      state.endless = true;
+      state.running = true;
+      window.trackHogEvent('endless_mode_entered');
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', e => {
+      soundEnabled = !soundEnabled;
+      e.target.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    const sidebar = document.getElementById('stack-sidebar');
+    document.getElementById('btn-drawer-toggle').addEventListener('click', () => {
+      sidebar.classList.remove('translate-x-full');
+    });
+    document.getElementById('btn-drawer-close').addEventListener('click', () => {
+      sidebar.classList.add('translate-x-full');
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+      state.lastInputMode = 'keyboard';
+      keys[e.code] = true;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        triggerWhyNotNow();
+      } else if (e.code === 'Escape') {
+        if (state.paused) resumeGame();
+        else if (state.running) openPauseModal();
+      }
+    });
+    window.addEventListener('keyup', e => {
+      keys[e.code] = false;
+    });
+
+    function updatePointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      pointerX = e.clientX - rect.left;
+      pointerY = e.clientY - rect.top;
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      state.lastInputMode = e.pointerType === 'touch' ? 'touch' : 'mouse';
+      pointerActive = true;
+      updatePointerPos(e);
+      const now = performance.now();
+      if (now - lastTapTime < 280) {
+        triggerWhyNotNow();
+      }
+      lastTapTime = now;
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (pointerActive) updatePointerPos(e);
+    });
+
+    window.addEventListener('pointerup', () => {
+      pointerActive = false;
+    });
+
+    document.getElementById('btn-ship-action').addEventListener('pointerdown', e => {
+      e.stopPropagation();
+      triggerWhyNotNow();
+    });
+
+    renderProductSidebar(true);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
