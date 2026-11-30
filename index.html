@@ -1706,10 +1706,19 @@
             <div><span class="text-emerald-400 font-bold">Error Tracking:</span> Bugs bounce off + AoE blast</div>
             <div><span class="text-sky-400 font-bold">Product-Market Fit:</span> 20+ streak combo</div>
           </div>
+
+          <div id="adblock-warning" role="status" class="hidden mt-3 p-2.5 rounded-xl bg-[#15171F] border border-red-500/30 text-xs text-red-400 leading-snug">
+            ⚠️ Ad blocker or privacy shield detected — PostHog telemetry and remote feature flags are blocked. Disable it for this site and refresh if you'd like to contribute playtest data.
+          </div>
+
           <button id="btn-start" class="mt-5 w-full py-3.5 rounded-xl bg-[#F54E00] hover:bg-[#ff5c12] active:scale-[0.99] text-white font-black text-base md:text-lg tracking-wide shadow-lg transition cursor-pointer">
             START COLLECTING 🚀
           </button>
-          <p class="mt-3 text-[11px] text-gray-400 leading-snug">
+
+          <p class="mt-3 text-xs text-gray-300 leading-snug">
+            📊 Playtest telemetry & feature flags powered by PostHog (disable ad blockers to send data).
+          </p>
+          <p class="mt-1.5 text-[11px] text-gray-400 leading-snug">
             Disclaimer: Unofficial fan-made prototype. Not an official PostHog product or affiliated with PostHog Inc.
           </p>
         </div>
@@ -1857,14 +1866,22 @@
     (function initPostHogSnippet() {
       if (!POSTHOG_CONFIG.apiKey) return;
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
       window.posthog.init(POSTHOG_CONFIG.apiKey, {
         api_host: POSTHOG_CONFIG.apiHost,
         person_profiles: 'identified_only',
         capture_pageview: true,
-        capture_pageleave: false,   // halves page events
-        autocapture: false,         // we send our own named events
-        disable_surveys: true,      // survey is custom, not PostHog Surveys
+        capture_pageleave: false,
+        autocapture: false,
+        disable_surveys: true,
         disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay
+      });
+
+      // Cleanly detect if an ad blocker or privacy shield blocks PostHog requests
+      const assetsUrl = POSTHOG_CONFIG.apiHost.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+      fetch(assetsUrl, { mode: 'no-cors', cache: 'no-store' }).catch(() => {
+        const warningEl = document.getElementById('adblock-warning');
+        if (warningEl) warningEl.classList.remove('hidden');
       });
     })();
 
