@@ -2166,20 +2166,20 @@
         desc: 'Doubles all Funding earned (+100%) and unlocks high-value Enterprise Whale customers.'
       },
       {
-        id: 'mobile_replay',
-        eventKey: 'upgrade_mobile_replay',
-        name: 'Mobile Replay',
-        icon: '📱',
+        id: 'marketing_analytics',
+        eventKey: 'upgrade_marketing_analytics',
+        name: 'Marketing Analytics',
+        icon: '📣',
         cost: 135000,
-        desc: 'Deploys 2 Turbo Mobile Ghost hogs that dash rapidly across dense customer clusters.'
+        desc: 'Deploys 2 Turbo Campaign Ghost hogs that dash rapidly across dense customer clusters.'
       },
       {
-        id: 'web_vitals',
-        eventKey: 'upgrade_web_vitals',
-        name: 'Web Vitals',
-        icon: '🚀',
+        id: 'endpoints',
+        eventKey: 'upgrade_endpoints',
+        name: 'Endpoints',
+        icon: '🔌',
         cost: 220000,
-        desc: '99 Lighthouse Score: +55% Max movement speed and +60% arena customer spawn cap.'
+        desc: 'High-throughput API Endpoints: +55% Max movement speed and +60% arena customer spawn cap.'
       },
       {
         id: 'posthog_ai',
@@ -2520,7 +2520,7 @@
     function getPlayerSpeed() {
       let spd = 250;
       if (isUnlocked('web_analytics')) spd *= 1.18;
-      if (isUnlocked('web_vitals')) spd *= 1.55;
+      if (isUnlocked('endpoints')) spd *= 1.55;
       return spd;
     }
 
@@ -2533,7 +2533,7 @@
     function getMaxCustomers() {
       let cap = 22;
       if (isUnlocked('web_analytics')) cap += 11;
-      if (isUnlocked('web_vitals')) cap += 16;
+      if (isUnlocked('endpoints')) cap += 16;
       return cap;
     }
 
@@ -2619,7 +2619,7 @@
       const y = customY !== undefined ? customY : margin + Math.random() * (height - margin * 2);
 
       let tier = 'normal';
-      let baseVal = 4;
+      let baseVal = 4.4;
       let custGain = 115;
       let color = '#F9BD2B';
       let radius = 7;
@@ -2639,17 +2639,17 @@
       }
 
       if (tier === 'vip') {
-        baseVal = 13;
+        baseVal = 14.3;
         custGain = 295;
         color = '#38BDF8';
         radius = 8.5;
       } else if (tier === 'whale') {
-        baseVal = 40;
+        baseVal = 44;
         custGain = 820;
         color = '#34D399';
         radius = 11;
       } else if (tier === 'token') {
-        baseVal = 8;
+        baseVal = 8.8;
         custGain = 185;
         color = '#C084FC';
         radius = 6;
@@ -2694,7 +2694,7 @@
 
     function syncGhosts() {
       const replayCount = isUnlocked('session_replay') ? 2 : 0;
-      const mobileCount = isUnlocked('mobile_replay') ? 2 : 0;
+      const mobileCount = isUnlocked('marketing_analytics') ? 2 : 0;
       const desired = replayCount + mobileCount;
       while (ghosts.length < desired) {
         const isTurbo = ghosts.length >= replayCount;
@@ -2989,7 +2989,7 @@
       const prefix = triggerSource === 'auto_upgrade_flag' ? '🚩 Auto-Buy Unlocked: ' : '';
       showMaxTip(`${prefix}${prod.icon} ${prod.name}`, prod.desc);
 
-      if (prodId === 'session_replay' || prodId === 'mobile_replay') {
+      if (prodId === 'session_replay' || prodId === 'marketing_analytics') {
         syncGhosts();
       }
       if (prodId === 'feature_flags') {
