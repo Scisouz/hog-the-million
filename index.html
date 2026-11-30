@@ -288,6 +288,9 @@
   .z-50 {
     z-index: 50;
   }
+  .m-auto {
+    margin: auto;
+  }
   .mt-0\.5 {
     margin-top: calc(var(--spacing) * 0.5);
   }
@@ -413,9 +416,6 @@
   .resize {
     resize: both;
   }
-  .grid-cols-1 {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-  }
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -442,9 +442,6 @@
   }
   .justify-between {
     justify-content: space-between;
-  }
-  .justify-center {
-    justify-content: center;
   }
   .gap-1 {
     gap: var(--spacing);
@@ -529,9 +526,6 @@
   .border-\[\#2C2F3A\] {
     border-color: #2C2F3A;
   }
-  .border-\[\#2E3342\] {
-    border-color: #2E3342;
-  }
   .border-\[\#3A3F52\] {
     border-color: #3A3F52;
   }
@@ -607,9 +601,6 @@
   .bg-\[\#1D1F27\] {
     background-color: #1D1F27;
   }
-  .bg-\[\#1D202B\] {
-    background-color: #1D202B;
-  }
   .bg-\[\#1E2029\] {
     background-color: #1E2029;
   }
@@ -633,9 +624,6 @@
   }
   .bg-\[\#14161C\] {
     background-color: #14161C;
-  }
-  .bg-\[\#15171E\] {
-    background-color: #15171E;
   }
   .bg-\[\#15171F\] {
     background-color: #15171F;
@@ -1107,9 +1095,6 @@
     .sm\:flex {
       display: flex;
     }
-    .sm\:grid-cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   @media (width >= 48rem) {
     .md\:static {
@@ -1538,6 +1523,76 @@
       color: #F3F4EF;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+    /* ---- Start-screen mini demos (pure CSS, loop forever, disabled for reduced motion) ---- */
+    .demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .demo-card { background: #15171E; border: 1px solid #2A2E3B; border-radius: 12px; overflow: hidden; text-align: left; }
+    .demo-stage { position: relative; height: 64px; background: #1D1F27; overflow: hidden; }
+    .demo-caption { font-size: 11px; line-height: 1.3; color: #D1D5DB; padding: 7px 9px 8px; border-top: 1px solid #2A2E3B; }
+    .demo-caption b { display: block; font-size: 12.5px; color: #F9BD2B; }
+    .demo-orange b { color: #FB923C; }
+    .demo-caption span { display: block; }
+    .demo-caption span + span { color: #9CA3AF; }
+    .demo-hog { position: absolute; bottom: 12px; left: 6%; font-size: 24px; line-height: 1; transform: scaleX(-1); }
+    .demo-hog-slam { animation: demoHogSlam 3.4s linear infinite; }
+    .demo-hog-collect { animation: demoHogCollect 2.8s linear infinite; }
+    .demo-key { position: absolute; top: 7px; left: 8px; font-size: 9px; font-weight: 800; letter-spacing: .08em; padding: 2px 7px; border-radius: 5px; background: #2A2E3B; color: #D1D5DB; box-shadow: 0 3px 0 #0F1015; animation: demoKey 3.4s linear infinite; }
+    .demo-trail { position: absolute; bottom: 22px; left: 10%; width: 44%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, rgba(249,189,43,0), #F9BD2B); transform-origin: left center; opacity: 0; animation: demoTrail 3.4s linear infinite; }
+    .demo-bug { position: absolute; bottom: 12px; left: 68%; font-size: 22px; line-height: 1; animation: demoBug 3.4s linear infinite; }
+    .demo-burst { position: absolute; bottom: 10px; left: 63%; font-size: 30px; line-height: 1; opacity: 0; animation: demoBurst 3.4s linear infinite; }
+    .demo-slam-text { position: absolute; top: 7px; right: 10px; font-size: 11px; font-weight: 900; letter-spacing: .06em; color: #F54E00; opacity: 0; animation: demoSlamText 3.4s linear infinite; }
+    .demo-dot { position: absolute; bottom: 18px; width: 12px; height: 12px; border-radius: 50%; background: #F9BD2B; box-shadow: 0 0 8px rgba(249,189,43,.7); animation-duration: 2.8s; animation-timing-function: linear; animation-iteration-count: infinite; }
+    @keyframes demoHogSlam {
+      0%, 20% { left: 6%; opacity: 1; animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+      36% { left: 50%; opacity: 1; }
+      86% { left: 50%; opacity: 1; }
+      92% { left: 50%; opacity: 0; }
+      93% { left: 6%; opacity: 0; }
+      98%, 100% { left: 6%; opacity: 1; }
+    }
+    @keyframes demoKey {
+      0%, 20% { transform: translateY(0); background: #2A2E3B; color: #D1D5DB; box-shadow: 0 3px 0 #0F1015; }
+      22%, 34% { transform: translateY(3px); background: #F54E00; color: #fff; box-shadow: 0 0 0 #0F1015; }
+      38%, 100% { transform: translateY(0); background: #2A2E3B; color: #D1D5DB; box-shadow: 0 3px 0 #0F1015; }
+    }
+    @keyframes demoTrail {
+      0%, 20% { opacity: 0; transform: scaleX(0); }
+      22% { opacity: .85; transform: scaleX(0); }
+      36% { opacity: .85; transform: scaleX(1); }
+      46%, 100% { opacity: 0; transform: scaleX(1); }
+    }
+    @keyframes demoBug {
+      0%, 34% { opacity: 1; transform: translate(0, 0) rotate(0) scale(1); }
+      38% { opacity: 1; transform: translate(12px, -22px) rotate(40deg) scale(1.1); }
+      50% { opacity: 0; transform: translate(26px, -38px) rotate(120deg) scale(.4); }
+      92% { opacity: 0; transform: translate(26px, -38px) rotate(120deg) scale(.4); }
+      93% { opacity: 0; transform: none; }
+      97%, 100% { opacity: 1; transform: none; }
+    }
+    @keyframes demoBurst {
+      0%, 35% { opacity: 0; transform: scale(.2); }
+      40% { opacity: 1; transform: scale(1.4); }
+      56%, 100% { opacity: 0; transform: scale(1.9); }
+    }
+    @keyframes demoSlamText {
+      0%, 36% { opacity: 0; transform: translateY(4px); }
+      42%, 70% { opacity: 1; transform: translateY(0); }
+      78%, 100% { opacity: 0; transform: translateY(0); }
+    }
+    @keyframes demoHogCollect {
+      0% { left: 6%; opacity: 1; }
+      85% { left: 70%; opacity: 1; }
+      90% { left: 70%; opacity: 0; }
+      91% { left: 6%; opacity: 0; }
+      96%, 100% { left: 6%; opacity: 1; }
+    }
+    @keyframes demoDot1 { 0%, 15% { opacity: 1; transform: scale(1); } 19% { opacity: 0; transform: scale(2.2); } 93% { opacity: 0; transform: scale(1); } 97%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes demoDot2 { 0%, 36% { opacity: 1; transform: scale(1); } 40% { opacity: 0; transform: scale(2.2); } 93% { opacity: 0; transform: scale(1); } 97%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes demoDot3 { 0%, 57% { opacity: 1; transform: scale(1); } 61% { opacity: 0; transform: scale(2.2); } 93% { opacity: 0; transform: scale(1); } 97%, 100% { opacity: 1; transform: scale(1); } }
+    @keyframes demoDot4 { 0%, 79% { opacity: 1; transform: scale(1); } 83% { opacity: 0; transform: scale(2.2); } 93% { opacity: 0; transform: scale(1); } 97%, 100% { opacity: 1; transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .demo-row * { animation: none !important; }
+      .demo-burst, .demo-slam-text, .demo-trail { display: none; }
+    }
     textarea, input {
       user-select: text;
       -webkit-user-select: text;
@@ -1688,8 +1743,8 @@
       </div>
 
       <!-- START OVERLAY -->
-      <div id="start-overlay" class="absolute inset-0 z-30 flex items-center justify-center bg-[#151515]/85 backdrop-blur-sm p-4">
-        <div class="max-w-lg w-full bg-[#1E2029] border border-[#343846] rounded-2xl p-6 md:p-7 text-center shadow-2xl">
+      <div id="start-overlay" class="absolute inset-0 z-30 flex overflow-y-auto bg-[#151515]/85 backdrop-blur-sm p-4">
+        <div class="m-auto max-w-lg w-full bg-[#1E2029] border border-[#343846] rounded-2xl p-6 md:p-7 text-center shadow-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F54E00]/20 border border-[#F54E00]/40 text-[#F9BD2B] text-xs font-bold mb-3">
             <span>🦔 POSTHOG ARCADE</span>
             <span>•</span>
@@ -1700,12 +1755,30 @@
             Spend Funding to unlock all <span class="text-emerald-400 font-semibold">17 PostHog products</span>,
             trigger <span class="text-orange-400 font-semibold">Why Not Now?</span> from the start to slam Bugs, and ride <span class="text-pink-400 font-semibold">Do More Weird</span> viral surges!
           </p>
-          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left text-xs md:text-sm text-gray-300 bg-[#15171E] p-3.5 rounded-xl border border-[#2A2E3B]">
-            <div><span class="text-[#F9BD2B] font-bold">Move:</span> WASD / Arrows / Touch</div>
-            <div><span class="text-[#F9BD2B] font-bold">Why Not Now?:</span> Space / Button (13s CD)</div>
-            <div><span class="text-emerald-400 font-bold">Error Tracking:</span> Bugs bounce off + AoE blast</div>
-            <div><span class="text-sky-400 font-bold">Product-Market Fit:</span> 20+ streak combo</div>
+          <div class="demo-row mt-4" aria-hidden="true">
+            <div class="demo-card">
+              <div class="demo-stage">
+                <span class="demo-key">SPACE</span>
+                <span class="demo-trail"></span>
+                <span class="demo-hog demo-hog-slam">🦔</span>
+                <span class="demo-bug">🐛</span>
+                <span class="demo-burst">💥</span>
+                <span class="demo-slam-text">SLAM!</span>
+              </div>
+              <div class="demo-caption demo-orange"><b>Why Not Now?</b><span>Space / Button · 13s CD</span><span>Dash forward &amp; slam bugs</span></div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-stage">
+                <span class="demo-hog demo-hog-collect">🦔</span>
+                <span class="demo-dot" style="left:30%;animation-name:demoDot1"></span>
+                <span class="demo-dot" style="left:46%;animation-name:demoDot2"></span>
+                <span class="demo-dot" style="left:62%;animation-name:demoDot3"></span>
+                <span class="demo-dot" style="left:78%;animation-name:demoDot4"></span>
+              </div>
+              <div class="demo-caption"><b>Move</b><span>WASD / Arrows / Touch</span><span>Run over customers to collect them</span></div>
+            </div>
           </div>
+          <p class="mt-3 text-xs md:text-sm text-gray-300"><span class="text-sky-400 font-bold">Product-Market Fit:</span> 20+ streak combo</p>
 
           <div id="adblock-warning" role="status" class="hidden mt-3 p-2.5 rounded-xl bg-[#15171F] border border-red-500/30 text-xs text-red-400 leading-snug">
             ⚠️ Ad blocker or privacy shield detected — PostHog telemetry and remote feature flags are blocked. Disable it for this site and refresh if you'd like to contribute playtest data.
@@ -1978,7 +2051,8 @@
         if (typeof remoteFakeQuotesVal === 'boolean') {
           fakeQuotesActive = remoteFakeQuotesVal;
         }
-        if (sendEvent) flagsExposedThisSession = true;
+        // only count the exposure once flags have really loaded (otherwise the SDK sends nothing and we'd never retry)
+        if (sendEvent && (typeof remoteAutoVal === 'boolean' || typeof remoteFakeQuotesVal === 'boolean')) flagsExposedThisSession = true;
       }
 
       applyAutoUpgradeFlagState(autoUpgradeActive, 'posthog_feature_flag');
@@ -2805,7 +2879,7 @@
         player.pounceDirX = dx / mag;
         player.pounceDirY = dy / mag;
       } else {
-        player.pounceDirX = player.facing;
+        player.pounceDirX = -player.facing; // sprite art faces left, so facing = -1 means Max looks right
         player.pounceDirY = 0;
       }
 

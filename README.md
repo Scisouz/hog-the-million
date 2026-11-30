@@ -1,6 +1,6 @@
 # 🦔 Hog the Million
 
-A small browser arcade game about scaling a startup to **1,000,000 customers** by unlocking **17 PostHog products** as upgrades.
+A small browser arcade game about scaling a startup to **1,000,000 customers** by unlocking **17 PostHog products** as upgrades. Created with the purpose of learning more about PostHog products and the company itself.
 
 ▶️ **Play:** https://scisouz.github.io/hog-the-million/
 
@@ -10,7 +10,7 @@ A small browser arcade game about scaling a startup to **1,000,000 customers** b
 
 ## How to play
 
-Guide Max the hedgehog around the arena, collect customers, and spend Funding on upgrades. Reach 1,000,000 customers to win, or keep going in Endless Mode.
+Guide Max the hedgehog around the arena, collect customers, and spend Funding on upgrades. Reach 1,000,000 customers to win, or keep going in Endless Mode. The start screen has two quick looping demos: one for the dash-and-slam, one for collecting customers.
 
 | Action | Keyboard | Touch |
 |---|---|---|
@@ -20,11 +20,11 @@ Guide Max the hedgehog around the arena, collect customers, and spend Funding on
 
 **Things to know**
 
-- 🚀 **Why Not Now?** is your dash. It collects customers and is the only way to slam bugs. It starts at a 13s cooldown, and Feature Flags cuts that to 2s.
-- 🐛 **Bugs** wander in from the edges. Without **Error Tracking**, touching one costs you 25% of your funding. With Error Tracking, bugs bounce off Max, and every bug slam sets off an area blast.
+- 🚀 **Why Not Now?** is your dash. It collects customers and is the only way to slam bugs. It starts at roughly a 12s cooldown, and Feature Flags cuts that to about 2s.
+- 🐛 **Bugs** wander in from the edges. Without **Error Tracking**, touching one costs you 25% of your funding (at most once per bug per second), and the bug stays put until you slam it. With Error Tracking, bugs bounce off Max, and every bug slam sets off an area blast.
 - 🌀 **Do More Weird:** every so often a viral post pops up with a funding bonus.
 - 📈 **Product-Market Fit:** keep a long pickup streak going for a bonus and a short multiplier burst.
-- 🧪 **Experiments (A/B)** gives pickups a chance at a 3x payout.
+- 🧪 **Experiments (A/B)** gives 20% of pickups a 3x payout.
 - The sidebar lists all 17 products. Each unlock raises your global multiplier.
 
 ---
@@ -34,19 +34,19 @@ Guide Max the hedgehog around the arena, collect customers, and spend Funding on
 It is a single self-contained file, so there is no build step and no dependencies.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/scisouz/hog-the-million.git
+cd hog-the-million
 # open index.html in your browser, or serve it:
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
-
-Without a PostHog token (see below) the game runs normally and sends nothing anywhere.
 
 ---
 
 ## PostHog setup
 
-Analytics and feature flags are optional and **off until you add a project token**.
+Analytics and feature flags are optional and **off whenever `apiKey` is empty**, in which case the game runs normally and sends nothing anywhere.
+
+> The hosted build sends events to the author's PostHog project. If you fork or copy this game, replace the token with your own (or empty it) so your players' data doesn't land in someone else's project.
 
 1. Create a PostHog project (a dedicated one for the game is recommended) and copy its **public project token** (`phc_…`).
 2. In `index.html`, find `POSTHOG_CONFIG` and fill it in:
@@ -72,18 +72,26 @@ Analytics and feature flags are optional and **off until you add a project token
 | Event | When |
 |---|---|
 | `$pageview` | Page load |
+| `$feature_flag_called` | Flag exposure, sent by the PostHog SDK once flags have loaded |
 | `game_started` | A run begins |
-| `product_upgrade_purchased` | Any upgrade bought (`product_id`, `product_name`, `cost_paid`, `trigger_source`) |
+| `product_upgrade_purchased` | Any upgrade bought (`product_id`, `product_name`, `cost_paid`, `trigger_source`, `time_since_last_upgrade_sec`) |
 | `why_not_now_used` | First dash of each run only |
 | `product_market_fit_achieved` | Capped at 3 per run |
-| `ceo_viral_post_triggered` | A "Do More Weird" popup appears |
+| `ceo_viral_post_triggered` | A "Do More Weird" popup appears (`ceo_popup_number` counts them within the run) |
 | `game_paused` / `game_resumed` | Pause menu |
 | `game_quit_early` | Run quit from the pause menu |
 | `million_customers_reached` | Win |
 | `endless_mode_entered` | Continued after winning |
 | `playtest_survey_opened` / `_dismissed` / `_submitted` | In-game feedback form (`survey_name`, `rating`, `comment`) |
 
-Every event also carries `game_version`, `run_id`, elapsed time, customers, funding, upgrade count, and basic device context (viewport size, touch or keyboard).
+Every game event also carries `game_version`, `run_id`, elapsed time, customers, funding, upgrade count, and basic device context (viewport size, touch or keyboard). The end-of-run events (`million_customers_reached`, `game_quit_early`) add running totals such as bugs slammed, bugs that hit Max, Why Not Now? uses and Product-Market Fit streaks.
+
+### Telling runs and sessions apart
+
+- **`run_id`** is a random UUID created for every run. "Play Again" or a page refresh starts a new one, so the same person's plays can be separated. Filter or break down by it in PostHog.
+- **`$session_id`** is added by PostHog to every event and marks one browser visit (it ends after 30 minutes of inactivity). A session can contain several runs.
+- **`distinct_id`** is an anonymous per-browser ID. The game never identifies anyone.
+- Events the SDK sends itself (`$pageview`, `$feature_flag_called`) carry `$session_id` but not `run_id`.
 
 ### Privacy notes
 
@@ -91,7 +99,7 @@ Every event also carries `game_version`, `run_id`, elapsed time, customers, fund
 - `person_profiles` is set to `identified_only`, and the game never identifies anyone.
 - When a token is set, PostHog stores a cookie or localStorage entry in the browser.
 - The survey comment box is free text. Players should not enter personal information.
-- Ad blockers will block PostHog requests. Those players' events (and flag values) won't arrive.
+- Ad blockers will block PostHog requests, so those players' events (and flag values) won't arrive. The start screen shows a notice when it detects this.
 
 ---
 
@@ -100,7 +108,7 @@ Every event also carries `game_version`, `run_id`, elapsed time, customers, fund
 1. Keep `index.html` in the root of the repository.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. After a minute or two, the site is live at `https://<your-username>.github.io/<repo-name>/`.
+4. After a minute or two, the site is live at `https://scisouz.github.io/hog-the-million/`.
 
 ---
 
@@ -108,13 +116,10 @@ Every event also carries `game_version`, `run_id`, elapsed time, customers, fund
 
 - Single file: HTML, CSS, JavaScript and a canvas game loop, with no framework.
 - Styling uses a **precompiled Tailwind CSS** build inlined in the file. If you add new Tailwind utility classes, regenerate that CSS block (the Tailwind Play CDN is intentionally not used).
+- **Tuning knobs** near the top of the script: `GAME_TUNING` (`customerRatio`, `upgradeMultStep`) speeds runs up or slows them down for live demos, and `SKILL_CD_SCALE` scales every skill cooldown at once.
 - Debug helper: run `inspectHogTelemetry()` in the browser console to see the events the game has queued.
-- Version: `1.15`.
+- Version: `1.16`.
 
 ## Credits
 
-Built with AI assistance. Game design and direction by the repository owner.
-
-## License
-
-Choose a license and add a `LICENSE` file (MIT is a common choice for small projects), or remove this section.
+Built with AI assistance. Game design and direction by Filipi Lima, repo owner.
