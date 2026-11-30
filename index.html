@@ -1851,7 +1851,7 @@
     // Replace POSTHOG_API_KEY with your project token when ready to send live data.
     // =========================================================================
     const POSTHOG_CONFIG = {
-      apiKey: '', // e.g. 'phc_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+      apiKey: '', // e.g. 'phc_nG32ZpXitZDMhz2ojtPg5X2wQidfh6MeNUNrk9bdTjKt'
       apiHost: 'https://us.i.posthog.com', // or 'https://eu.i.posthog.com'
       enableSessionReplay: false // keep OFF: no replay billing, and a canvas game has little to replay
     };
@@ -3159,7 +3159,7 @@
         player.vy = moveY * baseSpd;
       }
 
-      if (Math.abs(player.vx) > 5) player.facing = player.vx >= 0 ? 1 : -1;
+      if (Math.abs(player.vx) > 5) player.facing = player.vx >= 0 ? -1 : 1;
 
       player.x = Math.min(width - player.radius, Math.max(player.radius, player.x + player.vx * dt));
       player.y = Math.min(height - player.radius, Math.max(player.radius, player.y + player.vy * dt));
