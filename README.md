@@ -109,7 +109,7 @@ Every event also carries `game_version`, `run_id`, elapsed time, customers, fund
 - Single file: HTML, CSS, JavaScript and a canvas game loop, with no framework.
 - Styling uses a **precompiled Tailwind CSS** build inlined in the file. If you add new Tailwind utility classes, regenerate that CSS block (the Tailwind Play CDN is intentionally not used).
 - Debug helper: run `inspectHogTelemetry()` in the browser console to see the events the game has queued.
-- Version: `beta-v12`.
+- Version: `1.15`.
 
 ## Credits
 

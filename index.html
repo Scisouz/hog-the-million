@@ -7,7 +7,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hog the Million (Beta) — PostHog Arcade</title>
+  <title>Hog the Million — PostHog Arcade</title>
   <!-- Tailwind CSS compiled statically (replaces the Play CDN). Regenerate if you add new utility classes. -->
   <style>
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
@@ -1584,7 +1584,6 @@
       <div class="flex items-center gap-2.5">
         <span class="text-2xl">🦔</span>
         <span class="font-black tracking-tight text-base md:text-xl text-[#F3F4EF]">HOG THE MILLION</span>
-        <span class="px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider rounded bg-[#F54E00] text-white">BETA</span>
       </div>
 
       <!-- METRICS -->
@@ -1694,7 +1693,6 @@
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F54E00]/20 border border-[#F54E00]/40 text-[#F9BD2B] text-xs font-bold mb-3">
             <span>🦔 POSTHOG ARCADE</span>
             <span>•</span>
-            <span>BETA</span>
           </div>
           <h1 class="text-2xl md:text-4xl font-black text-white tracking-tight">Hog the Million</h1>
           <p class="text-gray-300 text-xs md:text-base mt-2.5 leading-relaxed">
@@ -1906,7 +1904,7 @@
       const payload = {
         event: eventName,
         properties: {
-          game_version: 'beta-v12',
+          game_version: 'v1.15',
           run_id: state ? state.runId : null,
           elapsed_sec: Math.round(state ? state.elapsed : 0),
           customers: Math.floor(state ? state.customersCount : 0),
@@ -2338,6 +2336,7 @@
       unusedActualQuoteIndices: [],
       startTime: 0,
       elapsed: 0,
+      lastUpgradeElapsed: 0,
       customersCount: 0,
       funding: 0,
       unlocked: {},
@@ -2892,6 +2891,9 @@
       if (!prod || isUnlocked(prodId)) return false;
       if (state.funding < prod.cost) return false;
 
+      const timeSinceLastUpgrade = Number(Math.max(0, state.elapsed - state.lastUpgradeElapsed).toFixed(2));
+      state.lastUpgradeElapsed = state.elapsed;
+
       state.funding -= prod.cost;
       state.unlocked[prodId] = true;
       state.totalUpgrades++;
@@ -2913,6 +2915,7 @@
         product_id: prodId,
         product_name: prod.name,
         cost_paid: prod.cost,
+        time_since_last_upgrade_sec: timeSinceLastUpgrade,
         trigger_source: triggerSource
       });
 
@@ -3042,14 +3045,14 @@
       });
       document.getElementById('survey-comment').value = '';
       surveyModal.classList.remove('hidden');
-      window.trackHogEvent('playtest_survey_opened', { survey_name: 'Hog the Million Beta Feedback', trigger_source: source });
+      window.trackHogEvent('playtest_survey_opened', { survey_name: 'Hog the Million Feedback', trigger_source: source });
     }
 
     document.getElementById('btn-open-survey-pause').addEventListener('click', () => openSurveyModal('pause_menu'));
     document.getElementById('btn-open-survey-end').addEventListener('click', () => openSurveyModal('end_game_screen'));
     document.getElementById('btn-close-survey').addEventListener('click', () => {
       surveyModal.classList.add('hidden');
-      window.trackHogEvent('playtest_survey_dismissed', { survey_name: 'Hog the Million Beta Feedback' });
+      window.trackHogEvent('playtest_survey_dismissed', { survey_name: 'Hog the Million Feedback' });
     });
 
     document.getElementById('survey-rating-group').addEventListener('click', e => {
@@ -3069,7 +3072,7 @@
     document.getElementById('btn-submit-survey').addEventListener('click', () => {
       const comment = document.getElementById('survey-comment').value.trim();
       window.trackHogEvent('playtest_survey_submitted', {
-        survey_name: 'Hog the Million Beta Feedback',
+        survey_name: 'Hog the Million Feedback',
         rating: selectedSurveyRating,
         comment
       });
@@ -3673,6 +3676,7 @@
       state.endless = false;
       state.startTime = performance.now();
       state.elapsed = 0;
+      state.lastUpgradeElapsed = 0;
       state.customersCount = 0;
       state.funding = 0;
       state.totalUpgrades = 0;
