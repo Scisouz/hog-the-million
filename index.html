@@ -6,8 +6,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Hog the Million — PostHog Arcade</title>
+  <meta name="description" content="A fan-made arcade game: guide Max the hedgehog, unlock 17 PostHog products and scale to 1,000,000 customers." />
+  <meta name="theme-color" content="#151515" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦔%3C/text%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hog the Million — a fan-made PostHog arcade game" />
+  <meta property="og:description" content="Guide Max the hedgehog, unlock 17 PostHog products and scale to 1,000,000 customers." />
+  <meta property="og:image" content="https://scisouz.github.io/hog-the-million/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://scisouz.github.io/hog-the-million/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hog the Million — a fan-made PostHog arcade game" />
+  <meta name="twitter:description" content="Guide Max the hedgehog, unlock 17 PostHog products and scale to 1,000,000 customers." />
+  <meta name="twitter:image" content="https://scisouz.github.io/hog-the-million/og-image.png" />
   <!-- Tailwind CSS compiled statically (replaces the Play CDN). Regenerate if you add new utility classes. -->
   <style>
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
@@ -24,6 +38,7 @@
     --color-red-950: oklch(25.8% 0.092 26.042);
     --color-orange-400: oklch(75% 0.183 55.934);
     --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
     --color-emerald-200: oklch(90.5% 0.093 164.15);
     --color-emerald-300: oklch(84.5% 0.143 164.978);
     --color-emerald-400: oklch(76.5% 0.177 163.223);
@@ -285,9 +300,6 @@
   .z-40 {
     z-index: 40;
   }
-  .z-50 {
-    z-index: 50;
-  }
   .m-auto {
     margin: auto;
   }
@@ -299,6 +311,9 @@
   }
   .mt-1\.5 {
     margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
   }
   .mt-2\.5 {
     margin-top: calc(var(--spacing) * 2.5);
@@ -419,9 +434,6 @@
   .grid-cols-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .grid-cols-5 {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
   .flex-col {
     flex-direction: column;
   }
@@ -532,12 +544,6 @@
   .border-\[\#383C4A\] {
     border-color: #383C4A;
   }
-  .border-\[\#383D4F\] {
-    border-color: #383D4F;
-  }
-  .border-\[\#323746\] {
-    border-color: #323746;
-  }
   .border-\[\#343846\] {
     border-color: #343846;
   }
@@ -558,6 +564,12 @@
   }
   .border-emerald-400 {
     border-color: var(--color-emerald-400);
+  }
+  .border-emerald-400\/50 {
+    border-color: color-mix(in srgb, oklch(76.5% 0.177 163.223) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-emerald-400) 50%, transparent);
+    }
   }
   .border-emerald-500\/40 {
     border-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 40%, transparent);
@@ -582,9 +594,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       border-color: color-mix(in oklab, var(--color-red-500) 30%, transparent);
     }
-  }
-  .border-sky-400 {
-    border-color: var(--color-sky-400);
   }
   .border-sky-400\/50 {
     border-color: color-mix(in srgb, oklch(74.6% 0.16 232.661) 50%, transparent);
@@ -646,9 +655,6 @@
   .bg-\[\#232734\]\/95 {
     background-color: color-mix(in oklab, #232734 95%, transparent);
   }
-  .bg-\[\#252936\] {
-    background-color: #252936;
-  }
   .bg-\[\#262934\] {
     background-color: #262934;
   }
@@ -693,9 +699,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-pink-500) 20%, transparent);
     }
-  }
-  .bg-sky-500 {
-    background-color: var(--color-sky-500);
   }
   .bg-sky-500\/20 {
     background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 20%, transparent);
@@ -881,9 +884,6 @@
   .whitespace-pre-line {
     white-space: pre-line;
   }
-  .text-\[\#111318\] {
-    color: #111318;
-  }
   .text-\[\#151515\] {
     color: #151515;
   }
@@ -898,6 +898,9 @@
     @supports (color: color-mix(in lab, red, red)) {
       color: color-mix(in oklab, var(--color-amber-100) 90%, transparent);
     }
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
   }
   .text-emerald-200 {
     color: var(--color-emerald-200);
@@ -988,6 +991,10 @@
       --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-emerald-500) 20%, transparent) var(--tw-shadow-alpha), transparent);
     }
   }
+  .blur {
+    --tw-blur: blur(8px);
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+  }
   .backdrop-blur-sm {
     --tw-backdrop-blur: blur(var(--blur-sm));
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
@@ -1027,9 +1034,6 @@
     .group-hover\:text-\[\#F9BD2B\]:is(:where(.group):hover *) {
       color: #F9BD2B;
     }
-    .hover\:border-\[\#F9BD2B\]:hover {
-      border-color: #F9BD2B;
-    }
     .hover\:bg-\[\#363C50\]:hover {
       background-color: #363C50;
     }
@@ -1048,6 +1052,14 @@
     .hover\:bg-\[\#ff5e14\]:hover {
       background-color: #ff5e14;
     }
+    .hover\:bg-emerald-500\/30:hover {
+      background-color: color-mix(in srgb, oklch(69.6% 0.17 162.48) 30%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-emerald-500\/30:hover {
+        background-color: color-mix(in oklab, var(--color-emerald-500) 30%, transparent);
+      }
+    }
     .hover\:bg-red-950\/50:hover {
       background-color: color-mix(in srgb, oklch(25.8% 0.092 26.042) 50%, transparent);
     }
@@ -1055,9 +1067,6 @@
       .hover\:bg-red-950\/50:hover {
         background-color: color-mix(in oklab, var(--color-red-950) 50%, transparent);
       }
-    }
-    .hover\:bg-sky-400:hover {
-      background-color: var(--color-sky-400);
     }
     .hover\:bg-sky-500\/30:hover {
       background-color: color-mix(in srgb, oklch(68.5% 0.169 237.323) 30%, transparent);
@@ -1074,13 +1083,6 @@
       --tw-brightness: brightness(105%);
       filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
     }
-  }
-  .focus\:border-sky-400:focus {
-    border-color: var(--color-sky-400);
-  }
-  .focus\:outline-none:focus {
-    --tw-outline-style: none;
-    outline-style: none;
   }
   .active\:scale-95:active {
     --tw-scale-x: 95%;
@@ -1328,46 +1330,6 @@
   inherits: false;
   initial-value: 0 0 #0000;
 }
-@property --tw-backdrop-blur {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-brightness {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-contrast {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-grayscale {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-hue-rotate {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-invert {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-opacity {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-saturate {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-backdrop-sepia {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-duration {
-  syntax: "*";
-  inherits: false;
-}
 @property --tw-blur {
   syntax: "*";
   inherits: false;
@@ -1418,6 +1380,46 @@
   initial-value: 100%;
 }
 @property --tw-drop-shadow-size {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
   syntax: "*";
   inherits: false;
 }
@@ -1475,16 +1477,6 @@
       --tw-ring-offset-width: 0px;
       --tw-ring-offset-color: #fff;
       --tw-ring-offset-shadow: 0 0 #0000;
-      --tw-backdrop-blur: initial;
-      --tw-backdrop-brightness: initial;
-      --tw-backdrop-contrast: initial;
-      --tw-backdrop-grayscale: initial;
-      --tw-backdrop-hue-rotate: initial;
-      --tw-backdrop-invert: initial;
-      --tw-backdrop-opacity: initial;
-      --tw-backdrop-saturate: initial;
-      --tw-backdrop-sepia: initial;
-      --tw-duration: initial;
       --tw-blur: initial;
       --tw-brightness: initial;
       --tw-contrast: initial;
@@ -1498,6 +1490,16 @@
       --tw-drop-shadow-color: initial;
       --tw-drop-shadow-alpha: 100%;
       --tw-drop-shadow-size: initial;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
       --tw-scale-x: 1;
       --tw-scale-y: 1;
       --tw-scale-z: 1;
@@ -1523,6 +1525,9 @@
       color: #F3F4EF;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+    html, body { overscroll-behavior: none; }
+    @supports (height: 100dvh) { body { height: 100dvh; } }
+    @media (prefers-reduced-motion: reduce) { .modal-pop { animation: none !important; } }
     /* ---- Start-screen mini demos (pure CSS, loop forever, disabled for reduced motion) ---- */
     .demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .demo-card { background: #15171E; border: 1px solid #2A2E3B; border-radius: 12px; overflow: hidden; text-align: left; }
@@ -1676,15 +1681,15 @@
           <span id="auto-flag-status" class="font-mono text-emerald-400 font-black">ON</span>
         </div>
 
-        <button id="btn-pause" title="Pause Game (Esc)" class="px-3 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-bold text-gray-200 border border-[#383C4A] cursor-pointer">
+        <button id="btn-pause" aria-label="Pause game" title="Pause Game (Esc)" class="px-3 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-bold text-gray-200 border border-[#383C4A] cursor-pointer">
           ⏸ Pause
         </button>
 
-        <button id="btn-sound" title="Toggle Audio" class="px-2.5 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-semibold text-gray-200 border border-[#383C4A] cursor-pointer">
+        <button id="btn-sound" aria-label="Toggle audio" title="Toggle Audio" class="px-2.5 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-semibold text-gray-200 border border-[#383C4A] cursor-pointer">
           🔊
         </button>
 
-        <button id="btn-drawer-toggle" class="md:hidden px-2.5 py-1.5 rounded-lg bg-[#F54E00] text-white text-xs font-bold shadow">
+        <button id="btn-drawer-toggle" aria-label="Open product stack" class="md:hidden px-2.5 py-1.5 rounded-lg bg-[#F54E00] text-white text-xs font-bold shadow">
           Stack (<span id="mobile-stack-count">0</span>/17)
         </button>
       </div>
@@ -1697,10 +1702,10 @@
 
     <!-- GAME CANVAS WRAPPER -->
     <div id="canvas-wrapper" class="relative flex-1 w-full h-full overflow-hidden">
-      <canvas id="game-canvas"></canvas>
+      <canvas id="game-canvas" role="img" aria-label="Game arena: move Max the hedgehog to collect customers"></canvas>
 
       <!-- MAX AI TIP BANNER (FLOATING OVERLAY — DISPLAYS FOR 7s EVEN IN AUTOBUY MODE) -->
-      <div id="max-tip-banner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-3 max-w-xl w-[92%] rounded-xl bg-[#232734]/95 border-2 border-[#F9BD2B]/80 shadow-2xl flex items-start justify-between gap-3 backdrop-blur-sm pointer-events-auto">
+      <div id="max-tip-banner" role="status" aria-live="polite" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-3 max-w-xl w-[92%] rounded-xl bg-[#232734]/95 border-2 border-[#F9BD2B]/80 shadow-2xl flex items-start justify-between gap-3 backdrop-blur-sm pointer-events-auto">
         <div class="flex items-start gap-2.5">
           <span class="text-2xl leading-none mt-0.5">🤖</span>
           <div class="text-xs md:text-sm leading-snug">
@@ -1708,7 +1713,7 @@
             <div id="max-tip-body" class="text-gray-100 mt-0.5"></div>
           </div>
         </div>
-        <button id="btn-close-tip" class="text-gray-400 hover:text-white text-base font-bold px-1 cursor-pointer">✕</button>
+        <button id="btn-close-tip" aria-label="Dismiss tip" class="text-gray-400 hover:text-white text-base font-bold px-1 cursor-pointer">✕</button>
       </div>
 
       <!-- CLICKABLE "NEXT UPGRADE" POPUP AT RIGHT EDGE OF PLAYING AREA -->
@@ -1743,7 +1748,7 @@
       </div>
 
       <!-- START OVERLAY -->
-      <div id="start-overlay" class="absolute inset-0 z-30 flex overflow-y-auto bg-[#151515]/85 backdrop-blur-sm p-4">
+      <div id="start-overlay" role="dialog" aria-label="Hog the Million start screen" class="absolute inset-0 z-30 flex overflow-y-auto bg-[#151515]/85 backdrop-blur-sm p-4">
         <div class="m-auto max-w-lg w-full bg-[#1E2029] border border-[#343846] rounded-2xl p-6 md:p-7 text-center shadow-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F54E00]/20 border border-[#F54E00]/40 text-[#F9BD2B] text-xs font-bold mb-3">
             <span>🦔 POSTHOG ARCADE</span>
@@ -1779,6 +1784,7 @@
             </div>
           </div>
           <p class="mt-3 text-xs md:text-sm text-gray-300"><span class="text-sky-400 font-bold">Product-Market Fit:</span> 20+ streak combo</p>
+          <p id="start-best" class="hidden mt-1 text-xs md:text-sm text-amber-300 font-bold"></p>
 
           <div id="adblock-warning" role="status" class="hidden mt-3 p-2.5 rounded-xl bg-[#15171F] border border-red-500/30 text-xs text-red-400 leading-snug">
             ⚠️ Ad blocker or privacy shield detected — PostHog telemetry and remote feature flags are blocked. Disable it for this site and refresh if you'd like to contribute playtest data.
@@ -1798,7 +1804,7 @@
       </div>
 
       <!-- PAUSE MODAL (RESUME, RESPOND TO SURVEY, QUIT) -->
-      <div id="pause-modal" class="hidden fixed left-1/2 top-1/2 z-40 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#3A3F52] rounded-2xl p-6 text-center shadow-2xl modal-pop">
+      <div id="pause-modal" role="dialog" aria-modal="true" aria-label="Game paused" class="hidden fixed left-1/2 top-1/2 z-40 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#3A3F52] rounded-2xl p-6 text-center shadow-2xl modal-pop">
         <div class="text-3xl mb-1">⏸️🦔</div>
         <h2 class="text-xl md:text-2xl font-black text-white">Game Paused</h2>
         <p class="text-xs md:text-sm text-gray-300 mt-1">Take a breather or share quick playtest feedback with PostHog.</p>
@@ -1817,7 +1823,7 @@
       </div>
 
       <!-- CEO CAMEO POPUP (LINKED TO "DO MORE WEIRD" COMPANY VALUE) -->
-      <div id="ceo-modal" class="hidden absolute left-1/2 top-1/2 z-30 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#F9BD2B] rounded-2xl p-5 shadow-2xl modal-pop">
+      <div id="ceo-modal" role="dialog" aria-modal="true" aria-label="Viral post" class="hidden absolute left-1/2 top-1/2 z-30 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#F9BD2B] rounded-2xl p-5 shadow-2xl modal-pop">
         <div class="flex items-start justify-between gap-3 mb-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="text-2xl shrink-0">🦔✨</span>
@@ -1841,7 +1847,7 @@
       </div>
 
       <!-- VICTORY / END GAME MODAL (INCLUDES SURVEY OPTION) -->
-      <div id="victory-modal" class="hidden fixed left-1/2 top-1/2 z-40 w-[92%] max-w-md bg-[#1B1E28] border-2 border-emerald-400 rounded-2xl p-6 text-center shadow-2xl modal-pop">
+      <div id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="end-modal-title" class="hidden fixed left-1/2 top-1/2 z-40 w-[92%] max-w-md bg-[#1B1E28] border-2 border-emerald-400 rounded-2xl p-6 text-center shadow-2xl modal-pop">
         <div class="text-4xl mb-2">🎉🦔🏆</div>
         <h2 id="end-modal-title" class="text-2xl md:text-3xl font-black text-white">1,000,000 CUSTOMERS!</h2>
         <p id="end-modal-subtitle" class="text-xs md:text-sm text-gray-300 mt-1">You scaled the entire PostHog stack to unicorn status.</p>
@@ -1855,7 +1861,11 @@
             <div id="win-stack" class="font-mono font-bold text-emerald-400 text-base md:text-lg">17 / 17</div>
           </div>
         </div>
+        <div id="win-best" class="hidden mt-2 text-xs md:text-sm font-bold text-amber-300"></div>
         <div class="mt-4 space-y-2">
+          <button id="btn-share-result" class="hidden w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/50 font-bold text-xs md:text-sm cursor-pointer">
+            📤 Copy my result
+          </button>
           <button id="btn-open-survey-end" class="w-full py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/50 font-bold text-xs md:text-sm cursor-pointer">
             📋 Respond to Playtest Survey
           </button>
@@ -1881,7 +1891,7 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="sidebar-mult-badge" class="text-xs font-mono font-bold text-sky-400">1.00x</span>
-        <button id="btn-drawer-close" class="md:hidden px-2 py-1 rounded bg-[#272A36] text-xs font-bold text-gray-300">✕</button>
+        <button id="btn-drawer-close" aria-label="Close product stack" class="md:hidden px-2 py-1 rounded bg-[#272A36] text-xs font-bold text-gray-300">✕</button>
       </div>
     </div>
 
@@ -1899,10 +1909,12 @@
     // POSTHOG SDK INITIALIZATION (DROP-IN CONFIG BLOCK)
     // Replace POSTHOG_API_KEY with your project token when ready to send live data.
     // =========================================================================
+    const HOG_URL_PARAMS = new URLSearchParams(window.location.search);
     const POSTHOG_CONFIG = {
       apiKey: 'phc_nG32ZpXitZDMhz2ojtPg5X2wQidfh6MeNUNrk9bdTjKt',
       apiHost: 'https://us.i.posthog.com', // or 'https://eu.i.posthog.com'
-      enableSessionReplay: false // keep OFF: no replay billing, and a canvas game has little to replay
+      // Session replay stays OFF for everyone (no surprise bill). Add ?replay=1 to the URL to record YOUR OWN test session.
+      enableSessionReplay: HOG_URL_PARAMS.get('replay') === '1'
     };
 
     // =========================================================================
@@ -1928,8 +1940,39 @@
         capture_pageleave: false,
         autocapture: false,
         disable_surveys: false,  // It's false by default but it's here in case I want to switch it
-        disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay
+        capture_exceptions: true, // Error tracking: unhandled errors + unhandled promise rejections
+        capture_heatmaps: true,   // Heatmaps: click positions (most useful on the start screen, sidebar and modals)
+        disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay,
+        before_send: (evt) => {
+          // Attach game context to exception events so issues can be tied to a run
+          try {
+            if (evt && evt.event === '$exception') {
+              evt.properties = evt.properties || {};
+              if (typeof state !== 'undefined' && state) {
+                evt.properties.run_id = state.runId;
+                evt.properties.game_version = 'v1.16';
+                evt.properties.game_elapsed_sec = Math.round(state.elapsed);
+                evt.properties.game_customers = Math.floor(state.customersCount);
+                evt.properties.game_upgrades = state.totalUpgrades;
+              }
+              if (window.__hogDebugError) evt.properties.is_debug_error = true;
+            }
+          } catch (e) { /* never block an event because of this */ }
+          return evt;
+        }
       });
+
+      // Test hooks for Error Tracking (visit the page with ?debug=throw or ?debug=handled)
+      const hogDebug = HOG_URL_PARAMS.get('debug');
+      if (hogDebug === 'throw') {
+        window.__hogDebugError = true;
+        setTimeout(() => { throw new Error('Hog the Million test exception (?debug=throw)'); }, 800);
+      } else if (hogDebug === 'handled') {
+        window.__hogDebugError = true;
+        setTimeout(() => {
+          try { null.boom(); } catch (err) { window.posthog.captureException(err, { is_debug_error: true }); }
+        }, 800);
+      }
 
       if (typeof window.posthog.onFeatureFlags === 'function') {
         window.posthog.onFeatureFlags(() => {
@@ -2428,6 +2471,9 @@
       totalUpgrades: 0,
       bugsSlammedCount: 0,
       whyNotNowCount: 0,
+      winSec: null,
+      winIsBest: false,
+      winBestSec: null,
       pmfCount: 0,
       bugsDamagedCount: 0,
       isSweeping: false,
@@ -2785,6 +2831,25 @@
       return count;
     }
 
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, '0');
+      const r = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${r}`;
+    }
+
+    // Personal best (win time) lives in this browser only
+    function recordWinTime() {
+      const sec = Math.round(state.elapsed);
+      let best = null;
+      try { best = Number(localStorage.getItem('hog_best_win_sec')) || null; } catch (e) { /* storage unavailable */ }
+      state.winSec = sec;
+      state.winIsBest = best === null || sec < best;
+      state.winBestSec = state.winIsBest ? sec : best;
+      if (state.winIsBest) {
+        try { localStorage.setItem('hog_best_win_sec', String(sec)); } catch (e) { /* ignore */ }
+      }
+    }
+
     function showEndGameModal(title, subtitle) {
       state.running = false;
       const mins = Math.floor(state.elapsed / 60).toString().padStart(2, '0');
@@ -2793,8 +2858,32 @@
       document.getElementById('end-modal-subtitle').textContent = subtitle;
       document.getElementById('win-time').textContent = `${mins}:${secs}`;
       document.getElementById('win-stack').textContent = `${state.totalUpgrades} / ${TOTAL_PRODUCTS}`;
+      const bestEl = document.getElementById('win-best');
+      const shareBtn = document.getElementById('btn-share-result');
+      if (state.winSec !== null) {
+        bestEl.textContent = state.winIsBest ? `🏅 New personal best: ${fmtTime(state.winSec)}!` : `🏅 Personal best: ${fmtTime(state.winBestSec)}`;
+        bestEl.classList.remove('hidden');
+        shareBtn.classList.remove('hidden');
+      } else {
+        bestEl.classList.add('hidden');
+        shareBtn.classList.add('hidden');
+      }
       document.getElementById('victory-modal').classList.remove('hidden');
+      document.getElementById(state.winSec !== null ? 'btn-share-result' : 'btn-restart').focus({ preventScroll: true });
     }
+
+    document.getElementById('btn-share-result').addEventListener('click', () => {
+      const btn = document.getElementById('btn-share-result');
+      const url = 'https://scisouz.github.io/hog-the-million/?utm_source=share&utm_medium=result';
+      const text = `🦔 I scaled to 1,000,000 customers in ${fmtTime(state.winSec || 0)} with ${state.totalUpgrades}/${TOTAL_PRODUCTS} PostHog products in Hog the Million. Can you beat it? ${url}`;
+      window.trackHogEvent('result_shared', { win_sec: state.winSec });
+      const flash = label => { const old = btn.textContent; btn.textContent = label; setTimeout(() => { btn.textContent = old; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => flash('✅ Copied!'), () => window.prompt('Copy your result:', text));
+      } else {
+        window.prompt('Copy your result:', text);
+      }
+    });
 
     function checkPMFAndVictory() {
       // Reworked Product-Market Fit: triggers reliably on desktop & mobile when sustaining a 22-customer growth streak
@@ -2820,6 +2909,7 @@
 
       if (!state.won && state.customersCount >= 1_000_000) {
         state.won = true;
+        recordWinTime();
         playTone(880, 'sine', 0.35, 0.14);
         window.trackHogEvent('million_customers_reached', {
           elapsed_sec: Math.round(state.elapsed),
@@ -2841,7 +2931,7 @@
     }
 
     function triggerWhyNotNow() {
-      if (!state.running || state.paused) return;
+      if (!state.running || state.paused || !ceoModal.classList.contains('hidden')) return;
       if (player.pounceCooldown > 0) return;
 
       player.pounceTimer = 0.24;
@@ -2953,6 +3043,7 @@
       document.getElementById('ceo-bonus-pill').textContent = `+$${formatNum(bonus)}`;
       document.getElementById('ceo-post-text').textContent = entry.quote;
       ceoModal.classList.remove('hidden');
+      document.getElementById('btn-close-ceo').focus({ preventScroll: true });
 
       addFloatingText(width * 0.5, height * 0.35, `🌀 DO MORE WEIRD! +$${formatNum(bonus)}`, '#F472B6', 1.25);
       playTone(580, 'triangle', 0.2, 0.1);
@@ -2969,6 +3060,7 @@
 
     document.getElementById('btn-close-ceo').addEventListener('click', () => {
       ceoModal.classList.add('hidden');
+      lastFrameTime = performance.now();
     });
 
     // =========================================================================
@@ -3077,24 +3169,41 @@
       }).join('');
     }
 
-    document.getElementById('stack-sidebar').addEventListener('pointerdown', e => {
-      const btn = e.target.closest('[data-buy]');
-      if (btn) {
-        e.preventDefault();
-        purchaseUpgrade(btn.getAttribute('data-buy'), 'sidebar_catalog');
-      }
-    });
+    (() => {
+      // Purchase on pointer-up only if the pointer barely moved, so scrolling the list never buys by accident.
+      // The target id is captured on pointer-down because the list can re-render in between.
+      const sidebar = document.getElementById('stack-sidebar');
+      let candidate = null;
+      sidebar.addEventListener('pointerdown', e => {
+        const btn = e.target.closest('[data-buy]');
+        candidate = btn ? { id: btn.getAttribute('data-buy'), x: e.clientX, y: e.clientY } : null;
+      });
+      sidebar.addEventListener('pointermove', e => {
+        if (candidate && Math.hypot(e.clientX - candidate.x, e.clientY - candidate.y) > 10) candidate = null;
+      });
+      sidebar.addEventListener('pointercancel', () => { candidate = null; });
+      sidebar.addEventListener('pointerup', e => {
+        if (!candidate) return;
+        const c = candidate;
+        candidate = null;
+        if (Math.hypot(e.clientX - c.x, e.clientY - c.y) <= 10) {
+          e.preventDefault();
+          purchaseUpgrade(c.id, 'sidebar_catalog');
+        }
+      });
+    })();
 
     // =========================================================================
     // PAUSE & NATIVE POSTHOG SURVEY TRIGGER
     // =========================================================================
     const pauseModal = document.getElementById('pause-modal');
 
-    function openPauseModal() {
+    function openPauseModal(source = 'manual') {
       if (!state.running && !state.paused) return;
       state.paused = true;
       pauseModal.classList.remove('hidden');
-      window.trackHogEvent('game_paused');
+      window.trackHogEvent('game_paused', { trigger_source: source });
+      document.getElementById('btn-resume').focus({ preventScroll: true });
     }
 
     function resumeGame() {
@@ -3709,7 +3818,7 @@
     function loop(now) {
       const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
       lastFrameTime = now;
-      update(dt);
+      if (ceoModal.classList.contains('hidden')) update(dt); // frozen while the viral post is open
       draw();
       requestAnimationFrame(loop);
     }
@@ -3732,6 +3841,9 @@
       state.totalUpgrades = 0;
       state.bugsSlammedCount = 0;
       state.whyNotNowCount = 0;
+      state.winSec = null;
+      state.winIsBest = false;
+      state.winBestSec = null;
       state.pmfCount = 0;
       state.bugsDamagedCount = 0;
       state.pickupCounter = 0;
@@ -3790,7 +3902,15 @@
     });
 
     window.addEventListener('keydown', e => {
-      if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+      // composedPath()[0] sees through shadow DOM (PostHog surveys render there), so typing spaces/letters works
+      const t = e.composedPath ? e.composedPath()[0] : e.target;
+      if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return;
+      const modalOpen = ['start-overlay', 'ceo-modal', 'pause-modal', 'victory-modal']
+        .some(id => !document.getElementById(id).classList.contains('hidden'));
+      // Let a focused modal button activate natively with Space/Enter
+      if (modalOpen && t && t.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return;
+      // The game is frozen behind the viral post: ignore game keys (Esc still works)
+      if (!document.getElementById('ceo-modal').classList.contains('hidden') && e.code !== 'Escape') return;
       state.lastInputMode = 'keyboard';
       keys[e.code] = true;
       if (e.code === 'Space') {
@@ -3830,10 +3950,30 @@
       pointerActive = false;
     });
 
+    // Auto-pause when the tab or window loses focus (and release any held keys)
+    function autoPauseOnHide() {
+      Object.keys(keys).forEach(k => { keys[k] = false; });
+      pointerActive = false;
+      if (state.running && !state.paused) openPauseModal('auto_blur');
+    }
+    window.addEventListener('blur', autoPauseOnHide);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) autoPauseOnHide(); });
+
     document.getElementById('btn-ship-action').addEventListener('pointerdown', e => {
       e.stopPropagation();
       triggerWhyNotNow();
     });
+
+    // Returning players see their best win time; keyboard users can start with Space/Enter
+    try {
+      const storedBest = Number(localStorage.getItem('hog_best_win_sec')) || null;
+      if (storedBest) {
+        const el = document.getElementById('start-best');
+        el.textContent = `🏅 Your best: ${fmtTime(storedBest)}`;
+        el.classList.remove('hidden');
+      }
+    } catch (e) { /* storage unavailable */ }
+    document.getElementById('btn-start').focus({ preventScroll: true });
 
     renderProductSidebar(true);
     requestAnimationFrame(loop);
