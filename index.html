@@ -1675,7 +1675,7 @@
         </button>
       </div>
 
-      <!-- "WHY NOT NOW?" ACTION BUTTON (AVAILABLE FROM START — 10s COOLDOWN UNTIL FEATURE FLAGS) -->
+      <!-- "WHY NOT NOW?" ACTION BUTTON (AVAILABLE FROM START — 13s COOLDOWN UNTIL FEATURE FLAGS) -->
       <div id="ship-action-container" class="hidden absolute bottom-4 right-4 z-20 flex flex-col items-end">
         <button id="btn-ship-action" class="px-4 py-2.5 rounded-xl bg-[#F54E00] hover:bg-[#ff5d14] active:scale-95 text-white shadow-xl border-2 border-[#F9BD2B] flex flex-col items-end transition cursor-pointer">
           <div class="flex items-center gap-2 font-black text-xs md:text-sm tracking-wide">
@@ -1835,7 +1835,7 @@
     <div class="p-3.5 border-b border-[#2C2F3A] flex items-center justify-between bg-[#14161C]">
       <div>
         <h2 class="text-xs md:text-sm font-black uppercase tracking-wider text-[#F9BD2B]">PostHog Product Suite</h2>
-        <p class="text-[11px] text-gray-400">Each unlock adds +15% global multiplier</p>
+        <p id="sidebar-mult-desc" class="text-[11px] text-gray-400">Each unlock adds +15% global multiplier</p>
       </div>
       <div class="flex items-center gap-2">
         <span id="sidebar-mult-badge" class="text-xs font-mono font-bold text-sky-400">1.00x</span>
@@ -1858,10 +1858,22 @@
     // Replace POSTHOG_API_KEY with your project token when ready to send live data.
     // =========================================================================
     const POSTHOG_CONFIG = {
-      apiKey: '', // e.g. 'phc_nG32ZpXitZDMhz2ojtPg5X2wQidfh6MeNUNrk9bdTjKt'
+      apiKey: 'phc_nG32ZpXitZDMhz2ojtPg5X2wQidfh6MeNUNrk9bdTjKt',
       apiHost: 'https://us.i.posthog.com', // or 'https://eu.i.posthog.com'
       enableSessionReplay: false // keep OFF: no replay billing, and a canvas game has little to replay
     };
+
+    // =========================================================================
+    // DEMO / PACING TUNING KNOBS
+    // Increase either value to speed up runs for live demos.
+    // =========================================================================
+    const GAME_TUNING = {
+      customerRatio: 1.2,    // Scales customers gained per pickup (e.g., 3.0 = 3x faster to 1,000,000)
+      upgradeMultStep: 0.15  // Global multiplier added per unlocked PostHog product (default 0.15 = +15% each)
+    };
+
+    document.getElementById('sidebar-mult-desc').textContent =
+      `Each unlock adds +${Math.round(GAME_TUNING.upgradeMultStep * 100)}% global multiplier`;
 
     (function initPostHogSnippet() {
       if (!POSTHOG_CONFIG.apiKey) return;
@@ -1876,6 +1888,12 @@
         disable_surveys: true,
         disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay
       });
+
+      if (typeof window.posthog.onFeatureFlags === 'function') {
+        window.posthog.onFeatureFlags(() => {
+          syncRemoteFeatureFlags(true);
+        });
+      }
 
       // Cleanly detect if an ad blocker or privacy shield blocks PostHog requests
       const assetsUrl = POSTHOG_CONFIG.apiHost.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
@@ -1921,7 +1939,7 @@
       const payload = {
         event: eventName,
         properties: {
-          game_version: 'v1.15',
+          game_version: 'v1.16',
           run_id: state ? state.runId : null,
           elapsed_sec: Math.round(state ? state.elapsed : 0),
           customers: Math.floor(state ? state.customersCount : 0),
@@ -1944,19 +1962,23 @@
     // Evaluates PostHog Feature Flags:
     // 1. 'auto_upgrade_rollout' (default: false)
     // 2. 'use_fake_ceo_quotes' (default: false -> actual CEO quotes; true -> random fake quotes)
-    function syncRemoteFeatureFlags() {
+    let flagsExposedThisSession = false;
+
+    function syncRemoteFeatureFlags(emitExposure = false) {
       let autoUpgradeActive = false;
       let fakeQuotesActive = false;
 
       if (window.posthog && typeof window.posthog.isFeatureEnabled === 'function') {
-        const remoteAutoVal = window.posthog.isFeatureEnabled('auto_upgrade_rollout');
+        const sendEvent = emitExposure && !flagsExposedThisSession;
+        const remoteAutoVal = window.posthog.isFeatureEnabled('auto_upgrade_rollout', { send_event: sendEvent });
         if (typeof remoteAutoVal === 'boolean') {
           autoUpgradeActive = remoteAutoVal;
         }
-        const remoteFakeQuotesVal = window.posthog.isFeatureEnabled('use_fake_ceo_quotes');
+        const remoteFakeQuotesVal = window.posthog.isFeatureEnabled('use_fake_ceo_quotes', { send_event: sendEvent });
         if (typeof remoteFakeQuotesVal === 'boolean') {
           fakeQuotesActive = remoteFakeQuotesVal;
         }
+        if (sendEvent) flagsExposedThisSession = true;
       }
 
       applyAutoUpgradeFlagState(autoUpgradeActive, 'posthog_feature_flag');
@@ -1964,7 +1986,6 @@
     }
 
     function applyFakeQuotesFlagState(enabled, source = 'posthog_feature_flag') {
-      // No manual $feature_flag_called here: posthog-js sends it itself when isFeatureEnabled() runs after flags load.
       state.useFakeCeoQuotes = Boolean(enabled);
     }
 
@@ -2365,7 +2386,8 @@
       growthStreak: 0,
       growthStreakTimer: 0,
       frenzyTimer: 0,
-      ceoTimer: 30,
+      ceoTimer: 28,
+      ceoShownCount: 0,
       pmfCooldown: 0,
       tipTimeout: null,
       cdpTimer: 0,
@@ -2437,10 +2459,10 @@
       return Boolean(state.unlocked[id]);
     }
 
-    const SKILL_CD_SCALE = 1; // global multiplier for skill cooldowns (base values below are already in whole seconds)
+    const SKILL_CD_SCALE = 0.9; // global multiplier for skill cooldowns (base values below are already in whole seconds)
 
     function getGlobalMultiplier() {
-      let mult = 1 + state.totalUpgrades * 0.15;
+      let mult = 1 + state.totalUpgrades * GAME_TUNING.upgradeMultStep;
       if (isUnlocked('revenue_analytics')) mult *= 2.0;
       if (state.frenzyTimer > 0) mult *= 1.75;
       return mult;
@@ -2651,7 +2673,7 @@
 
       const mult = getGlobalMultiplier() * prodBonus * critMult * sourceMult;
       const earned = Math.max(1, Math.round(c.baseVal * mult));
-      const custEarned = Math.max(1, Math.round(c.custGain * (1 + state.totalUpgrades * 0.14)));
+      const custEarned = Math.max(1, Math.round(c.custGain * (1 + state.totalUpgrades * 0.14) * GAME_TUNING.customerRatio));
 
       state.funding += earned;
       state.customersCount += custEarned;
@@ -2763,7 +2785,7 @@
     }
 
     // =========================================================================
-    // "WHY NOT NOW?" ACTION (AVAILABLE FROM START — 10s COOLDOWN UNTIL FEATURE FLAGS)
+    // "WHY NOT NOW?" ACTION (AVAILABLE FROM START — 13s COOLDOWN UNTIL FEATURE FLAGS)
     // =========================================================================
     function getWhyNotNowCooldown() {
       return (isUnlocked('feature_flags') ? 2 : 13) * SKILL_CD_SCALE;
@@ -2866,6 +2888,7 @@
         entry = ACTUAL_CEO_QUOTES[quoteIdx];
       }
 
+      state.ceoShownCount++;
       const pct = 30 + Math.floor(Math.random() * 71);
       const bonus = Math.max(75, Math.round(state.funding * (pct / 100)));
 
@@ -2890,7 +2913,8 @@
         quote_mode: state.useFakeCeoQuotes ? 'fake_quotes' : 'actual_quotes',
         remaining_actual_quotes: state.useFakeCeoQuotes ? null : state.unusedActualQuoteIndices.length,
         platform: entry.platform,
-        bonus_amount: bonus
+        bonus_amount: bonus,
+        ceo_popup_number: state.ceoShownCount
       });
     }
 
@@ -3126,8 +3150,13 @@
 
       state.ceoTimer -= dt;
       if (state.ceoTimer <= 0 && ceoModal.classList.contains('hidden')) {
-        state.ceoTimer = 30 + Math.random() * 20;
-        if (state.funding >= 200 && Math.random() < 0.9) triggerCeoCameo();
+        if (state.ceoShownCount === 0) {
+          state.ceoTimer = 35 + Math.random() * 20;
+          triggerCeoCameo();
+        } else {
+          state.ceoTimer = 35 + Math.random() * 20;
+          if (state.funding >= 200 && Math.random() < 0.85) triggerCeoCameo();
+        }
       }
 
       spawnTimer -= dt;
@@ -3275,7 +3304,7 @@
         collectInRadius(g.x, g.y, g.turbo ? 32 : 26, 0.9);
       }
 
-      // Heatmaps (9-second lifetime + greyed-out 'heapmap' telemetry label on every occurrence)
+      // Heatmaps (9-second lifetime)
       if (isUnlocked('heatmaps')) {
         state.heatmapDropTimer -= dt;
         if (state.heatmapDropTimer <= 0) {
@@ -3475,7 +3504,7 @@
         popupEl.classList.add('hidden');
       }
 
-      // "Why Not Now?" visibility & cooldown indicator (available from start; 10s CD until Feature Flags)
+      // "Why Not Now?" visibility & cooldown indicator (available from start; 13s CD until Feature Flags)
       const shipContainer = document.getElementById('ship-action-container');
       shipContainer.classList.toggle('hidden', !state.running);
 
@@ -3509,7 +3538,6 @@
     // =========================================================================
     // RENDER LOOP
     // =========================================================================
-    // Opaque halo colours (old translucent halos pre-blended against the arena background)
     const HALO_BG = [0x1D, 0x1F, 0x27];
     const haloCache = {};
     function solidHalo(hex, a = 0.2) {
@@ -3539,7 +3567,6 @@
       }
       ctx.stroke();
 
-      // Heatmaps with greyed-out telemetry label 'heapmap' on every occurrence
       for (let i = 0; i < heatmaps.length; i++) {
         const h = heatmaps[i];
         const alpha = Math.min(0.28, (h.life / h.maxLife) * 0.32);
@@ -3552,7 +3579,6 @@
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.radius * 0.55, 0, Math.PI * 2);
         ctx.fill();
-
       }
 
       for (let i = 0; i < shockwaves.length; i++) {
@@ -3582,7 +3608,7 @@
 
       for (let i = 0; i < customers.length; i++) {
         const c = customers[i];
-        const r = c.radius; // fixed size (pulsing animation removed)
+        const r = c.radius;
         ctx.fillStyle = solidHalo(c.color, 0.2);
         ctx.beginPath();
         ctx.arc(c.x, c.y, r + 4, 0, Math.PI * 2);
@@ -3703,7 +3729,8 @@
       state.growthStreak = 0;
       state.growthStreakTimer = 0;
       state.frenzyTimer = 0;
-      state.ceoTimer = 30;
+      state.ceoTimer = 28;
+      state.ceoShownCount = 0;
       state.pmfCooldown = 0;
       resetActualQuotePool();
       state.hudCache.shipState = '';
@@ -3724,18 +3751,11 @@
       player.pounceCooldown = 0;
       player.pounceTimer = 0;
 
-      syncRemoteFeatureFlags();
+      syncRemoteFeatureFlags(true);
       for (let i = 0; i < 14; i++) spawnCustomer();
       renderProductSidebar(true);
       syncHUD();
       window.trackHogEvent('game_started');
-    }
-
-    // Re-sync PostHog feature flags automatically when SDK finishes loading flags
-    if (window.posthog && typeof window.posthog.onFeatureFlags === 'function') {
-      window.posthog.onFeatureFlags(() => {
-        syncRemoteFeatureFlags();
-      });
     }
 
     document.getElementById('btn-start').addEventListener('click', startGame);
