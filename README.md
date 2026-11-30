@@ -2,7 +2,7 @@
 
 A small browser arcade game about scaling a startup to **1,000,000 customers** by unlocking **17 PostHog products** as upgrades.
 
-▶️ **Play:** https://&lt;your-username&gt;.github.io/&lt;repo-name&gt;/
+▶️ **Play:** https://scisouz.github.io/hog-the-million/
 
 > **Disclaimer:** This is an unofficial, fan-made prototype. It is **not** an official PostHog product or service, and it is not affiliated with, sponsored by, or endorsed by PostHog Inc. All product names and trademarks belong to their respective owners.
 
