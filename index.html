@@ -1614,11 +1614,11 @@
 
       <!-- CONTROLS: READ-ONLY POSTHOG FLAG BADGE, PAUSE, SOUND, MOBILE DRAWER -->
       <div class="flex items-center gap-2">
-        <!-- NON-SELECTABLE REMOTE POSTHOG FEATURE FLAG INDICATOR -->
-        <div id="flag-auto-badge" title="Controlled remotely by PostHog Feature Flag: auto_upgrade_rollout" class="select-none pointer-events-none px-2.5 py-1.5 rounded-lg bg-[#1D202B] text-xs md:text-sm font-bold text-gray-400 border border-[#2E3342] flex items-center gap-1.5">
+        <!-- NON-SELECTABLE REMOTE POSTHOG FEATURE FLAG INDICATOR (VISIBLE ONLY WHEN FLAG IS ON) -->
+        <div id="flag-auto-badge" title="Controlled remotely by PostHog Feature Flag: auto_upgrade_rollout" class="hidden select-none pointer-events-none px-2.5 py-1.5 rounded-lg bg-emerald-950/25 text-xs md:text-sm font-bold text-gray-200 border border-emerald-500/50 flex items-center gap-1.5">
           <span>🚩</span>
           <span class="hidden lg:inline">Flag: Auto-Buy</span>
-          <span id="auto-flag-status" class="font-mono text-gray-500">OFF</span>
+          <span id="auto-flag-status" class="font-mono text-emerald-400 font-black">ON</span>
         </div>
 
         <button id="btn-pause" title="Pause Game (Esc)" class="px-3 py-1.5 rounded-lg bg-[#262934] hover:bg-[#323644] text-xs md:text-sm font-bold text-gray-200 border border-[#383C4A] cursor-pointer">
@@ -1775,7 +1775,7 @@
       </div>
 
       <!-- CEO CAMEO POPUP (LINKED TO "DO MORE WEIRD" COMPANY VALUE) -->
-      <div id="ceo-modal" class="hidden fixed left-1/2 top-1/2 z-30 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#F9BD2B] rounded-2xl p-5 shadow-2xl modal-pop">
+      <div id="ceo-modal" class="hidden absolute left-1/2 top-1/2 z-30 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#F9BD2B] rounded-2xl p-5 shadow-2xl modal-pop">
         <div class="flex items-start justify-between gap-3 mb-3">
           <div class="flex items-center gap-2.5 min-w-0">
             <span class="text-2xl shrink-0">🦔✨</span>
@@ -1835,7 +1835,7 @@
     <div class="p-3.5 border-b border-[#2C2F3A] flex items-center justify-between bg-[#14161C]">
       <div>
         <h2 class="text-xs md:text-sm font-black uppercase tracking-wider text-[#F9BD2B]">PostHog Product Suite</h2>
-        <p class="text-[11px] text-gray-400">Each unlock adds +9% global multiplier</p>
+        <p class="text-[11px] text-gray-400">Each unlock adds +15% global multiplier</p>
       </div>
       <div class="flex items-center gap-2">
         <span id="sidebar-mult-badge" class="text-xs font-mono font-bold text-sky-400">1.00x</span>
@@ -1972,13 +1972,11 @@
       state.autoUpgradeEnabled = Boolean(enabled);
       const badge = document.getElementById('flag-auto-badge');
       const status = document.getElementById('auto-flag-status');
-      status.textContent = state.autoUpgradeEnabled ? 'ON' : 'OFF';
-      if (state.autoUpgradeEnabled) {
-        status.className = 'font-mono text-emerald-400 font-black';
-        badge.classList.add('border-emerald-500/50', 'bg-emerald-950/25', 'text-gray-200');
-      } else {
-        status.className = 'font-mono text-gray-500';
-        badge.classList.remove('border-emerald-500/50', 'bg-emerald-950/25', 'text-gray-200');
+      if (badge) {
+        badge.classList.toggle('hidden', !state.autoUpgradeEnabled);
+      }
+      if (status) {
+        status.textContent = state.autoUpgradeEnabled ? 'ON' : 'OFF';
       }
     }
 
@@ -2056,7 +2054,7 @@
         name: 'Data Warehouse',
         icon: '🏢',
         cost: 6200,
-        desc: 'Syncs passive ETL batch funding every 4 seconds scaling with your unlocked PostHog stack.'
+        desc: 'Generates passive Funding every few seconds. Payout grows with every PostHog product you unlock.'
       },
       {
         id: 'cdp',
@@ -2064,7 +2062,7 @@
         name: 'CDP Pipelines',
         icon: '🔄',
         cost: 10500,
-        desc: 'Broadcasts real-time webhook arcs every 5s linking Max directly to the 6 highest-value customers on screen.'
+        desc: 'Broadcasts real-time webhook arcs every few seconds linking Max directly to the 6 highest-value customers on screen.'
       },
       {
         id: 'logs',
@@ -2072,7 +2070,7 @@
         name: 'Logs',
         icon: '📜',
         cost: 17500,
-        desc: 'Emits a structured log sonar pulse every 4s sweeping nearby customers.'
+        desc: 'Emits a structured log sonar pulse every few seconds sweeping nearby customers.'
       },
       {
         id: 'workflows',
@@ -2080,7 +2078,7 @@
         name: 'Workflows',
         icon: '⚡',
         cost: 29000,
-        desc: 'Triggers automated lightning chains every 6s linking and harvesting up to 8 customers.'
+        desc: 'Triggers automated lightning chains every few seconds linking and harvesting up to 8 customers.'
       },
       {
         id: 'llm_analytics',
@@ -2442,7 +2440,7 @@
     const SKILL_CD_SCALE = 1; // global multiplier for skill cooldowns (base values below are already in whole seconds)
 
     function getGlobalMultiplier() {
-      let mult = 1 + state.totalUpgrades * 0.09;
+      let mult = 1 + state.totalUpgrades * 0.15;
       if (isUnlocked('revenue_analytics')) mult *= 2.0;
       if (state.frenzyTimer > 0) mult *= 1.75;
       return mult;
@@ -3128,8 +3126,8 @@
 
       state.ceoTimer -= dt;
       if (state.ceoTimer <= 0 && ceoModal.classList.contains('hidden')) {
-        state.ceoTimer = 45 + Math.random() * 20;
-        if (state.funding >= 250 && Math.random() < 0.8) triggerCeoCameo();
+        state.ceoTimer = 30 + Math.random() * 20;
+        if (state.funding >= 200 && Math.random() < 0.9) triggerCeoCameo();
       }
 
       spawnTimer -= dt;
