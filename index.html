@@ -1816,37 +1816,6 @@
         </div>
       </div>
 
-      <!-- SURVEY MODAL (ACCESSIBLE FROM PAUSE OR END GAME) -->
-      <div id="survey-modal" class="hidden fixed left-1/2 top-1/2 z-50 w-[92%] max-w-md bg-[#1B1E28] border-2 border-sky-400 rounded-2xl p-6 shadow-2xl modal-pop">
-        <div class="flex items-center justify-between mb-2">
-          <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-bold">📋 PostHog Playtest Survey</span>
-          <button id="btn-close-survey" class="text-gray-400 hover:text-white font-bold text-sm cursor-pointer">✕</button>
-        </div>
-        <h3 class="text-lg md:text-xl font-black text-white">How fun was Hog the Million?</h3>
-        <p class="text-xs text-gray-300 mt-1">Your response is captured as a PostHog <code class="text-sky-300">playtest_survey_submitted</code> event.</p>
-
-        <!-- 1-5 RATING BUTTONS -->
-        <div class="mt-4">
-          <label class="block text-xs font-bold text-gray-300 mb-1.5">Pacing & Fun Rating (1 = Slow, 5 = Addictive)</label>
-          <div id="survey-rating-group" class="grid grid-cols-5 gap-2">
-            <button type="button" data-rating="1" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">1</button>
-            <button type="button" data-rating="2" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">2</button>
-            <button type="button" data-rating="3" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">3</button>
-            <button type="button" data-rating="4" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">4</button>
-            <button type="button" data-rating="5" class="survey-rate-btn py-2 rounded-lg bg-[#252936] border border-[#383D4F] text-sm font-black text-white hover:border-[#F9BD2B] cursor-pointer">5</button>
-          </div>
-        </div>
-
-        <div class="mt-3">
-          <label for="survey-comment" class="block text-xs font-bold text-gray-300 mb-1">Any thoughts on upgrades, bugs, or balance?</label>
-          <textarea id="survey-comment" rows="3" placeholder="e.g., Why Not Now? slamming bugs feels great..." class="w-full rounded-xl bg-[#13151C] border border-[#323746] p-2.5 text-xs md:text-sm text-white focus:outline-none focus:border-sky-400"></textarea>
-        </div>
-
-        <button id="btn-submit-survey" class="mt-4 w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#111318] font-black text-xs md:text-sm cursor-pointer">
-          SUBMIT SURVEY RESPONSE
-        </button>
-      </div>
-
       <!-- CEO CAMEO POPUP (LINKED TO "DO MORE WEIRD" COMPANY VALUE) -->
       <div id="ceo-modal" class="hidden absolute left-1/2 top-1/2 z-30 w-[92%] max-w-md bg-[#1B1E28] border-2 border-[#F9BD2B] rounded-2xl p-5 shadow-2xl modal-pop">
         <div class="flex items-start justify-between gap-3 mb-3">
@@ -1958,7 +1927,7 @@
         capture_pageview: true,
         capture_pageleave: false,
         autocapture: false,
-        disable_surveys: true,
+        disable_surveys: false,  // It's false by default but it's here in case I want to switch it
         disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay
       });
 
@@ -3111,11 +3080,9 @@
     });
 
     // =========================================================================
-    // PAUSE & SURVEY MODALS
+    // PAUSE & NATIVE POSTHOG SURVEY TRIGGER
     // =========================================================================
     const pauseModal = document.getElementById('pause-modal');
-    const surveyModal = document.getElementById('survey-modal');
-    let selectedSurveyRating = null;
 
     function openPauseModal() {
       if (!state.running && !state.paused) return;
@@ -3127,7 +3094,6 @@
     function resumeGame() {
       state.paused = false;
       pauseModal.classList.add('hidden');
-      surveyModal.classList.add('hidden');
       lastFrameTime = performance.now();
       window.trackHogEvent('game_resumed');
     }
@@ -3150,48 +3116,12 @@
       showEndGameModal('RUN ENDED', 'Thanks for playtesting Hog the Million!');
     });
 
-    function openSurveyModal(source) {
-      selectedSurveyRating = null;
-      document.querySelectorAll('.survey-rate-btn').forEach(b => {
-        b.classList.remove('bg-[#F9BD2B]', 'text-[#151515]', 'border-[#F9BD2B]');
-        b.classList.add('bg-[#252936]', 'text-white');
-      });
-      document.getElementById('survey-comment').value = '';
-      surveyModal.classList.remove('hidden');
-      window.trackHogEvent('playtest_survey_opened', { survey_name: 'Hog the Million Feedback', trigger_source: source });
+    function triggerNativeSurvey(source) {
+      window.trackHogEvent('playtest_survey_opened', { trigger_source: source });
     }
 
-    document.getElementById('btn-open-survey-pause').addEventListener('click', () => openSurveyModal('pause_menu'));
-    document.getElementById('btn-open-survey-end').addEventListener('click', () => openSurveyModal('end_game_screen'));
-    document.getElementById('btn-close-survey').addEventListener('click', () => {
-      surveyModal.classList.add('hidden');
-      window.trackHogEvent('playtest_survey_dismissed', { survey_name: 'Hog the Million Feedback' });
-    });
-
-    document.getElementById('survey-rating-group').addEventListener('click', e => {
-      const btn = e.target.closest('[data-rating]');
-      if (!btn) return;
-      selectedSurveyRating = Number(btn.getAttribute('data-rating'));
-      document.querySelectorAll('.survey-rate-btn').forEach(b => {
-        const isSel = Number(b.getAttribute('data-rating')) === selectedSurveyRating;
-        b.classList.toggle('bg-[#F9BD2B]', isSel);
-        b.classList.toggle('text-[#151515]', isSel);
-        b.classList.toggle('border-[#F9BD2B]', isSel);
-        b.classList.toggle('bg-[#252936]', !isSel);
-        b.classList.toggle('text-white', !isSel);
-      });
-    });
-
-    document.getElementById('btn-submit-survey').addEventListener('click', () => {
-      const comment = document.getElementById('survey-comment').value.trim();
-      window.trackHogEvent('playtest_survey_submitted', {
-        survey_name: 'Hog the Million Feedback',
-        rating: selectedSurveyRating,
-        comment
-      });
-      surveyModal.classList.add('hidden');
-      showMaxTip('📋 Survey Submitted!', 'Thanks for sending telemetry to PostHog!');
-    });
+    document.getElementById('btn-open-survey-pause').addEventListener('click', () => triggerNativeSurvey('pause_menu'));
+    document.getElementById('btn-open-survey-end').addEventListener('click', () => triggerNativeSurvey('end_game_screen'));
 
     // =========================================================================
     // MAIN SIMULATION UPDATE
@@ -3782,7 +3712,6 @@
       document.getElementById('start-overlay').classList.add('hidden');
       document.getElementById('victory-modal').classList.add('hidden');
       document.getElementById('pause-modal').classList.add('hidden');
-      document.getElementById('survey-modal').classList.add('hidden');
       document.getElementById('ship-action-container').classList.remove('hidden');
       state.runId = generateRunId();
       state.running = true;
