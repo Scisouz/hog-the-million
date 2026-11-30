@@ -1670,7 +1670,7 @@
       <!-- CONTROLS: READ-ONLY POSTHOG FLAG BADGE, PAUSE, SOUND, MOBILE DRAWER -->
       <div class="flex items-center gap-2">
         <!-- NON-SELECTABLE REMOTE POSTHOG FEATURE FLAG INDICATOR (VISIBLE ONLY WHEN FLAG IS ON) -->
-        <div id="flag-auto-badge" title="Controlled remotely by PostHog Feature Flag: auto_upgrade_rollout" class="hidden select-none pointer-events-none px-2.5 py-1.5 rounded-lg bg-emerald-950/25 text-xs md:text-sm font-bold text-gray-200 border border-emerald-500/50 flex items-center gap-1.5">
+        <div id="flag-auto-badge" title="Controlled remotely by PostHog Experiment Flag: auto-upgrade-ff" class="hidden select-none pointer-events-none px-2.5 py-1.5 rounded-lg bg-emerald-950/25 text-xs md:text-sm font-bold text-gray-200 border border-emerald-500/50 flex items-center gap-1.5">
           <span>🚩</span>
           <span class="hidden lg:inline">Flag: Auto-Buy</span>
           <span id="auto-flag-status" class="font-mono text-emerald-400 font-black">ON</span>
@@ -1987,6 +1987,7 @@
           customers: Math.floor(state ? state.customersCount : 0),
           funding: Math.floor(state ? state.funding : 0),
           total_upgrades: state ? state.totalUpgrades : 0,
+          auto_upgrade_variant: state ? state.autoUpgradeVariant : 'manual-upgrade',
           auto_upgrade_flag: state ? state.autoUpgradeEnabled : false,
           ...getDeviceContext(),
           ...props
@@ -2002,29 +2003,31 @@
     };
 
     // Evaluates PostHog Feature Flags:
-    // 1. 'auto_upgrade_rollout' (default: false)
-    // 2. 'use_fake_ceo_quotes' (default: false -> actual CEO quotes; true -> random fake quotes)
+    // 1. 'auto-upgrade-ff' (multivariate experiment: 'manual-upgrade' | 'auto-upgrade', default: 'manual-upgrade')
+    // 2. 'use_fake_ceo_quotes' (boolean: false -> actual CEO quotes; true -> random fake quotes)
     let flagsExposedThisSession = false;
 
     function syncRemoteFeatureFlags(emitExposure = false) {
-      let autoUpgradeActive = false;
+      let autoUpgradeVariant = 'manual-upgrade';
       let fakeQuotesActive = false;
 
-      if (window.posthog && typeof window.posthog.isFeatureEnabled === 'function') {
+      if (window.posthog && typeof window.posthog.getFeatureFlag === 'function') {
         const sendEvent = emitExposure && !flagsExposedThisSession;
-        const remoteAutoVal = window.posthog.isFeatureEnabled('auto_upgrade_rollout', { send_event: sendEvent });
-        if (typeof remoteAutoVal === 'boolean') {
-          autoUpgradeActive = remoteAutoVal;
+        const remoteAutoVariant = window.posthog.getFeatureFlag('auto-upgrade-ff', { send_event: sendEvent });
+        if (remoteAutoVariant === 'auto-upgrade' || remoteAutoVariant === 'manual-upgrade') {
+          autoUpgradeVariant = remoteAutoVariant;
         }
         const remoteFakeQuotesVal = window.posthog.isFeatureEnabled('use_fake_ceo_quotes', { send_event: sendEvent });
         if (typeof remoteFakeQuotesVal === 'boolean') {
           fakeQuotesActive = remoteFakeQuotesVal;
         }
         // only count the exposure once flags have really loaded (otherwise the SDK sends nothing and we'd never retry)
-        if (sendEvent && (typeof remoteAutoVal === 'boolean' || typeof remoteFakeQuotesVal === 'boolean')) flagsExposedThisSession = true;
+        if (sendEvent && (remoteAutoVariant !== undefined || typeof remoteFakeQuotesVal === 'boolean')) {
+          flagsExposedThisSession = true;
+        }
       }
 
-      applyAutoUpgradeFlagState(autoUpgradeActive, 'posthog_feature_flag');
+      applyAutoUpgradeFlagState(autoUpgradeVariant, 'posthog_feature_flag');
       applyFakeQuotesFlagState(fakeQuotesActive, 'posthog_feature_flag');
     }
 
@@ -2032,8 +2035,10 @@
       state.useFakeCeoQuotes = Boolean(enabled);
     }
 
-    function applyAutoUpgradeFlagState(enabled, source = 'posthog_feature_flag') {
-      state.autoUpgradeEnabled = Boolean(enabled);
+    function applyAutoUpgradeFlagState(variant, source = 'posthog_feature_flag') {
+      const normalized = variant === 'auto-upgrade' ? 'auto-upgrade' : 'manual-upgrade';
+      state.autoUpgradeVariant = normalized;
+      state.autoUpgradeEnabled = normalized === 'auto-upgrade';
       const badge = document.getElementById('flag-auto-badge');
       const status = document.getElementById('auto-flag-status');
       if (badge) {
@@ -2410,6 +2415,7 @@
       paused: false,
       won: false,
       endless: false,
+      autoUpgradeVariant: 'manual-upgrade',
       autoUpgradeEnabled: false,
       useFakeCeoQuotes: false,
       unusedActualQuoteIndices: [],
