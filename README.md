@@ -25,6 +25,7 @@ Guide Max the hedgehog around the arena, collect customers, and spend Funding on
 - 🚀 **Why Not Now?** is your dash. It collects customers and is the only way to slam bugs. It starts at roughly a 12s cooldown, and Feature Flags cuts that to about 2s.
 - 🐛 **Bugs** wander in from the edges. Without **Error Tracking**, touching one costs you 25% of your funding (at most once per bug per second), and the bug stays put until you slam it. With Error Tracking, bugs bounce off Max, and every bug slam sets off an area blast.
 - 🌀 **Do More Weird:** every so often a viral post pops up with a funding bonus. The game freezes while it is open.
+- 💰 **Customer colors show their value:** gold are regular customers, 🟠 orange are VIPs (Web Analytics) and 🩷 pink are Enterprise Whales (Revenue Analytics), the most valuable of all. Higher tiers are bigger and glow more, and whales pulse. Purple ones are small LLM token bursts.
 - 📈 **Product-Market Fit:** keep a long pickup streak going for a bonus and a short multiplier burst.
 - 🧪 **Experiments (A/B)** gives 20% of pickups a 3x payout.
 - The sidebar lists all 17 products. Each unlock raises your global multiplier.
@@ -83,6 +84,7 @@ Analytics and feature flags are optional and **off whenever `apiKey` is empty**,
 | Heatmaps | `capture_heatmaps` is on. View it in the PostHog Heatmaps page with the Display URL set to the live site, or through the toolbar after adding the site to your authorized URLs. Click positions are most useful on the start screen, sidebar and modals. |
 | Session replay | **Off for everyone.** Open the game with `?replay=1` to record your own session. It also needs session recording enabled in your project settings. |
 | Web analytics | `$pageview` plus UTM parameters on shared links (`utm_source=share`, `utm_medium=result`) |
+| Logs | Every game event below is also sent as a structured log record with `posthog.logger` (service `hog-the-million`, environment `production` on GitHub Pages and `development` elsewhere). Unhandled errors and promise rejections are logged at `error` level. View them in the PostHog Logs page and filter by service name. Console autocapture is **off**, so only what the game sends goes to PostHog. |
 
 ### Events sent
 
@@ -103,6 +105,8 @@ Analytics and feature flags are optional and **off whenever `apiKey` is empty**,
 | `endless_mode_entered` | Continued after winning |
 | `playtest_survey_opened` | Feedback survey requested from the pause or win screen |
 
+Each of these events is also sent to PostHog Logs (`game_quit_early` as `warn`, `game_paused`, `game_resumed` and `why_not_now_used` as `debug`, the rest as `info`), with the same properties as log attributes. Page load logs a `page_loaded` record and errors log `unhandled_error` or `unhandled_rejection`.
+
 Every game event also carries `game_version`, `run_id`, elapsed time, customers, funding, upgrade count, the flag variant, and basic device context (viewport size, touch or keyboard). The end-of-run events (`million_customers_reached`, `game_quit_early`) add running totals such as bugs slammed, bugs that hit Max, Why Not Now? uses and Product-Market Fit streaks.
 
 ### Telling runs and sessions apart
@@ -116,6 +120,7 @@ Every game event also carries `game_version`, `run_id`, elapsed time, customers,
 
 - Session replay is **off** unless you add `?replay=1`, and autocapture is off.
 - Heatmaps record click positions and the page URL, not typed text.
+- Logs only contain the game's own records (the event properties above, and error messages). `captureConsoleLogs` is not enabled, so nothing else the browser prints reaches PostHog.
 - `person_profiles` is set to `identified_only`, and the game never identifies anyone.
 - When a token is set, PostHog stores a cookie or localStorage entry in the browser. The game itself stores one value in localStorage: your personal best win time.
 - The survey comment box is free text. Players should not enter personal information.

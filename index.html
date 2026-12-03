@@ -1705,7 +1705,7 @@
       <canvas id="game-canvas" role="img" aria-label="Game arena: move Max the hedgehog to collect customers"></canvas>
 
       <!-- MAX AI TIP BANNER (FLOATING OVERLAY — DISPLAYS FOR 7s EVEN IN AUTOBUY MODE) -->
-      <div id="max-tip-banner" role="status" aria-live="polite" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-3 max-w-xl w-[92%] rounded-xl bg-[#232734]/95 border-2 border-[#F9BD2B]/80 shadow-2xl flex items-start justify-between gap-3 backdrop-blur-sm pointer-events-auto">
+      <div id="max-tip-banner" role="status" aria-live="polite" class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-20 px-4 py-3 max-w-xl w-[92%] rounded-xl bg-[#232734]/70 border-2 border-[#F9BD2B]/70 shadow-2xl flex items-start justify-between gap-3 backdrop-blur-sm pointer-events-auto">
         <div class="flex items-start gap-2.5">
           <span class="text-2xl leading-none mt-0.5">🤖</span>
           <div class="text-xs md:text-sm leading-snug">
@@ -1717,7 +1717,7 @@
       </div>
 
       <!-- CLICKABLE "NEXT UPGRADE" POPUP AT RIGHT EDGE OF PLAYING AREA -->
-      <div id="next-upgrade-popup" class="hidden absolute top-4 right-4 z-20 w-72 md:w-80 rounded-xl bg-[#191C26]/95 border-2 border-[#F9BD2B] shadow-2xl p-4 backdrop-blur-sm popup-slide">
+      <div id="next-upgrade-popup" class="hidden absolute top-4 right-4 z-20 w-72 md:w-80 rounded-xl bg-[#191C26]/70 border-2 border-[#F9BD2B]/80 shadow-2xl p-4 backdrop-blur-sm popup-slide">
         <div class="flex items-center justify-between text-xs md:text-sm font-black uppercase tracking-wider text-[#F9BD2B] mb-1.5">
           <span>⚡ Next Upgrade Ready</span>
           <span id="popup-next-cost" class="font-mono text-emerald-400 text-sm md:text-base font-extrabold">$25</span>
@@ -1942,6 +1942,12 @@
         disable_surveys: false,  // It's false by default but it's here in case I want to switch it
         capture_exceptions: true, // Error tracking: unhandled errors + unhandled promise rejections
         capture_heatmaps: true,   // Heatmaps: click positions (most useful on the start screen, sidebar and modals)
+        // Logs: structured records sent with posthog.logger (no console autocapture on purpose)
+        logs: {
+          serviceName: 'hog-the-million',
+          environment: location.hostname === 'scisouz.github.io' ? 'production' : 'development',
+          serviceVersion: '1.16'
+        },
         disable_session_recording: !POSTHOG_CONFIG.enableSessionReplay,
         before_send: (evt) => {
           // Attach game context to exception events so issues can be tied to a run
@@ -2020,6 +2026,47 @@
       return window.hogTelemetryQueue;
     };
 
+    // ---- PostHog Logs -------------------------------------------------------
+    // The snippet stub does not know posthog.logger until the full SDK has loaded,
+    // so records are queued and flushed as soon as the logger exists (retries ~30s).
+    const hogLogQueue = [];
+    let hogLogTimer = null;
+    const HOG_LOG_LEVELS = ['trace', 'debug', 'info', 'warn', 'error', 'fatal'];
+
+    function hogLoggerReady() {
+      return !!(window.posthog && window.posthog.logger && typeof window.posthog.logger.info === 'function');
+    }
+
+    function flushHogLogs() {
+      if (!hogLoggerReady()) return false;
+      while (hogLogQueue.length) {
+        const item = hogLogQueue.shift();
+        try { window.posthog.logger[item.level](item.message, item.attrs); } catch (e) { /* never break the game */ }
+      }
+      return true;
+    }
+
+    window.hogLog = function(level, message, attrs = {}) {
+      if (!POSTHOG_CONFIG.apiKey) return;
+      if (HOG_LOG_LEVELS.indexOf(level) === -1) level = 'info';
+      hogLogQueue.push({ level, message, attrs });
+      if (hogLogQueue.length > 200) hogLogQueue.shift();
+      if (flushHogLogs() || hogLogTimer) return;
+      let tries = 0;
+      hogLogTimer = setInterval(() => {
+        tries++;
+        if (flushHogLogs() || tries > 30) { clearInterval(hogLogTimer); hogLogTimer = null; }
+      }, 1000);
+    };
+
+    // Log level per game event (anything not listed is 'info')
+    const HOG_LOG_LEVEL_BY_EVENT = {
+      game_quit_early: 'warn',
+      game_paused: 'debug',
+      game_resumed: 'debug',
+      why_not_now_used: 'debug'
+    };
+
     window.trackHogEvent = function(eventName, props = {}) {
       const payload = {
         event: eventName,
@@ -2043,7 +2090,30 @@
       if (window.posthog && typeof window.posthog.capture === 'function') {
         window.posthog.capture(eventName, payload.properties);
       }
+
+      // Same event as a structured log record, so it shows up in PostHog Logs too
+      window.hogLog(HOG_LOG_LEVEL_BY_EVENT[eventName] || 'info', eventName, payload.properties);
     };
+
+    // state is a const declared later in the file, so read it defensively
+    function safeRunId() { try { return state ? state.runId : null; } catch (e) { return null; } }
+
+    // Errors also go to Logs (Error Tracking keeps receiving them as $exception)
+    window.addEventListener('error', (e) => {
+      window.hogLog('error', 'unhandled_error', {
+        error_message: String(e.message || ''),
+        source: String(e.filename || ''),
+        line: e.lineno || 0,
+        run_id: safeRunId()
+      });
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      window.hogLog('error', 'unhandled_rejection', {
+        error_message: String((e.reason && e.reason.message) || e.reason || ''),
+        run_id: safeRunId()
+      });
+    });
+    window.hogLog('info', 'page_loaded', { game_version: 'v1.16' });
 
     // Evaluates PostHog Feature Flags:
     // 1. 'auto-upgrade-ff' (multivariate experiment: 'manual-upgrade' | 'auto-upgrade', default: 'manual-upgrade')
@@ -2102,7 +2172,7 @@
         name: 'Web Analytics',
         icon: '🌐',
         cost: 25,
-        desc: 'Spawns +45% more organic traffic, boosts Max speed by +18%, and adds golden VIP visitors worth 3x.'
+        desc: 'Spawns +45% more organic traffic, boosts Max speed by +18%, and adds orange VIP visitors worth 3x.'
       },
       {
         id: 'product_analytics',
@@ -2221,7 +2291,7 @@
         eventKey: 'upgrade_endpoints',
         name: 'Endpoints',
         icon: '🔌',
-        cost: 220000,
+        cost: 154000, // was 220000 (-30%)
         desc: 'High-throughput API Endpoints: +55% Max movement speed and +60% arena customer spawn cap.'
       },
       {
@@ -2229,7 +2299,7 @@
         eventKey: 'upgrade_posthog_ai',
         name: 'PostHog AI (Max)',
         icon: '✨',
-        cost: 340000,
+        cost: 238000, // was 340000 (-30%)
         desc: 'Autonomous AI orbital beams continuously harvest customer clusters every 3s.'
       }
     ];
@@ -2687,12 +2757,12 @@
       if (tier === 'vip') {
         baseVal = 14.3;
         custGain = 295;
-        color = '#38BDF8';
+        color = '#FF7A1A'; // VIP: vivid orange (hotter than the gold base customers)
         radius = 8.5;
       } else if (tier === 'whale') {
         baseVal = 44;
         custGain = 820;
-        color = '#34D399';
+        color = '#FF3D9A'; // Whale: hot pink, the rarest and most valuable
         radius = 11;
       } else if (tier === 'token') {
         baseVal = 8.8;
@@ -3728,15 +3798,27 @@
       for (let i = 0; i < customers.length; i++) {
         const c = customers[i];
         const r = c.radius;
-        ctx.fillStyle = solidHalo(c.color, 0.2);
+        // Higher-value tiers get a stronger glow (whales also pulse) and a bright core
+        const isWhale = c.tier === 'whale';
+        const isVip = c.tier === 'vip';
+        const glow = isWhale ? 0.4 : (isVip ? 0.3 : 0.2);
+        const haloR = r + 4 + (isWhale ? 2 + Math.sin(c.pulse) * 1.5 : 0);
+        ctx.fillStyle = solidHalo(c.color, glow);
         ctx.beginPath();
-        ctx.arc(c.x, c.y, r + 4, 0, Math.PI * 2);
+        ctx.arc(c.x, c.y, haloR, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = c.color;
         ctx.beginPath();
         ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
         ctx.fill();
+
+        if (isWhale || isVip) {
+          ctx.fillStyle = isWhale ? '#FFE0EF' : '#FFE3C7';
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, r * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       for (let i = 0; i < bugs.length; i++) {
