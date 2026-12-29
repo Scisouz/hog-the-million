@@ -3806,21 +3806,22 @@
       return c;
     }
 
-    // Hedgehog sprite (18x13, facing LEFT so ctx.scale(player.facing, 1) matches existing physics)
+    // Hedgehog sprite (20x14, facing LEFT so ctx.scale(player.facing, 1) matches existing physics)
     const HOG_GRID = [
-      '......OOOOO.OOO...',
-      '....OOQQqQQOQQOO..',
-      '...OQQqQQqQQQqqOO.',
-      '..OQQQQQQqQQQQqQOO',
-      '.OFFOQQqQQQQqQQqQO',
-      'OFFFFOQOQQqQQQQQOO',
-      'OFWEOFFOQQQQQqQQQO',
-      'NOEEOFPFFOQQQQQOOO',
-      'OFFFOFFFFOQQqQOO..',
-      '.OFFOFFFFOOOOOO...',
-      '..OO.OFOFO..OLO...',
-      '.....OL.OL...O....',
-      '.....O..O.........'
+      '.......O...O...O....',
+      '......OQO.OQO.OQO...',
+      '.....OQQqOQQqOQQOO..',
+      '....OQQQQqQQQQqQQOO.',
+      '...OQQqQQQQQQQQQqQO.',
+      '..OOFQQQQQQQQQQQQQOO',
+      '.OFFFFQQQQQQQQQdQQQO',
+      '.OFEFFFQQQQQQQQddQOO',
+      'NOFFPFFQQQQQQQQddQO.',
+      '.OFFFFFQQQQQQQdddOO.',
+      '..OFFFFfQQQQdddOOO..',
+      '...OOOfffffOOOOO....',
+      '....OLLO...OLLO.....',
+      '....OOO.....OOO.....'
     ];
 
     const BUG_GRID = [
@@ -3902,16 +3903,19 @@
 
     const SPRITES = {
       max: buildPixelSprite(HOG_GRID, {
-        O: '#151515', Q: '#7C4A26', q: '#A96E40', F: '#F4D8B8',
-        N: '#151515', E: '#151515', W: '#FFFFFF', P: '#F472B6', L: '#5C3419'
+        O: '#151515', Q: '#9A5B2F', q: '#C98A52', d: '#6C3C1B',
+        F: '#F8E3C6', f: '#E1C099', N: '#151515', E: '#151515',
+        P: '#F48CA8', L: '#6C3C1B'
       }, 3),
       ghostReplay: buildPixelSprite(HOG_GRID, {
-        O: '#151515', Q: '#0284C7', q: '#38BDF8', F: '#E0F2FE',
-        N: '#151515', E: '#0F172A', W: '#FFFFFF', P: '#7DD3FC', L: '#0369A1'
+        O: '#151515', Q: '#0284C7', q: '#38BDF8', d: '#0369A1',
+        F: '#E0F2FE', f: '#BAE6FD', N: '#151515', E: '#0F172A',
+        P: '#F48CA8', L: '#075985'
       }, 2),
       ghostTurbo: buildPixelSprite(HOG_GRID, {
-        O: '#151515', Q: '#9333EA', q: '#C084FC', F: '#F3E8FF',
-        N: '#151515', E: '#1E1B4B', W: '#FFFFFF', P: '#F472B6', L: '#6B21A8'
+        O: '#151515', Q: '#9333EA', q: '#C084FC', d: '#6B21A8',
+        F: '#F5D0FE', f: '#E8B3FA', N: '#151515', E: '#1E1B4B',
+        P: '#FB7185', L: '#581C87'
       }, 2),
       bug: buildPixelSprite(BUG_GRID, {
         O: '#151515', R: '#DC2626', r: '#F87171', B: '#450A0A', Y: '#FDE047'
