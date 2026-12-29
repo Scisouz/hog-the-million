@@ -80,7 +80,7 @@ Analytics and feature flags are optional and **off whenever `apiKey` is empty**,
 | Product analytics | Custom events (table below), funnels, retention and paths |
 | Feature flags and Experiments | `auto-upgrade-ff` and `use_fake_ceo_quotes`, with flag exposure sent by the SDK |
 | Surveys | Native PostHog survey, triggered by `playtest_survey_opened` |
-| Error tracking | `capture_exceptions` is on. Unhandled errors and promise rejections arrive as `$exception` events with `run_id`, elapsed time, customers and upgrades attached. Test it with `?debug=throw` (unhandled) or `?debug=handled` (caught and sent with `captureException`). Exceptions from test links carry `is_debug_error: true`. |
+| Error tracking | `capture_exceptions` is on. Unhandled errors and promise rejections arrive as `$exception` events with `run_id`, `game_version`, `game_elapsed_sec`, `game_customers` and `game_upgrades` attached. Test it with `?debug=throw` (unhandled) or `?debug=handled` (caught and sent with `captureException`). Exceptions from test links carry `is_debug_error: true`. |
 | Heatmaps | `capture_heatmaps` is on. View it in the PostHog Heatmaps page with the Display URL set to the live site, or through the toolbar after adding the site to your authorized URLs. Click positions are most useful on the start screen, sidebar and modals. |
 | Session replay | **Off for everyone.** Open the game with `?replay=1` to record your own session. It also needs session recording enabled in your project settings. |
 | Web analytics | `$pageview` plus UTM parameters on shared links (`utm_source=share`, `utm_medium=result`) |
@@ -98,7 +98,7 @@ Analytics and feature flags are optional and **off whenever `apiKey` is empty**,
 | `why_not_now_used` | First dash of each run only |
 | `product_market_fit_achieved` | Capped at 3 per run |
 | `ceo_viral_post_triggered` | A "Do More Weird" popup appears (`ceo_popup_number` counts them within the run) |
-| `game_paused` / `game_resumed` | Pause menu (`trigger_source` is `manual` or `auto_blur`) |
+| `game_paused` / `game_resumed` | Pause menu (`game_paused` includes `trigger_source`: `manual` or `auto_blur`) |
 | `game_quit_early` | Run quit from the pause menu |
 | `million_customers_reached` | Win |
 | `result_shared` | "Copy my result" clicked after a win |
