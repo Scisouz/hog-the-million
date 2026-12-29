@@ -1509,6 +1509,27 @@
 
   </style>
   <style>
+    :root {
+      --hog-grass-a: #58B44B;
+      --hog-grass-b: #4EA642;
+      --hog-grass-speck: #67C558;
+      --hog-grass-shadow: #3E8B34;
+      --hog-dirt: #C4A273;
+      --hog-dirt-edge: #A98456;
+      --hog-soil: #6E472D;
+      --hog-soil-row: #53331E;
+      --hog-water: #4BA3E3;
+      --hog-water-edge: #7CC4F2;
+      --hog-barn-red: #B8312A;
+      --hog-barn-dark: #8C211C;
+      --hog-wood: #8A5A32;
+      --hog-cream: #EEEFE9;
+      --hog-card: #FDFDF8;
+      --hog-ink: #151515;
+      --hog-gold: #F9BD2B;
+      --hog-orange: #F54E00;
+      --hog-font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
     * {
       box-sizing: border-box;
       user-select: none;
@@ -1607,6 +1628,9 @@
       width: 100%;
       height: 100%;
       touch-action: none;
+      background-color: var(--hog-grass-b);
+      image-rendering: -moz-crisp-edges;
+      image-rendering: pixelated;
     }
     ::-webkit-scrollbar {
       width: 7px;
@@ -3725,169 +3749,649 @@
     }
 
     // =========================================================================
-    // RENDER LOOP
+    // POSTHOG FARM — SPRITES, BACKDROP CACHE & RENDER LOOP
     // =========================================================================
-    const HALO_BG = [0x1D, 0x1F, 0x27];
-    const haloCache = {};
-    function solidHalo(hex, a = 0.2) {
-      const key = hex + a;
+    const FARM_PALETTE = {
+      ink: '#151515',
+      grassA: '#58B44B',
+      grassB: '#4EA642',
+      grassSpeck: '#67C558',
+      grassShade: '#3E8B34',
+      dirt: '#C4A273',
+      dirtLight: '#D4B68A',
+      dirtEdge: '#A37E52',
+      soil: '#6E472D',
+      soilRow: '#53331E',
+      water: '#4BA3E3',
+      waterLight: '#7CC4F2',
+      waterDeep: '#3585C2',
+      sand: '#D8C394',
+      cream: '#EEEFE9',
+      gold: '#F9BD2B',
+      orange: '#F54E00'
+    };
+
+    const MONO_FONT = "ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace";
+
+    function rgbaHalo(hex, a = 0.25) {
+      const key = hex + '|' + a;
       if (haloCache[key]) return haloCache[key];
       const n = parseInt(hex.slice(1), 16);
-      const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v, i) => Math.round(HALO_BG[i] + (v - HALO_BG[i]) * a));
-      return (haloCache[key] = `rgb(${ch[0]}, ${ch[1]}, ${ch[2]})`);
+      const r = (n >> 16) & 255;
+      const g = (n >> 8) & 255;
+      const b = n & 255;
+      return (haloCache[key] = `rgba(${r}, ${g}, ${b}, ${a})`);
+    }
+    const haloCache = {};
+
+    function buildPixelSprite(rows, palette, scale = 3) {
+      const h = rows.length;
+      const w = rows[0].length;
+      const c = document.createElement('canvas');
+      c.width = w * scale;
+      c.height = h * scale;
+      const g = c.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      for (let y = 0; y < h; y++) {
+        const row = rows[y];
+        for (let x = 0; x < w; x++) {
+          const ch = row[x];
+          if (ch === '.' || ch === ' ') continue;
+          const color = palette[ch];
+          if (!color) continue;
+          g.fillStyle = color;
+          g.fillRect(x * scale, y * scale, scale, scale);
+        }
+      }
+      return c;
     }
 
+    // Hedgehog sprite (18x13, facing LEFT so ctx.scale(player.facing, 1) matches existing physics)
+    const HOG_GRID = [
+      '......OOOOO.OOO...',
+      '....OOQQqQQOQQOO..',
+      '...OQQqQQqQQQqqOO.',
+      '..OQQQQQQqQQQQqQOO',
+      '.OFFOQQqQQQQqQQqQO',
+      'OFFFFOQOQQqQQQQQOO',
+      'OFWEOFFOQQQQQqQQQO',
+      'NOEEOFPFFOQQQQQOOO',
+      'OFFFOFFFFOQQqQOO..',
+      '.OFFOFFFFOOOOOO...',
+      '..OO.OFOFO..OLO...',
+      '.....OL.OL...O....',
+      '.....O..O.........'
+    ];
+
+    const BUG_GRID = [
+      '..O.......O...',
+      '...O.OOO.O....',
+      '..OORRRROO....',
+      '.OORBYBRROO...',
+      'OORRRRRRRROO..',
+      'OORrRRRRRrRO..',
+      '.OORRRRRRROO..',
+      'O.ORRRRRRRO.O.',
+      '..ORrRRRrRO...',
+      '.O.ORRRRRO.O..',
+      '...OO.O.OO....',
+      '..O.......O...'
+    ];
+
+    const BARN_GRID = [
+      '........OOOOOOOO........',
+      '......OORRRRRRRROO......',
+      '....OORRRRRRRRRRRROO....',
+      '..OORRRRRrRRRRrRRRRROO..',
+      'OORRRRRRrrRRRRrrRRRRRROO',
+      '.OOROOOOOOWWWOOOOOOROO..',
+      '..ORRRRRRRWKWKRRRRRRO...',
+      '..ORRRRRRROOOORRRRRRO...',
+      '..ORRRRRROYYYYORRRRRO...',
+      '..ORRRRRROOYYOORRRRRO...',
+      '..ORRRRRRROOOORRRRRRO...',
+      '..ORRRRROOOOOOOORRRRO...',
+      '..ORRRRROWWWWWWOORRRO...',
+      '..ORRRRROWRWWRWOORRRO...',
+      '..ORRRRROWWWRWWOORRRO...',
+      '..ORRRRROWRWWRWOORRRO...',
+      '..ORRRRROWWWWWWOORRRO...',
+      '..OOOOOOOOOOOOOOOOOOOO..'
+    ];
+
+    const TREE_GRID = [
+      '.....OOOOOO.....',
+      '...OOGGGGgGOO...',
+      '..OGGGgGGGGgGO..',
+      '.OGGGGGGGGGGGGO.',
+      '.OGGGgGGGGGgGGO.',
+      'OGGGGGGGGGGGGGGO',
+      'OGGGGgGGGGGGGGGO',
+      'OGGddGGGGGGGddGO',
+      '.OGdddGGGGGdddO.',
+      '..OOdddGGGddOO..',
+      '....OOdTTTdOO...',
+      '......OTttO.....',
+      '......OTttO.....',
+      '......OTttO.....',
+      '.....OOTttOO....',
+      '.....OOOOOOO....'
+    ];
+
+    const BUSH_GRID = [
+      '...OOOOOO...',
+      '.OOGGGgGGOO.',
+      'OGGGGGGGGGGO',
+      'OGGgGPGGgGGO',
+      'OGGddGGGGddO',
+      '.OOGdddGddO.',
+      '..OOOOOOOO..'
+    ];
+
+    const SIGN_GRID = [
+      '..OOOOOOOO..',
+      '.OCCCCCCCCO.',
+      '.OCBCCCCBCO.',
+      '.OCCBBBBCCO.',
+      '.OCCCCCCCCO.',
+      '..OOOOOOOO..',
+      '....OTtO....',
+      '....OTtO....',
+      '....OOOO....'
+    ];
+
+    const SPRITES = {
+      max: buildPixelSprite(HOG_GRID, {
+        O: '#151515', Q: '#7C4A26', q: '#A96E40', F: '#F4D8B8',
+        N: '#151515', E: '#151515', W: '#FFFFFF', P: '#F472B6', L: '#5C3419'
+      }, 3),
+      ghostReplay: buildPixelSprite(HOG_GRID, {
+        O: '#151515', Q: '#0284C7', q: '#38BDF8', F: '#E0F2FE',
+        N: '#151515', E: '#0F172A', W: '#FFFFFF', P: '#7DD3FC', L: '#0369A1'
+      }, 2),
+      ghostTurbo: buildPixelSprite(HOG_GRID, {
+        O: '#151515', Q: '#9333EA', q: '#C084FC', F: '#F3E8FF',
+        N: '#151515', E: '#1E1B4B', W: '#FFFFFF', P: '#F472B6', L: '#6B21A8'
+      }, 2),
+      bug: buildPixelSprite(BUG_GRID, {
+        O: '#151515', R: '#DC2626', r: '#F87171', B: '#450A0A', Y: '#FDE047'
+      }, 2),
+      barn: buildPixelSprite(BARN_GRID, {
+        O: '#151515', R: '#B8312A', r: '#D6483F', W: '#F7F4EA',
+        K: '#262626', Y: '#F9BD2B'
+      }, 3),
+      tree: buildPixelSprite(TREE_GRID, {
+        O: '#151515', G: '#2E8E3E', g: '#49B858', d: '#1F692B',
+        T: '#7A4F2B', t: '#9C6A3E'
+      }, 3),
+      bush: buildPixelSprite(BUSH_GRID, {
+        O: '#151515', G: '#2F8F3E', g: '#4FC160', d: '#1F662B', P: '#F9BD2B'
+      }, 2),
+      sign: buildPixelSprite(SIGN_GRID, {
+        O: '#151515', C: '#E8D5B5', B: '#9C6A3E', T: '#7A4F2B', t: '#9C6A3E'
+      }, 2)
+    };
+
+    // Deterministic seeded PRNG for consistent farm layout across redraws
+    function makePrng(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    let farmBackdropCanvas = null;
+    let farmBackdropKey = '';
+
+    function buildFarmBackdrop() {
+      const key = `${Math.floor(width)}x${Math.floor(height)}x${dpr}`;
+      if (farmBackdropCanvas && farmBackdropKey === key) return;
+      farmBackdropKey = key;
+
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.floor(width * dpr));
+      c.height = Math.max(1, Math.floor(height * dpr));
+      const g = c.getContext('2d');
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.imageSmoothingEnabled = false;
+
+      const rand = makePrng(42069);
+      const tile = 32;
+      const cols = Math.ceil(width / tile);
+      const rows = Math.ceil(height / tile);
+
+      // 1. Checkered grass tiles with subtle pixel tufts
+      for (let ty = 0; ty < rows; ty++) {
+        for (let tx = 0; tx < cols; tx++) {
+          const isAlt = (tx + ty) % 2 === 1;
+          g.fillStyle = isAlt ? FARM_PALETTE.grassB : FARM_PALETTE.grassA;
+          g.fillRect(tx * tile, ty * tile, tile, tile);
+
+          // Occasional subtle pixel grass blades
+          if (rand() < 0.35) {
+            const gx = tx * tile + 4 + Math.floor(rand() * (tile - 10));
+            const gy = ty * tile + 4 + Math.floor(rand() * (tile - 10));
+            g.fillStyle = rand() < 0.65 ? FARM_PALETTE.grassSpeck : FARM_PALETTE.grassShade;
+            g.fillRect(gx, gy, 2, 2);
+            if (rand() < 0.45) g.fillRect(gx + 2, gy - 2, 2, 2);
+          }
+        }
+      }
+
+      // 2. Pond corner (lower-left edge, non-intrusive)
+      if (width >= 420 && height >= 360) {
+        const px = 0;
+        const py = height;
+        const rx = Math.min(110, width * 0.14);
+        const ry = Math.min(92, height * 0.16);
+
+        g.fillStyle = FARM_PALETTE.sand;
+        g.beginPath();
+        g.ellipse(px, py, rx + 8, ry + 8, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.fillStyle = FARM_PALETTE.water;
+        g.beginPath();
+        g.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2);
+        g.fill();
+
+        g.strokeStyle = FARM_PALETTE.waterLight;
+        g.lineWidth = 3;
+        g.beginPath();
+        g.ellipse(px, py, rx - 8, ry - 8, 0, -Math.PI * 0.5, 0);
+        g.stroke();
+
+        // Tiny pixel shimmer & lily pad
+        g.fillStyle = FARM_PALETTE.waterLight;
+        g.fillRect(Math.floor(rx * 0.35), Math.floor(height - ry * 0.55), 8, 2);
+        g.fillRect(Math.floor(rx * 0.2), Math.floor(height - ry * 0.32), 6, 2);
+        g.fillStyle = '#2F8F3E';
+        g.fillRect(Math.floor(rx * 0.52), Math.floor(height - ry * 0.38), 10, 6);
+        g.fillStyle = '#F472B6';
+        g.fillRect(Math.floor(rx * 0.55), Math.floor(height - ry * 0.36), 3, 3);
+      }
+
+      // 3. Tilled soil patch (upper-left edge)
+      if (width >= 520 && height >= 400) {
+        const sx = 28;
+        const sy = 56;
+        const sw = Math.min(128, Math.floor(width * 0.15));
+        const sh = Math.min(72, Math.floor(height * 0.14));
+        g.fillStyle = FARM_PALETTE.ink;
+        g.fillRect(sx - 2, sy - 2, sw + 4, sh + 4);
+        g.fillStyle = FARM_PALETTE.soil;
+        g.fillRect(sx, sy, sw, sh);
+        for (let r = sy + 8; r < sy + sh - 4; r += 12) {
+          g.fillStyle = FARM_PALETTE.soilRow;
+          g.fillRect(sx + 6, r, sw - 12, 4);
+          // Occasional tiny green sprout
+          for (let x = sx + 14; x < sx + sw - 14; x += 22) {
+            if (rand() < 0.6) {
+              g.fillStyle = '#7CE06E';
+              g.fillRect(x, r - 3, 3, 3);
+              g.fillRect(x + 3, r - 1, 2, 2);
+            }
+          }
+        }
+      }
+
+      // 4. Dirt path & mini PostHog Barn (upper-right area)
+      const hasBarn = width >= 540 && height >= 380;
+      let pathX = width * 0.78;
+      if (hasBarn) {
+        const barnX = Math.floor(width - SPRITES.barn.width - 36);
+        const barnY = 24;
+        pathX = barnX + Math.floor(SPRITES.barn.width / 2);
+
+        // Dirt path leading downward from barn door
+        const pw = 34;
+        g.fillStyle = FARM_PALETTE.dirtEdge;
+        g.fillRect(pathX - pw / 2 - 2, barnY + SPRITES.barn.height - 6, pw + 4, height);
+        g.fillStyle = FARM_PALETTE.dirt;
+        g.fillRect(pathX - pw / 2, barnY + SPRITES.barn.height - 6, pw, height);
+        for (let py = barnY + SPRITES.barn.height + 6; py < height; py += 14) {
+          if (rand() < 0.7) {
+            g.fillStyle = rand() < 0.5 ? FARM_PALETTE.dirtLight : FARM_PALETTE.dirtEdge;
+            g.fillRect(pathX - pw / 2 + 4 + Math.floor(rand() * (pw - 10)), py, 3, 2);
+          }
+        }
+
+        // Barn shadow + sprite
+        g.fillStyle = 'rgba(21, 21, 21, 0.22)';
+        g.fillRect(barnX + 6, barnY + SPRITES.barn.height - 4, SPRITES.barn.width - 4, 8);
+        g.drawImage(SPRITES.barn, barnX, barnY);
+
+        // Signpost beside the path
+        g.drawImage(SPRITES.sign, pathX - pw / 2 - 36, barnY + SPRITES.barn.height + 24);
+      }
+
+      // 5. Scattered wildflowers & pebbles (kept subtle)
+      const flowerColors = ['#FDFDF8', '#F9BD2B', '#F472B6', '#7DD3FC'];
+      const flowerCount = Math.min(28, Math.floor((width * height) / 18000));
+      for (let i = 0; i < flowerCount; i++) {
+        const fx = Math.floor(16 + rand() * (width - 32));
+        const fy = Math.floor(24 + rand() * (height - 48));
+        // Keep away from exact path stripe
+        if (hasBarn && Math.abs(fx - pathX) < 28) continue;
+        if (rand() < 0.72) {
+          g.fillStyle = flowerColors[Math.floor(rand() * flowerColors.length)];
+          g.fillRect(fx, fy, 3, 3);
+          g.fillRect(fx + 3, fy + 2, 2, 2);
+          g.fillStyle = '#3E8B34';
+          g.fillRect(fx + 1, fy + 3, 2, 2);
+        } else {
+          // Small pebble
+          g.fillStyle = FARM_PALETTE.ink;
+          g.fillRect(fx, fy, 6, 4);
+          g.fillStyle = '#9CA3AF';
+          g.fillRect(fx + 1, fy + 1, 4, 2);
+        }
+      }
+
+      // 6. Perimeter bushes & corner trees (never block center play area)
+      const bushSpots = [
+        [20, height * 0.45],
+        [width - 42, height * 0.56],
+        [width * 0.32, height - 30],
+        [width * 0.58, 14]
+      ];
+      for (const [bx, by] of bushSpots) {
+        if (hasBarn && Math.abs(bx - pathX) < 40) continue;
+        g.fillStyle = 'rgba(21, 21, 21, 0.18)';
+        g.fillRect(Math.floor(bx) + 3, Math.floor(by) + SPRITES.bush.height - 2, SPRITES.bush.width - 2, 4);
+        g.drawImage(SPRITES.bush, Math.floor(bx), Math.floor(by));
+      }
+
+      if (width >= 600 && height >= 420) {
+        const treeSpots = [
+          [width * 0.28, 10],
+          [width - SPRITES.tree.width - 14, height - SPRITES.tree.height - 14],
+          [16, height * 0.6]
+        ];
+        for (const [tx, ty] of treeSpots) {
+          if (hasBarn && Math.abs(tx - pathX) < 48) continue;
+          g.fillStyle = 'rgba(21, 21, 21, 0.18)';
+          g.beginPath();
+          g.ellipse(tx + SPRITES.tree.width / 2, ty + SPRITES.tree.height - 3, 18, 6, 0, 0, Math.PI * 2);
+          g.fill();
+          g.drawImage(SPRITES.tree, Math.floor(tx), Math.floor(ty));
+        }
+      }
+
+      farmBackdropCanvas = c;
+    }
+
+    let animTime = 0;
+    let lastDrawTime = performance.now();
+
     function draw() {
+      const now = performance.now();
+      const dtAnim = Math.min(0.05, (now - lastDrawTime) / 1000);
+      lastDrawTime = now;
+      animTime += dtAnim;
+
+      buildFarmBackdrop();
       ctx.globalAlpha = 1;
-      ctx.fillStyle = '#1D1F27';
-      ctx.fillRect(0, 0, width, height);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(farmBackdropCanvas, 0, 0, width, height);
 
-      ctx.strokeStyle = '#252833';
-      ctx.lineWidth = 1;
-      const step = 48;
-      ctx.beginPath();
-      for (let x = step; x < width; x += step) {
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-      }
-      for (let y = step; y < height; y += step) {
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-      }
-      ctx.stroke();
-
+      // Heatmaps (warm thermal zones with crisp rim so they read clearly on grass)
       for (let i = 0; i < heatmaps.length; i++) {
         const h = heatmaps[i];
-        const alpha = Math.min(0.28, (h.life / h.maxLife) * 0.32);
-        ctx.fillStyle = `rgba(245, 78, 0, ${alpha * 0.55})`;
+        const ratio = Math.max(0, Math.min(1, h.life / h.maxLife));
+        const alpha = Math.min(0.38, ratio * 0.42);
+        ctx.fillStyle = `rgba(245, 78, 0, ${alpha * 0.65})`;
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.radius, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = `rgba(249, 189, 43, ${alpha})`;
+        ctx.strokeStyle = `rgba(245, 78, 0, ${Math.min(0.75, ratio * 0.85)})`;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(249, 189, 43, ${alpha * 1.15})`;
         ctx.beginPath();
         ctx.arc(h.x, h.y, h.radius * 0.55, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      // Shockwaves (dark backing stroke + bright ring for grass contrast)
       for (let i = 0; i < shockwaves.length; i++) {
         const sw = shockwaves[i];
+        const alpha = Math.max(0, sw.life / sw.maxLife);
         ctx.save();
-        ctx.globalAlpha = Math.max(0, sw.life / sw.maxLife);
-        ctx.strokeStyle = sw.color;
-        ctx.lineWidth = 3;
+        ctx.globalAlpha = alpha * 0.55;
+        ctx.strokeStyle = FARM_PALETTE.ink;
+        ctx.lineWidth = 5.5;
         ctx.beginPath();
         ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = 3;
         ctx.stroke();
         ctx.restore();
       }
 
+      // Beams / Webhook arcs / Lightning / AI orbital lasers (dark outer stroke + bright core)
       for (let i = 0; i < beams.length; i++) {
         const b = beams[i];
+        const alpha = Math.min(1, b.life * 4);
         ctx.save();
-        ctx.globalAlpha = Math.min(1, b.life * 4);
-        ctx.strokeStyle = b.color;
-        ctx.lineWidth = 2.5;
+        ctx.globalAlpha = alpha * 0.65;
+        ctx.strokeStyle = FARM_PALETTE.ink;
+        ctx.lineWidth = 5;
         ctx.beginPath();
         ctx.moveTo(b.x1, b.y1);
         ctx.lineTo(b.x2, b.y2);
         ctx.stroke();
+
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = b.color;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
         ctx.restore();
       }
 
+      // Customers (outlined pixel-style tiers with natural alpha halos)
       for (let i = 0; i < customers.length; i++) {
         const c = customers[i];
         const r = c.radius;
-        // Higher-value tiers get a stronger glow (whales also pulse) and a bright core
         const isWhale = c.tier === 'whale';
         const isVip = c.tier === 'vip';
-        const glow = isWhale ? 0.4 : (isVip ? 0.3 : 0.2);
-        const haloR = r + 4 + (isWhale ? 2 + Math.sin(c.pulse) * 1.5 : 0);
-        ctx.fillStyle = solidHalo(c.color, glow);
+        const isToken = c.tier === 'token';
+        const glow = isWhale ? 0.36 : (isVip ? 0.28 : 0.2);
+        const haloR = r + 4 + (isWhale ? 2.5 + Math.sin(c.pulse) * 1.8 : 0);
+
+        ctx.fillStyle = rgbaHalo(c.color, glow);
         ctx.beginPath();
         ctx.arc(c.x, c.y, haloR, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = c.color;
-        ctx.beginPath();
-        ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        if (isWhale || isVip) {
-          ctx.fillStyle = isWhale ? '#FFE0EF' : '#FFE3C7';
+        if (isVip || isWhale || isToken) {
+          // Diamond / gem badge for special tiers
+          const dr = r * (isWhale ? 1.18 : 1.12);
+          ctx.fillStyle = c.color;
+          ctx.strokeStyle = FARM_PALETTE.ink;
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.arc(c.x, c.y, r * 0.38, 0, Math.PI * 2);
+          ctx.moveTo(c.x, c.y - dr);
+          ctx.lineTo(c.x + dr, c.y);
+          ctx.lineTo(c.x, c.y + dr);
+          ctx.lineTo(c.x - dr, c.y);
+          ctx.closePath();
           ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isWhale ? '#FFE0EF' : (isVip ? '#FFE3C7' : '#F3E8FF');
+          const core = Math.max(2, Math.floor(r * 0.42));
+          ctx.fillRect(Math.round(c.x - core / 2), Math.round(c.y - core / 2), core, core);
+        } else {
+          // Regular gold coin customer with crisp dark outline
+          ctx.fillStyle = c.color;
+          ctx.strokeStyle = FARM_PALETTE.ink;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#FFF5CC';
+          ctx.fillRect(Math.round(c.x - 2), Math.round(c.y - r * 0.55), 3, 2);
         }
       }
 
+      // Bugs (pixel beetle sprite + wobble + warning/deflect ring)
+      const hasErrorTracking = isUnlocked('error_tracking');
       for (let i = 0; i < bugs.length; i++) {
         const b = bugs[i];
         const jx = Math.sin(b.wobble) * 1.5;
-        ctx.fillStyle = 'rgb(82, 40, 46)';
+        const bx = b.x + jx;
+        const by = b.y;
+
+        ctx.save();
+        ctx.fillStyle = hasErrorTracking ? 'rgba(56, 189, 248, 0.22)' : 'rgba(220, 38, 38, 0.26)';
+        ctx.strokeStyle = hasErrorTracking ? '#38BDF8' : '#7F1D1D';
+        ctx.lineWidth = 2;
+        if (hasErrorTracking) ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        ctx.arc(b.x + jx, b.y, b.radius + 5, 0, Math.PI * 2);
+        ctx.arc(bx, by, b.radius + 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(21, 21, 21, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(bx, by + 10, 10, 3.5, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.font = '18px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('🐛', b.x + jx, b.y);
+        const bSpr = SPRITES.bug;
+        ctx.drawImage(bSpr, Math.round(bx - bSpr.width / 2), Math.round(by - bSpr.height / 2));
       }
 
+      // Ghost hogs (Session Replay blue & Marketing Analytics purple)
       for (let i = 0; i < ghosts.length; i++) {
         const g = ghosts[i];
+        const gSpr = g.turbo ? SPRITES.ghostTurbo : SPRITES.ghostReplay;
+        const gBob = Math.sin(animTime * 9 + i * 2) * 1.8;
         ctx.save();
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = g.turbo ? 'rgb(70, 56, 92)' : 'rgb(35, 66, 85)';
+        ctx.fillStyle = g.turbo ? 'rgba(192, 132, 252, 0.28)' : 'rgba(56, 189, 248, 0.28)';
+        ctx.strokeStyle = g.turbo ? '#A855F7' : '#0284C7';
+        ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.arc(g.x, g.y, 20, 0, Math.PI * 2);
+        ctx.arc(g.x, g.y, 19, 0, Math.PI * 2);
         ctx.fill();
-        ctx.font = '20px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('🦔', g.x, g.y);
+        ctx.stroke();
+
+        ctx.translate(g.x, g.y + gBob);
+        if (g.vx !== undefined && Math.abs(g.vx) > 2) ctx.scale(g.vx >= 0 ? -1 : 1, 1);
+        ctx.drawImage(gSpr, Math.round(-gSpr.width / 2), Math.round(-gSpr.height / 2));
         ctx.restore();
       }
 
+      // Pickup radius ring
       const pickR = getPickupRadius();
       ctx.save();
-      ctx.strokeStyle = player.pounceTimer > 0 ? 'rgba(245, 78, 0, 0.75)' : 'rgba(249, 189, 43, 0.22)';
-      ctx.lineWidth = player.pounceTimer > 0 ? 3 : 1.5;
+      if (player.pounceTimer > 0) {
+        ctx.strokeStyle = FARM_PALETTE.orange;
+        ctx.lineWidth = 3;
+      } else {
+        ctx.strokeStyle = 'rgba(253, 253, 248, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+      }
       ctx.beginPath();
       ctx.arc(player.x, player.y, pickR, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
-      ctx.save();
-      ctx.globalAlpha = 1.0;
-      ctx.translate(player.x, player.y);
-      ctx.scale(player.facing, 1);
-      ctx.font = '44px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('🦔', 0, 0);
-      ctx.restore();
+      // Max the hedgehog (pixel sprite + bob + dash squash/stretch + idle 'z')
+      const speedSq = player.vx * player.vx + player.vy * player.vy;
+      const isMoving = speedSq > 100;
+      const isDashing = player.pounceTimer > 0;
+      const bobY = isMoving ? Math.abs(Math.sin(animTime * 14)) * -4 : Math.sin(animTime * 3) * 1.2;
+      const scaleX = player.facing * (isDashing ? 1.18 : 1);
+      const scaleY = isDashing ? 0.88 : 1;
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // Ground shadow
+      ctx.fillStyle = 'rgba(21, 21, 21, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(player.x, player.y + 18, isDashing ? 22 : 18, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dash trail pips
+      if (isDashing) {
         ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = 'rgba(249, 189, 43, 0.7)';
+        ctx.strokeStyle = FARM_PALETTE.ink;
+        ctx.lineWidth = 1.5;
+        for (let t = 1; t <= 2; t++) {
+          const tx = player.x - player.pounceDirX * (16 * t);
+          const ty = player.y - player.pounceDirY * (16 * t);
+          const sz = 10 - t * 2;
+          ctx.fillRect(Math.round(tx - sz / 2), Math.round(ty - sz / 2), sz, sz);
+          ctx.strokeRect(Math.round(tx - sz / 2), Math.round(ty - sz / 2), sz, sz);
+        }
         ctx.restore();
       }
 
+      ctx.save();
+      ctx.globalAlpha = 1.0;
+      ctx.translate(player.x, player.y + bobY);
+      ctx.scale(scaleX, scaleY);
+      const mSpr = SPRITES.max;
+      ctx.drawImage(mSpr, Math.round(-mSpr.width / 2), Math.round(-mSpr.height / 2));
+      ctx.restore();
+
+      // Subtle floating 'z' when idle before the run starts
+      if (!state.running && state.elapsed === 0) {
+        const zOff = (Math.sin(animTime * 2.4) + 1) * 3;
+        ctx.save();
+        ctx.font = `900 12px ${MONO_FONT}`;
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = FARM_PALETTE.ink;
+        ctx.fillStyle = '#FDFDF8';
+        ctx.strokeText('z', player.x + 20, player.y - 22 - zOff);
+        ctx.fillText('z', player.x + 20, player.y - 22 - zOff);
+        ctx.restore();
+      }
+
+      // Pixel confetti particles with crisp dark outline
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const sz = Math.max(3, Math.round(p.size * 1.4));
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.strokeStyle = FARM_PALETTE.ink;
+        ctx.lineWidth = 1;
+        const px = Math.round(p.x - sz / 2);
+        const py = Math.round(p.y - sz / 2);
+        ctx.fillRect(px, py, sz, sz);
+        ctx.strokeRect(px, py, sz, sz);
+        ctx.restore();
+      }
+
+      // Floating text (bold monospace + thick dark outline for bright grass contrast)
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       for (let i = 0; i < floatingTexts.length; i++) {
         const ft = floatingTexts[i];
         ctx.save();
-        ctx.globalAlpha = Math.min(1, ft.life * 1.3);
-        ctx.font = `bold ${Math.round(13 * ft.scale)}px -apple-system, sans-serif`;
+        ctx.globalAlpha = Math.min(1, ft.life * 2.1);
+        ctx.font = `900 ${Math.round(13 * ft.scale)}px ${MONO_FONT}`;
+        ctx.lineWidth = 4;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = FARM_PALETTE.ink;
         ctx.fillStyle = ft.color;
+        ctx.strokeText(ft.text, ft.x, ft.y);
         ctx.fillText(ft.text, ft.x, ft.y);
         ctx.restore();
       }
